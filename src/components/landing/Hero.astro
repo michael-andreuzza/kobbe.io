@@ -1,19 +1,22 @@
 ---
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import HeroFrieze from "@/components/landing/HeroFrieze.astro";
+import { Image } from "astro:assets";
+import heroOverview from "@/images/assets/feature-overview.png";
 import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
 {/*
-  The hero fills the first screenful (minus the in-flow nav bar, 3.75rem on
-  both the mobile pill bar and the lg header) and the frieze is pushed to
-  its bottom edge with mt-auto, so the quay always docks to the fold on any
-  viewport — no per-breakpoint margin tuning.
+  The hero is exactly one screenful (minus the in-flow nav bar, 3.75rem on
+  both the mobile pill bar and the lg header), never shorter than min-h-176.
+  The overview screenshot takes whatever height is left between the buttons
+  and the frieze and is clipped there, so the quay always docks to the fold.
 */}
-<section class="flex min-h-[calc(100svh-3.75rem)] flex-col overflow-hidden">
+<section class="flex h-[calc(100svh-3.75rem)] min-h-176 flex-col overflow-x-clip">
   <SectionGrid
     lead="For founders and small teams,"
     title="see who visits, what they read, and what it earns."
@@ -57,15 +60,34 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     </div>
   </SectionGrid>
 
+  {/* Outside SectionGrid so it doesn't fade with .hero-statement. The
+      screenshot fades out at the bottom and the frieze overlaps it, so the
+      crowd stands in front of the dashboard. Spacing is padding, not margin,
+      so shadow-panel-lifted has room inside the overflow clip. */}
+  <div class="hero-dashboard min-h-0 flex-1 overflow-hidden pt-14 mask-b-from-80%">
+    <Wrapper>
+      <Image
+        src={heroOverview}
+        alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
+        class="shadow-panel-lifted block w-full rounded-t-lg"
+        widths={[768, 1280, 1920, heroOverview.width].filter((w) => w <= heroOverview.width)}
+        sizes="(min-width: 1280px) 1216px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </Wrapper>
+  </div>
+
   {/*
     Quay frieze under the statement: visitors passing along the quay and
     being counted. Animated cutouts, see HeroFrieze.astro. The flat versions
     (frieze-quay.webp walkers only, frieze-count.webp counting) are kept in
     src/images/illustrations.
   */}
-  {/* pt = minimum clearance under the statement on short viewports (the
-      frieze is scale-150 below lg and overflows its box upward). */}
-  <div class="mt-auto pt-24 lg:pt-16">
+  {/* -mb sinks the quay's water reflection below the fold, into the next
+      section's top padding (the section only clips x), which gives the
+      dashboard that height instead. */}
+  <div class="hero-quay relative z-1 -mt-16 -mb-12 lg:-mt-24 lg:-mb-20">
     <HeroFrieze />
   </div>
 </section>
@@ -104,6 +126,20 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
         animation-timeline: scroll(root);
         animation-range: 0 80svh;
       }
+      /* Depth layers: the quay in front sinks and the dashboard rises a
+         little, so scrolling uncovers more of the dashboard. */
+      .hero-dashboard,
+      .hero-quay {
+        animation: linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80svh;
+      }
+      .hero-dashboard {
+        animation-name: hero-dashboard-rise;
+      }
+      .hero-quay {
+        animation-name: hero-quay-sink;
+      }
     }
   }
 
@@ -111,6 +147,20 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     to {
       translate: 0 6rem;
       opacity: 0.5;
+    }
+  }
+
+  @keyframes hero-dashboard-rise {
+    to {
+      translate: 0 -1.5rem;
+    }
+  }
+
+  /* Keep -mb plus this sink within the next section's py-24 top padding,
+     or the reflection runs over its heading. */
+  @keyframes hero-quay-sink {
+    to {
+      translate: 0 1rem;
     }
   }
 </style>
