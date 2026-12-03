@@ -5,7 +5,6 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import HeroFrieze from "@/components/landing/HeroFrieze.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/feature-overview.png";
-import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
 import { Globe02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -71,7 +70,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
         </div>
         <Button
           type="submit"
-          label={`Start free for ${pricingTrialDays} days`}
+          label="Add my site"
           variant="solid"
           arrow
           className="shrink-0"
