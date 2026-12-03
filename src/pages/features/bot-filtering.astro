@@ -28,7 +28,7 @@ const features = [
     widget: BotPeopleWidget,
   },
   {
-    lead: "Bots get no signal",
+    lead: "Bots never learn they were caught",
     body: "Filtered requests still get a success response, so there is nothing to adapt to.",
     widget: BotSilentWidget,
   },
@@ -55,9 +55,9 @@ const checks = [
 >
   <GridHero
     lead="Bot filtering,"
-    title="on every request, with nothing to set up."
-    heading="Only people in your stats"
-    subtitle="Kobbe checks every request for bot signals before anything is stored. Crawlers, scrapers, and headless browsers never count, and there is nothing to set up."
+    title="because a bot that looks busy is still a bot."
+    heading="A smaller number you can believe"
+    subtitle="Most analytics would rather show you a big number. Kobbe checks every request for bot signals before anything is stored, so crawlers, scrapers, and headless browsers never count, and never eat your quota."
   >
     <div class="mt-8 flex flex-wrap gap-2">
       <Button
@@ -77,14 +77,14 @@ const checks = [
   </GridHero>
 
   <section id="how-it-works">
-    <SectionGrid lead="How it works," title="by how and where a request runs." class="py-24">
+    <SectionGrid lead="How it works," title="because modern scrapers dress like people." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          Built for modern scrapers
+          Judged by behavior, not by costume
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-          They run real browsers and rotate IPs, so Kobbe checks how and where
-          they run.
+          They run real browsers and rotate IPs, so Kobbe looks at how and
+          where they run, not what they claim to be.
         </Text>
       </div>
       <ul
@@ -115,7 +115,7 @@ const checks = [
     <SectionGrid lead="Every check," title="and a hit only counts when it passes all of them." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          Every request, every check
+          Seven doors, and a visit has to pass all of them
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           Filtered hits are dropped before anything is stored, and never touch

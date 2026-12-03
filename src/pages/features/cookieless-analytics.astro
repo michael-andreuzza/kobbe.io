@@ -19,17 +19,17 @@ import { Button } from "@/components/ui/button";
 
 const features = [
   {
-    lead: "Nothing in the browser",
+    lead: "Nothing left behind",
     body: "The default tracker sets no cookies, uses no browser storage to measure, and never fingerprints.",
     widget: CookielessStorageWidget,
   },
   {
-    lead: "Uniques without profiles",
+    lead: "Counted, never remembered",
     body: "Same-day visitors are counted with an anonymous hash whose secret rotates every day.",
     widget: CookielessHashWidget,
   },
   {
-    lead: "Collect on your own domain",
+    lead: "On your domain, not ours",
     body: "Serve the tracker from a subdomain you control, like data.example.com. Included on every plan.",
     widget: CollectHostWidget,
   },
@@ -70,9 +70,9 @@ const lists = [
 >
   <GridHero
     lead="Cookieless analytics,"
-    title="with no banner and no personal data stored."
-    heading="Analytics without cookies"
-    subtitle="Kobbe counts visits, sources, and conversions without cookies, browser storage, or fingerprinting, and never builds visitor profiles."
+    title="because the safest data is the data you never had."
+    heading="Know your traffic without knowing your visitors"
+    subtitle="Kobbe counts visits, sources, and conversions without cookies, browser storage, or fingerprinting. You learn what works, and nobody gets followed around."
   >
     <div class="mt-8 flex flex-wrap gap-2">
       <Button
@@ -116,7 +116,7 @@ const lists = [
     <SectionGrid lead="Your data," title="what is collected, and what never is." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          What Kobbe never collects
+          What we chose not to know
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           Built for aggregate analytics, not tracking people. You give up

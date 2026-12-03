@@ -50,13 +50,13 @@ const features = [
     widget: RevenueProvidersWidget,
   },
   {
-    lead: "Follow every sale back",
-    body: "Each payment is tied to the visit that led to it, so you see where it came from and the pages on the way.",
+    lead: "Follow a sale back to its start",
+    body: "When a payment can be matched to a visit, you see where it came from and the pages on the way.",
     widget: RevenueJourneyWidget,
   },
   {
-    lead: "Refunds come off",
-    body: "Refunds arrive through the same webhooks, so net revenue stays accurate.",
+    lead: "Refunds count too",
+    body: "Refunds arrive through the same webhooks, so the number you celebrate is the number you keep.",
     widget: RevenueRefundsWidget,
   },
 ];
@@ -72,9 +72,9 @@ const features = [
 >
   <GridHero
     lead="Revenue attribution,"
-    title="from the first visit to the paid checkout."
-    heading="See what every page earns"
-    subtitle="Connect your payment provider, and Kobbe traces each sale back to the page, source, and campaign that brought it in."
+    title="because popularity and profit are rarely the same page."
+    heading="Your most visited page may not be your best one"
+    subtitle="Connect your payment provider, and Kobbe ties sales to the page, source, and campaign that brought them in. Some of your quietest pages are doing the most work."
   >
     <ul class="flex flex-wrap gap-5" aria-label="Works with">
       {
@@ -114,14 +114,14 @@ const features = [
   </GridHero>
 
   <section>
-    <SectionGrid lead="How it works," title="from the webhook to the visit that led to the sale." class="py-24">
+    <SectionGrid lead="How it works," title="from the checkout back to the visit that started it." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          From checkout to page
+          Credit where it is actually due
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           Payments arrive through webhooks and land on the visit that led to
-          them.
+          them, whenever that visit can be found.
         </Text>
       </div>
       <ul
@@ -152,7 +152,7 @@ const features = [
     <SectionGrid lead="Revenue mode," title="one click on the revenue tile." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          Rank the dashboard by revenue
+          Sort by money, not by noise
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           Click the revenue tile at the top, and every panel sorts by what it
@@ -168,14 +168,14 @@ const features = [
   </section>
 
   <section>
-    <SectionGrid lead="Sale pings," title="every sale in Slack or Discord." class="py-24">
+    <SectionGrid lead="Sale pings," title="in Slack or Discord, where your team already is." class="py-24">
       <div class="flex flex-col gap-2">
         <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          Hear about every sale
+          A small cheer every time someone pays
         </Text>
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           Paste a Slack or Discord webhook, and each new sale posts to your
-          channel with its source and the pages the buyer saw.
+          channel, with its source and pages when Kobbe knows them.
         </Text>
       </div>
       <div slot="full" class="bg-muted-surface flex h-96 items-center justify-center rounded-lg p-6 lg:col-span-full">
