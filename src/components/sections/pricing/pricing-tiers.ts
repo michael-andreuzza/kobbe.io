@@ -121,24 +121,18 @@ export function formatTierDataRetentionLabel(tierKey: PricingTierKey): string {
 
 /** Flat feature list for the simplified slider pricing card. */
 export const simplifiedPricingFeatures = [
-  { title: "Revenue attribution", body: "Stripe, Polar, Paddle, and more." },
-  { title: "Bot filtering", body: "Seven checks before a visit counts." },
-  { title: "Cookieless tracking", body: "No banner, no personal data stored." },
-  { title: "GDPR-ready", body: "A DPA comes with every account." },
-  { title: "Funnels and conversions", body: "See where visitors drop off." },
-  { title: "Realtime visitors", body: "Who is on your site right now." },
-  { title: "Google Search Console", body: "Queries and rankings beside your traffic." },
-  { title: "Ask Kobbe and AI agents", body: "Ask about your stats in plain language." },
-  { title: "Import from 13 tools", body: "Your history comes with you." },
-  { title: "Team access", body: "Invite teammates and clients." },
-  {
-    title: `Up to ${PRICING_MAX_SITES_PER_WORKSPACE} websites`,
-    body: "One account for all your projects.",
-  },
-  {
-    title: `${PRICING_DATA_RETENTION_YEARS} years of data`,
-    body: "Compare this year with the last two.",
-  },
+  "Revenue attribution",
+  "Bot filtering",
+  "Cookieless tracking",
+  "GDPR-ready (DPA included)",
+  "Funnels and conversions",
+  "Realtime visitors",
+  "Google Search Console",
+  "Ask Kobbe and AI agents",
+  "Import from 13 tools",
+  "Team access",
+  `Up to ${PRICING_MAX_SITES_PER_WORKSPACE} websites`,
+  `${PRICING_DATA_RETENTION_YEARS} years of data`,
 ] as const;
 
 export function tierIncludesMonthlyEmailReports(tierKey: PricingTierKey) {

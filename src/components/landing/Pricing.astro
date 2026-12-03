@@ -46,7 +46,7 @@ import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
         <PricingPlansPanel client:visible />
       </article>
       <article
-        class="bg-muted-surface flex min-w-0 flex-col rounded-lg p-6 sm:p-8 lg:col-span-8"
+        class="flex min-w-0 flex-col pt-2 sm:pt-8 lg:col-span-8"
         aria-label="Included features"
       >
         <Text tag="h3" variant="textBase" class="font-medium">
@@ -56,18 +56,13 @@ import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
           No add-ons, and nothing held back to tempt you upward.
         </Text>
         <ul
-          class="mt-8 grid list-none grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2"
+          class="mt-8 grid list-none grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2"
           role="list"
         >
           {
             simplifiedPricingFeatures.map((feature) => (
-              <li class="flex flex-col gap-0.5">
-                <Text tag="span" variant="textSM" class="text-foreground font-medium tracking-tight">
-                  {feature.title}
-                </Text>
-                <Text tag="span" variant="textSM" class="text-muted-foreground">
-                  {feature.body}
-                </Text>
+              <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm font-medium tracking-tight before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+                {feature}
               </li>
             ))
           }
