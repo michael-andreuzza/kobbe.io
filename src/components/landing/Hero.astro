@@ -47,11 +47,11 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
       <form
         action={APP_SIGNUP_URL}
         method="get"
-        class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row"
+        class="w-full sm:w-auto"
         data-hero-signup
       >
         <label for="hero-domain" class="sr-only">Your website</label>
-        <div class="border-border bg-background flex h-10 overflow-hidden rounded-md border transition-all focus-within:border-brand/40 focus-within:ring-3 focus-within:ring-brand/10 sm:w-64">
+        <div class="border-border bg-background flex h-10 overflow-hidden rounded-md border transition-all focus-within:border-brand/40 focus-within:ring-3 focus-within:ring-brand/10">
           <span class="border-border text-muted-foreground flex shrink-0 items-center border-r px-3">
             <HugeiconsIcon icon={Globe02Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
           </span>
@@ -65,18 +65,18 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
             spellCheck={false}
             placeholder="yourwebsite.com"
             required
-            className="h-full rounded-none border-0 focus-visible:ring-0"
+            className="h-full rounded-none border-0 focus-visible:ring-0 sm:w-56"
+          />
+          <Button
+            type="submit"
+            label="Add my site"
+            variant="solid"
+            arrow
+            className="h-full shrink-0 rounded-none py-0"
+            data-kobbe-event="Start trial"
+            data-kobbe-event-source="hero"
           />
         </div>
-        <Button
-          type="submit"
-          label="Add my site"
-          variant="solid"
-          arrow
-          className="shrink-0"
-          data-kobbe-event="Start trial"
-          data-kobbe-event-source="hero"
-        />
       </form>
       <Button
         label="Live demo"
