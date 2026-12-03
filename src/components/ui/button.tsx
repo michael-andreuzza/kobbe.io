@@ -1,5 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowDownRight01Icon,
+  ArrowUpRight01Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/lib/utils";
@@ -66,7 +69,8 @@ export type ButtonProps = Omit<AnchorProps & NativeButtonProps, "type"> & {
   size?: ButtonSize;
   /** Full width, label left and arrow right (card CTAs). */
   block?: boolean;
-  arrow?: boolean;
+  /** `true` points down-right; "up-right" for links that leave the page. */
+  arrow?: boolean | "up-right";
   external?: boolean;
   type?: NativeButtonProps["type"];
   /** Astro call sites pass `class`; merged with className. */
@@ -102,7 +106,7 @@ export function Button({
       {label ?? children}
       {arrow ? (
         <HugeiconsIcon
-          icon={ArrowDownRight01Icon}
+          icon={arrow === "up-right" ? ArrowUpRight01Icon : ArrowDownRight01Icon}
           size={16}
           strokeWidth={1.8}
           aria-hidden="true"
