@@ -5,10 +5,8 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import HeroFrieze from "@/components/landing/HeroFrieze.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/feature-overview.png";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
-import { Globe02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Input } from "@/components/ui/input";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
@@ -41,43 +39,15 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
         that keeps selling finally gets credit. No cookies, no banner, no bots.
       </Text>
     </div>
-    <div class="flex flex-wrap items-center gap-2" data-hero-buttons>
-      {/* Without JS this still lands on signup; the script below carries the
-          domain through signup so onboarding opens with it prefilled. */}
-      <form
-        action={APP_SIGNUP_URL}
-        method="get"
-        class="w-full sm:w-auto"
-        data-hero-signup
-      >
-        <label for="hero-domain" class="sr-only">Your website</label>
-        <div class="border-border bg-background flex h-10 overflow-hidden rounded-md border transition-all focus-within:border-brand/40 focus-within:ring-3 focus-within:ring-brand/10">
-          <span class="border-border text-muted-foreground flex shrink-0 items-center border-r px-3">
-            <HugeiconsIcon icon={Globe02Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
-          </span>
-          <Input
-            id="hero-domain"
-            name="domain"
-            type="text"
-            inputMode="url"
-            autoComplete="url"
-            autoCapitalize="off"
-            spellCheck={false}
-            placeholder="yourwebsite.com"
-            required
-            className="h-full rounded-none border-0 focus-visible:ring-0 sm:w-56"
-          />
-          <Button
-            type="submit"
-            label="Add my site"
-            variant="solid"
-            arrow
-            className="h-full shrink-0 rounded-none py-0"
-            data-kobbe-event="Start trial"
-            data-kobbe-event-source="hero"
-          />
-        </div>
-      </form>
+    <div class="flex flex-wrap gap-2" data-hero-buttons>
+      <Button
+        label={`Start free for ${pricingTrialDays} days`}
+        href={APP_SIGNUP_URL}
+        variant="solid"
+        arrow
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="hero"
+      />
       <Button
         label="Live demo"
         href={`${APP_DEMO_URL}?range=30d`}
@@ -142,24 +112,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     observer.observe(cta);
   }
 
-  function bindHeroSignup() {
-    const form = document.querySelector<HTMLFormElement>("[data-hero-signup]");
-    if (!form || form.dataset.bound) return;
-    form.dataset.bound = "true";
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const domain = new FormData(form).get("domain")?.toString().trim();
-      const url = new URL(form.action);
-      if (domain) {
-        url.searchParams.set("returnTo", `/?domain=${encodeURIComponent(domain)}`);
-      }
-      window.location.href = url.toString();
-    });
-  }
-
   document.addEventListener("astro:page-load", watchHeroCta);
-  document.addEventListener("astro:page-load", bindHeroSignup);
-  bindHeroSignup();
   document.addEventListener("astro:before-swap", () => observer?.disconnect());
   watchHeroCta();
 </script>
