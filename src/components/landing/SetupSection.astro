@@ -1,7 +1,7 @@
 ---
 /**
  * Setup on the 12 column grid: a two-tone sentence and heading, then install,
- * import, payments, and agents as four 3 column cards in the Carriera add-on
+ * import, payments, agents, and Ask Kobbe as five equal cards in the Carriera add-on
  * style: a title and line of copy on top; the count, a stack of the first
  * five logos with a +N, and a link at the bottom.
  */
@@ -86,6 +86,11 @@ const agents = [
   { label: "Roo Code", file: "roo code.svg" },
 ];
 
+const aiProviders = [
+  { label: "OpenAI", file: "openai.svg" },
+  { label: "Anthropic", file: "anthropic.svg" },
+];
+
 const groups = [
   {
     title: "One script tag",
@@ -116,6 +121,13 @@ const groups = [
     unit: "agents",
     items: agents,
   },
+  {
+    title: "Chat with your stats",
+    body: "Ask Kobbe answers from your data, with your own AI key.",
+    link: { label: "How Ask Kobbe works", href: "/docs/ask-kobbe" },
+    unit: "providers",
+    items: aiProviders,
+  },
 ];
 
 const stackSize = 5;
@@ -134,12 +146,12 @@ const total = (group: (typeof groups)[number]) =>
     </Text>
     <ul
       slot="full"
-      class="grid gap-4 sm:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid lg:gap-x-8"
+      class="grid gap-4 sm:grid-cols-2 lg:col-span-full lg:grid-cols-5"
       role="list"
     >
       {
         groups.map((group) => (
-          <li class="bg-muted-surface flex flex-col justify-between gap-12 rounded-lg p-6 sm:p-8 lg:col-span-3">
+          <li class="bg-muted-surface flex flex-col justify-between gap-12 rounded-lg p-6 sm:p-8 lg:p-6">
             <div>
               <Text tag="h3" variant="textBase" class="font-medium">
                 {group.title}

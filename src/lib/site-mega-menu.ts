@@ -211,6 +211,12 @@ export const siteNavLinks: MegaMenuLink[] = [
     description: "Email alerts when traffic spikes or drops.",
   },
   {
+    id: "ask-kobbe",
+    href: "/docs/ask-kobbe",
+    label: "Ask Kobbe",
+    description: "Chat with your analytics using your own AI key.",
+  },
+  {
     id: "ai-agents",
     href: "/docs/ai-agents",
     label: "AI agents",

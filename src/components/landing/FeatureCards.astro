@@ -11,12 +11,24 @@ import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
 import featureOverview from "@/images/assets/feature-overview.png";
 import featureRevenue from "@/images/assets/feature-revenue.png";
 import featureRealtime from "@/images/assets/feature-realtime.png";
+import featureAskKobbe from "@/images/assets/feature-ask-kobbe.png";
 import spotRobot from "@/images/illustrations/spot-robot.webp";
 import spotCrabCoin from "@/images/illustrations/spot-crab-coin.webp";
 import spotSeal from "@/images/illustrations/spot-seal-cookie-body.webp";
 import spotSealCookie from "@/images/illustrations/spot-seal-cookie-treat.webp";
 
 const features = [
+  {
+    label: "Ask Kobbe,",
+    summary: "chat with your analytics in plain language.",
+    lead: "Ask your data, get real answers",
+    body: "Ask which pages earn the most or why traffic dropped, and get answers from your own numbers. Runs on your own OpenAI or Anthropic key, and changes only happen when you click Apply.",
+    href: "/docs/ask-kobbe",
+    linkLabel: "How Ask Kobbe works",
+    image: featureAskKobbe,
+    imageAlt:
+      "Ask Kobbe answering a question about a site's traffic since tracking started, with a table of visitors, visits, pageviews, bounce rate and session time, and the biggest traffic spikes",
+  },
   {
     label: "Bot filtering,",
     summary: "seven checks on every visit before it counts.",
