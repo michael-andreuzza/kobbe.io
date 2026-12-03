@@ -129,7 +129,7 @@ export const simplifiedPricingFeatures = [
   "Realtime visitors",
   "Google Search Console",
   "Ask Kobbe",
-  "AI agents, MCP and CLI",
+  "MCP server and CLI",
   "Import from 13 tools",
   "Team access",
   `Up to ${PRICING_MAX_SITES_PER_WORKSPACE} websites`,
