@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/feature-overview.png";
 import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
@@ -40,15 +41,38 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
         the numbers are real. No cookies, no banners.
       </Text>
     </div>
-    <div class="flex flex-wrap gap-2" data-hero-buttons>
-      <Button
-        label={`Start free for ${pricingTrialDays} days`}
-        href={APP_SIGNUP_URL}
-        variant="solid"
-        arrow
-        data-kobbe-event="Start trial"
-        data-kobbe-event-source="hero"
-      />
+    <div class="flex flex-wrap items-center gap-2" data-hero-buttons>
+      {/* Without JS this still lands on signup; the script below carries the
+          domain through signup so onboarding opens with it prefilled. */}
+      <form
+        action={APP_SIGNUP_URL}
+        method="get"
+        class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row"
+        data-hero-signup
+      >
+        <label for="hero-domain" class="sr-only">Your website</label>
+        <Input
+          id="hero-domain"
+          name="domain"
+          type="text"
+          inputMode="url"
+          autoComplete="url"
+          autoCapitalize="off"
+          spellCheck={false}
+          placeholder="yourwebsite.com"
+          required
+          className="h-10 sm:w-60"
+        />
+        <Button
+          type="submit"
+          label={`Start free for ${pricingTrialDays} days`}
+          variant="solid"
+          arrow
+          className="shrink-0"
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="hero"
+        />
+      </form>
       <Button
         label="Live demo"
         href={`${APP_DEMO_URL}?range=30d`}
@@ -113,7 +137,24 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     observer.observe(cta);
   }
 
+  function bindHeroSignup() {
+    const form = document.querySelector<HTMLFormElement>("[data-hero-signup]");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const domain = new FormData(form).get("domain")?.toString().trim();
+      const url = new URL(form.action);
+      if (domain) {
+        url.searchParams.set("returnTo", `/?domain=${encodeURIComponent(domain)}`);
+      }
+      window.location.href = url.toString();
+    });
+  }
+
   document.addEventListener("astro:page-load", watchHeroCta);
+  document.addEventListener("astro:page-load", bindHeroSignup);
+  bindHeroSignup();
   document.addEventListener("astro:before-swap", () => observer?.disconnect());
   watchHeroCta();
 </script>
