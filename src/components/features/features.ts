@@ -213,6 +213,12 @@ export const featureGroups: FeatureGroup[] = [
       "The dashboard is one way in. The terminal, your editor, your menu bar, and your inbox are others.",
     items: [
       {
+        title: "Ask Kobbe",
+        description:
+          "Ask questions about your sites in plain language, answered from your own data with your OpenAI or Anthropic key.",
+        href: "/docs/ask-kobbe",
+      },
+      {
         title: "CLI, MCP, and AI agents",
         description:
           "Query your analytics from the terminal, or plug Kobbe into Claude, Cursor, and other agents over MCP.",

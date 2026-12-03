@@ -47,6 +47,7 @@ If you create or use a Kobbe account, we may process information needed to opera
 - Subscription, checkout, billing, and payment-related records handled through our billing provider
 - Support, legal, or account communications you send to us
 - Connection metadata, tokens, and report data for optional integrations you enable, such as Google Search Console
+- If you use Ask Kobbe: your encrypted AI provider API key and your saved chats, which are visible only to you and can be deleted at any time
 
 ## How we use information
 
@@ -63,6 +64,8 @@ We use information to:
 We do not sell analytics data. Analytics data is visible to the site owner, authorized workspace members, project dashboard users, and anyone the site owner gives access to through public or shared dashboard links.
 
 We use service providers, also called sub-processors, to operate Kobbe. These are listed in our [Data Processing Addendum](/legal/dpa). We may also disclose information if required by law or to protect the service, customers, visitors, or others.
+
+Ask Kobbe runs on an OpenAI or Anthropic API key that you provide. When you use it, your messages and the aggregated analytics needed to answer them are sent to that provider under your own account and its terms. That provider is chosen by you and is not a Kobbe sub-processor.
 
 ## Data storage and retention
 
