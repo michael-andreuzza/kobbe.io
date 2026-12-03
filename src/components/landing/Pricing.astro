@@ -6,7 +6,6 @@
  */
 import { Image } from "astro:assets";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
-import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
 import {
@@ -73,9 +72,6 @@ const featureRows = buildSimplifiedPricingFeatureRows(pricingTiers[0]!.key);
             ))
           }
         </ul>
-        <div class="mt-auto pt-8">
-          <ArrowLink label="See all features" href="/features" />
-        </div>
       </article>
     </div>
   </SectionGrid>
