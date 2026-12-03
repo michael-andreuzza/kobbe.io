@@ -7,6 +7,8 @@ import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/feature-overview.png";
 import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
+import LexingtonLogo from "@/images/customers/lexington.svg";
+import MarketerLogo from "@/images/customers/marketer.svg";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
@@ -39,23 +41,30 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
         that keeps selling finally gets credit. No cookies, no banner, no bots.
       </Text>
     </div>
-    <div class="flex flex-wrap gap-2" data-hero-buttons>
-      <Button
-        label={`Start free for ${pricingTrialDays} days`}
-        href={APP_SIGNUP_URL}
-        variant="solid"
-        arrow
-        data-kobbe-event="Start trial"
-        data-kobbe-event-source="hero"
-      />
-      <Button
-        label="Live demo"
-        href={`${APP_DEMO_URL}?range=30d`}
-        variant="muted"
-        arrow="up-right"
-        data-kobbe-event="Live demo"
-        data-kobbe-event-source="hero"
-      />
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-wrap gap-2" data-hero-buttons>
+        <Button
+          label={`Start free for ${pricingTrialDays} days`}
+          href={APP_SIGNUP_URL}
+          variant="solid"
+          arrow
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="hero"
+        />
+        <Button
+          label="Live demo"
+          href={`${APP_DEMO_URL}?range=30d`}
+          variant="muted"
+          arrow="up-right"
+          data-kobbe-event="Live demo"
+          data-kobbe-event-source="hero"
+        />
+      </div>
+      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span class="text-sm">Used by</span>
+        <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
+        <LexingtonLogo class="h-4 w-auto" role="img" aria-label="Lexington Themes" />
+      </div>
     </div>
   </SectionGrid>
 
