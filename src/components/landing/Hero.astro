@@ -4,11 +4,10 @@ import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview.png";
-import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
-import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import { APP_DEMO_URL } from "@/lib/site-mega-menu";
 ---
 
 {/* On lg the overview screenshot is clipped to a fixed height and fades
@@ -39,14 +38,6 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     </div>
     <div class="flex flex-col gap-8">
       <div class="flex flex-wrap gap-2">
-        <Button
-          label={`Start free for ${pricingTrialDays} days`}
-          href={APP_SIGNUP_URL}
-          variant="solid"
-          arrow
-          data-kobbe-event="Start trial"
-          data-kobbe-event-source="hero"
-        />
         <Button
           label="Live demo"
           href={`${APP_DEMO_URL}?range=30d`}
