@@ -137,13 +137,19 @@ const total = (group: (typeof groups)[number]) =>
 
 <section>
   <SectionGrid lead="Setup," title="shorter than the meeting about whether to switch." class="pt-40 pb-24 lg:pt-48">
-    <Text
-      tag="h2"
-      variant="displayMD"
-      class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
-    >
-      The hardest part of switching is deciding to.
-    </Text>
+    <div class="flex flex-col gap-2">
+      <Text
+        tag="h2"
+        variant="displayMD"
+        class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
+      >
+        The hardest part of switching is deciding to.
+      </Text>
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        No coding needed. Paste one line, and the rest is a switch in settings
+        or a sentence to Ask Kobbe.
+      </Text>
+    </div>
     <ul
       slot="full"
       class="grid gap-4 sm:grid-cols-2 lg:col-span-full lg:grid-cols-5"
