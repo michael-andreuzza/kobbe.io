@@ -3,55 +3,17 @@ import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
-import { APP_DEMO_URL } from "@/lib/site-mega-menu";
-
-const details = [
-  { label: "Kobbe", lines: ["Web analytics", "for founders and small teams"] },
-  { label: "Made in", lines: ["Åland Islands", "European Union"] },
-  { label: "Used by", lines: ["Marketer.com", "Lexington Themes"] },
-];
 ---
 
-{/* A row of small details up top, a wide empty gap, then the statement
-    sitting right on the screenshot. On lg the screenshot is clipped to a
-    fixed height and fades out at the bottom; below lg it shows in full. */}
+{/* A wide empty gap, then the statement sitting right on the screenshot.
+    On lg the screenshot is clipped to a fixed height and fades out at the
+    bottom; below lg it shows in full. */}
 <section class="flex flex-col overflow-x-clip">
-  <Wrapper variant="grid" class="hero-statement gap-y-6 pt-8">
-    <dl class="grid grid-cols-2 gap-x-8 gap-y-6 text-xs uppercase lg:col-span-full lg:grid-cols-4">
-      {
-        details.map((detail) => (
-          <div class="flex gap-3">
-            <dt class="text-muted-foreground shrink-0">{detail.label}</dt>
-            <dd class="text-foreground">
-              {detail.lines.map((line) => (
-                <span class="block">{line}</span>
-              ))}
-            </dd>
-          </div>
-        ))
-      }
-      <div class="flex gap-3">
-        <dt class="text-muted-foreground shrink-0">Try it</dt>
-        <dd>
-          <a
-            href={`${APP_DEMO_URL}?range=30d`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-foreground hover:text-muted-foreground block transition-colors"
-            data-kobbe-event="Live demo"
-            data-kobbe-event-source="hero"
-          >
-            Live demo ↗
-          </a>
-          <span class="text-foreground block">No signup needed</span>
-        </dd>
-      </div>
-    </dl>
-
+  <Wrapper variant="grid" class="hero-statement pt-32 lg:pt-48">
     <Text
       tag="h1"
       variant="textLG"
-      class="text-muted-foreground mt-32 max-w-xl leading-snug text-pretty lg:mt-48"
+      class="text-muted-foreground max-w-xl leading-snug text-pretty"
     >
       Privacy-friendly
       <span class="text-foreground">web analytics that count the money.</span>
