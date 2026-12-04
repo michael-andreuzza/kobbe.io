@@ -1,0 +1,49 @@
+---
+/**
+ * A row of small uppercase details under the hero screenshot: muted labels,
+ * values in ink, four columns on lg.
+ */
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import { APP_DEMO_URL } from "@/lib/site-mega-menu";
+
+const details = [
+  { label: "Kobbe", lines: ["Web analytics", "for founders and small teams"] },
+  { label: "Made in", lines: ["Åland Islands", "European Union"] },
+  { label: "Used by", lines: ["Marketer.com", "Lexington Themes"] },
+];
+---
+
+<section>
+  <Wrapper variant="grid" class="py-12">
+    <dl class="grid grid-cols-2 gap-x-8 gap-y-6 text-xs uppercase lg:col-span-full lg:grid-cols-4">
+      {
+        details.map((detail) => (
+          <div class="flex gap-3">
+            <dt class="text-muted-foreground shrink-0">{detail.label}</dt>
+            <dd class="text-foreground">
+              {detail.lines.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+      <div class="flex gap-3">
+        <dt class="text-muted-foreground shrink-0">Try it</dt>
+        <dd>
+          <a
+            href={`${APP_DEMO_URL}?range=30d`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-foreground hover:text-muted-foreground block transition-colors"
+            data-kobbe-event="Live demo"
+            data-kobbe-event-source="hero-details"
+          >
+            Live demo ↗
+          </a>
+          <span class="text-foreground block">No signup needed</span>
+        </dd>
+      </div>
+    </dl>
+  </Wrapper>
+</section>
