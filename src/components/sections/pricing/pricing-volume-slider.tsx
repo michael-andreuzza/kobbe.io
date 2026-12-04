@@ -86,7 +86,7 @@ export function PricingVolumeSlider({
         onPointerMove={handleTrackPointerMove}
       >
         <div className="bg-background absolute inset-0 overflow-hidden rounded-lg">
-          <div aria-hidden="true" className="bg-background absolute inset-0" />
+          <div aria-hidden="true" className="bg-foreground/10 absolute inset-0" />
           {/* Cover shrinks from the right so the gradient stays pinned
               to the track instead of stretching with the fill. */}
           <motion.div
