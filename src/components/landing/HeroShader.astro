@@ -1,6 +1,6 @@
 ---
 /**
- * Hero backdrop: a faint dithered grain that drifts, brightens under the
+ * Hero panel backdrop: a faint dithered grain that drifts, brightens under the
  * cursor, and every second or two sends out a brand blue ring, a sale
  * pinging in. Raw WebGL, one fragment shader. Pauses off screen and draws a
  * single still frame for reduced motion.
@@ -8,7 +8,7 @@
 ---
 
 <canvas
-  class="hero-shader pointer-events-none absolute inset-0 -z-1 size-full mask-t-from-40%"
+  class="pointer-events-none absolute inset-0 -z-1 size-full"
   aria-hidden="true"
   data-hero-shader></canvas>
 
@@ -95,7 +95,7 @@
       v += blue * 0.6;
 
       float on = step(bayer4(cell), v);
-      vec3 bg = vec3(0.035);
+      vec3 bg = vec3(0.061);
       vec3 grain = vec3(0.30);
       vec3 brand = vec3(0.31, 0.55, 1.0);
       vec3 col = mix(grain, brand, clamp(blue * 1.4, 0.0, 1.0));

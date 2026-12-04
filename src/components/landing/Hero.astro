@@ -1,17 +1,15 @@
 ---
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import { Image } from "astro:assets";
+import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
 import HeroDetails from "@/components/landing/HeroDetails.astro";
 import HeroShader from "@/components/landing/HeroShader.astro";
 ---
 
-{/* A wide empty gap, then the statement sitting right on the screenshot.
-    On lg the screenshot is clipped to a fixed height and fades out at the
-    bottom; below lg it shows in full. */}
-<section class="relative isolate flex flex-col overflow-x-clip">
-  <HeroShader />
+{/* The statement and detail row, then the dashboard rising into a panel
+    with the shader playing behind it. */}
+<section class="flex flex-col overflow-x-clip">
   <Wrapper variant="grid" class="hero-statement pt-12 lg:pt-16">
     <Text
       tag="h1"
@@ -25,20 +23,16 @@ import HeroShader from "@/components/landing/HeroShader.astro";
     <HeroDetails />
   </Wrapper>
 
-  {/* Outside the statement so it doesn't fade with .hero-statement. Spacing
-      is padding, not margin, so shadow-panel-lifted has room inside the
-      overflow clip. */}
-  <div class="hero-dashboard overflow-hidden pt-6 mask-b-from-80% lg:h-176">
+  {/* Outside the statement so it doesn't fade with .hero-statement. */}
+  <div class="hero-dashboard pt-6">
     <Wrapper>
-      <Image
+      <ScreenshotPanel
         src={heroOverview}
         alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
-        class="shadow-panel-lifted block w-full rounded-t-lg"
-        widths={[768, 1280, 1920, heroOverview.width].filter((w) => w <= heroOverview.width)}
-        sizes="(min-width: 1280px) 1216px, 100vw"
         loading="eager"
-        fetchpriority="high"
-      />
+      >
+        <HeroShader slot="backdrop" />
+      </ScreenshotPanel>
     </Wrapper>
   </div>
 </section>
