@@ -2,7 +2,7 @@
  * Kobbe marketing palette: Kromatika charcoal-dark, same values as the app's
  * dark mode.
  *
- * Fills: background (page) -> muted-surface (panels, app cards) -> dark-surface / border
+ * Fills: background (page, the app's card fill) -> muted-surface (panels) -> dark-surface / border
  * Text: foreground / muted-foreground
  * Inverted chrome (solid buttons, menus): bg-dark-background with text-surface
  *
@@ -11,9 +11,9 @@
  */
 @theme {
   /* Fills */
-  --color-background: oklch(0.139 0 0);
+  --color-background: oklch(0.168 0 0);
   --color-surface: var(--color-background);
-  --color-muted-surface: oklch(0.168 0 0);
+  --color-muted-surface: oklch(0.195 0 0);
   --color-dark-surface: oklch(0.222 0 0);
   --color-border: oklch(0.222 0 0);
   /* Text */
