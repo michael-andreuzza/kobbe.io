@@ -1,33 +1,74 @@
 ---
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
+import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview.png";
-import HeroDetails from "@/components/landing/HeroDetails.astro";
+import { Button } from "@/components/ui/button";
+import LexingtonLogo from "@/images/customers/lexington.svg";
+import MarketerLogo from "@/images/customers/marketer.svg";
+import { APP_DEMO_URL } from "@/lib/site-mega-menu";
 ---
 
-{/* The statement and detail row, then the dashboard rising into a panel. */}
+{/* On lg the overview screenshot is clipped to a fixed height and fades
+    out at the bottom; below lg it shows in full. */}
 <section class="flex flex-col overflow-x-clip">
-  <Wrapper variant="grid" class="hero-statement pt-12 lg:pt-16">
-    <Text
-      tag="h1"
-      variant="textXL"
-      class="text-muted-foreground max-w-2xl font-medium tracking-tight leading-snug text-pretty"
-    >
-      Your best marketing
-      <span class="text-foreground">might be a page you forgot about.</span>
-      <span class="block">Kobbe follows the money, not the people.</span>
-    </Text>
-    <HeroDetails />
-  </Wrapper>
+  <SectionGrid
+    lead="For founders and small teams,"
+    title="privacy-friendly web analytics that count the money too."
+    class="hero-statement pt-16 lg:pt-24"
+  >
+    <div class="flex flex-col gap-2">
+      <Text
+        tag="h1"
+        variant="displayLG"
+        class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
+      >
+        Your best marketing might be a page you forgot about.
+      </Text>
+      <Text
+        tag="p"
+        variant="textBase"
+        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
+      >
+        Kobbe ties revenue to the pages and sources behind it, so the old post
+        that keeps selling finally gets credit. It would rather miss a sale
+        than follow a person. No cookies, no banner, no bots.
+      </Text>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-wrap gap-2">
+        <Button
+          label="Live demo"
+          href={`${APP_DEMO_URL}?range=30d`}
+          variant="muted"
+          arrow="up-right"
+          external
+          data-kobbe-event="Live demo"
+          data-kobbe-event-source="hero"
+        />
+      </div>
+      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span class="text-sm font-medium">Used by</span>
+        <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
+        <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
+      </div>
+    </div>
+  </SectionGrid>
 
-  {/* Outside the statement so it doesn't fade with .hero-statement. */}
-  <div class="hero-dashboard pt-6">
+  {/* Outside SectionGrid so it doesn't fade with .hero-statement. Spacing
+      is padding, not margin, so shadow-panel-lifted has room inside the
+      overflow clip. */}
+  <div class="hero-dashboard overflow-hidden pt-14 mask-b-from-80% lg:h-176">
     <Wrapper>
-      <ScreenshotPanel
+      <Image
         src={heroOverview}
         alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
+        class="shadow-panel-lifted block w-full rounded-t-lg"
+        widths={[768, 1280, 1920, heroOverview.width].filter((w) => w <= heroOverview.width)}
+        sizes="(min-width: 1280px) 1216px, 100vw"
         loading="eager"
+        fetchpriority="high"
       />
     </Wrapper>
   </div>
@@ -59,6 +100,7 @@ import HeroDetails from "@/components/landing/HeroDetails.astro";
 
   @keyframes hero-statement-lag {
     to {
+      translate: 0 6rem;
       opacity: 0.5;
     }
   }

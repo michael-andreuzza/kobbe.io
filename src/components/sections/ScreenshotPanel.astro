@@ -2,7 +2,6 @@
 /**
  * Muted panel a product screenshot rises into from the bottom, cropped by the
  * panel edge with a progressive blur. Used full width on the 12 column grid.
- * Anything in the `backdrop` slot fills the panel behind the screenshot.
  */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -10,11 +9,10 @@ import { Image } from "astro:assets";
 interface Props {
   src: ImageMetadata;
   alt: string;
-  loading?: "lazy" | "eager";
   class?: string;
 }
 
-const { src, alt, loading = "lazy", class: className = "" } = Astro.props;
+const { src, alt, class: className = "" } = Astro.props;
 const widths = [
   ...[768, 1280, 1920, 2560].filter((width) => width < src.width),
   src.width,
@@ -23,20 +21,18 @@ const widths = [
 
 <div
   class:list={[
-    "bg-dark-surface relative isolate overflow-hidden px-4 pt-12 sm:pt-16",
+    "bg-muted-surface relative overflow-hidden rounded-lg px-4 pt-12 sm:pt-16",
     className,
   ]}
 >
-  <slot name="backdrop" />
-  <div class="relative mx-auto -mb-12 w-full max-w-6xl sm:-mb-16 lg:-mb-24">
+  <div class="relative mx-auto -mb-12 w-full max-w-5xl sm:-mb-16 lg:-mb-24">
     <Image
       src={src}
       alt={alt}
-      class="block w-full rounded-t lg:rounded-t-lg"
+      class="shadow-panel-lifted block w-full rounded-t lg:rounded-t-lg"
       widths={widths}
-      sizes="(min-width: 1152px) 1152px, 100vw"
-      loading={loading}
-      fetchpriority={loading === "eager" ? "high" : undefined}
+      sizes="(min-width: 1024px) 1024px, 100vw"
+      loading="lazy"
     />
   </div>
   <div class="progressive-blur-edge" aria-hidden="true">
