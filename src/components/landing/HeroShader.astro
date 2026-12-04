@@ -1,9 +1,8 @@
 ---
 /**
- * Hero panel backdrop: a faint dithered grain that drifts, brightens under the
- * cursor, and every second or two sends out a brand blue ring, a sale
- * pinging in. Raw WebGL, one fragment shader. Pauses off screen and draws a
- * single still frame for reduced motion.
+ * Hero panel backdrop: slow folds of light, like silk in a draft, gray with
+ * a faint brand blue tint. Raw WebGL, one fragment shader. Pauses off screen
+ * and draws a single still frame for reduced motion.
  */
 ---
 
@@ -22,9 +21,6 @@
     precision mediump float;
     uniform vec2 uRes;
     uniform float uTime;
-    uniform float uCell;
-    uniform vec3 uMouse;
-    uniform vec3 uPings[6];
 
     float hash(vec2 p) {
       p = fract(p * vec2(123.34, 456.21));
@@ -44,62 +40,34 @@
 
     float fbm(vec2 p) {
       float v = 0.0, a = 0.5;
-      for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
+      for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.0; a *= 0.5; }
       return v;
     }
 
-    float bayer4(vec2 c) {
-      vec2 m = mod(floor(c), 4.0);
-      float i = m.x + m.y * 4.0;
-      if (i < 1.0) return 0.0 / 16.0; if (i < 2.0) return 8.0 / 16.0;
-      if (i < 3.0) return 2.0 / 16.0; if (i < 4.0) return 10.0 / 16.0;
-      if (i < 5.0) return 12.0 / 16.0; if (i < 6.0) return 4.0 / 16.0;
-      if (i < 7.0) return 14.0 / 16.0; if (i < 8.0) return 6.0 / 16.0;
-      if (i < 9.0) return 3.0 / 16.0; if (i < 10.0) return 11.0 / 16.0;
-      if (i < 11.0) return 1.0 / 16.0; if (i < 12.0) return 9.0 / 16.0;
-      if (i < 13.0) return 15.0 / 16.0; if (i < 14.0) return 7.0 / 16.0;
-      if (i < 15.0) return 13.0 / 16.0; return 5.0 / 16.0;
-    }
-
     void main() {
-      vec2 px = gl_FragCoord.xy;
-      vec2 cell = floor(px / uCell);
-      vec2 c = (cell + 0.5) * uCell;
-      vec2 uv = c / uRes.y;
+      vec2 uv = gl_FragCoord.xy / uRes.y;
+      float t = uTime * 0.04;
 
-      // Drifting grain field
-      float t = uTime * 0.05;
-      vec2 q = vec2(fbm(uv * 2.2 + t), fbm(uv * 2.2 - t + 3.1));
-      float v = fbm(uv * 3.0 + q * 1.6 + vec2(t * 0.6, -t * 0.3));
-      v = smoothstep(0.35, 0.85, v) * 0.55;
+      // Domain warp twice for long, soft folds
+      vec2 q = vec2(fbm(uv * 1.4 + vec2(0.0, t)), fbm(uv * 1.4 + vec2(5.2, -t)));
+      vec2 r = vec2(
+        fbm(uv * 1.4 + 2.0 * q + vec2(1.7, 9.2) + t * 0.7),
+        fbm(uv * 1.4 + 2.0 * q + vec2(8.3, 2.8) - t * 0.5)
+      );
+      float f = fbm(uv * 1.4 + 2.2 * r);
 
-      // Cursor glow
-      if (uMouse.z > 0.0) {
-        float d = distance(c, uMouse.xy) / uRes.y;
-        v += exp(-d * d * 60.0) * 0.45 * uMouse.z;
-      }
+      // Thin bright creases where the folds turn
+      float crease = pow(1.0 - abs(sin(f * 9.0 + r.x * 3.0)), 6.0);
+      float light = f * 0.35 + crease * 0.25 * smoothstep(0.2, 0.8, r.y);
 
-      // Sale pings: a ring that grows and fades over ~2.4s
-      float blue = 0.0;
-      for (int i = 0; i < 6; i++) {
-        vec3 pg = uPings[i];
-        float age = uTime - pg.z;
-        if (age > 0.0 && age < 2.4) {
-          float r = age * 0.16;
-          float d = distance(uv, pg.xy / uRes.y);
-          float ring = exp(-pow((d - r) * 60.0, 2.0));
-          float core = exp(-d * d * 4000.0) * smoothstep(0.6, 0.0, age);
-          blue += (ring + core) * (1.0 - age / 2.4);
-        }
-      }
-      v += blue * 0.6;
-
-      float on = step(bayer4(cell), v);
       vec3 bg = vec3(0.061);
-      vec3 grain = vec3(0.30);
+      vec3 silk = vec3(0.42, 0.44, 0.5);
       vec3 brand = vec3(0.31, 0.55, 1.0);
-      vec3 col = mix(grain, brand, clamp(blue * 1.4, 0.0, 1.0));
-      gl_FragColor = vec4(mix(bg, col, on), 1.0);
+      vec3 col = bg + silk * light * 0.55 + brand * crease * 0.04 * r.x;
+
+      // Gentle film grain so the gradient never bands
+      col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.012;
+      gl_FragColor = vec4(col, 1.0);
     }
   `;
 
@@ -129,59 +97,33 @@
 
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
-    const uCell = gl.getUniformLocation(prog, "uCell");
-    const uMouse = gl.getUniformLocation(prog, "uMouse");
-    const uPings = gl.getUniformLocation(prog, "uPings");
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pings = new Float32Array(6 * 3).fill(-100);
-    let pingIndex = 0;
-    let nextPing = 0.6;
-    const mouse = { x: 0, y: 0, z: 0, target: 0 };
+    // Soft image, so a lower resolution costs nothing visible
+    const scale = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
 
     const resize = () => {
       const { width, height } = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
     resize();
     new ResizeObserver(resize).observe(canvas);
 
-    const section = canvas.parentElement!;
-    section.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = (e.clientX - rect.left) * dpr;
-      mouse.y = (rect.bottom - e.clientY) * dpr;
-      mouse.target = 1;
-    });
-    section.addEventListener("pointerleave", () => (mouse.target = 0));
-
     const draw = (time: number) => {
-      if (time > nextPing) {
-        pings[pingIndex * 3] = Math.random() * canvas.width;
-        pings[pingIndex * 3 + 1] = canvas.height * (0.15 + Math.random() * 0.6);
-        pings[pingIndex * 3 + 2] = time;
-        pingIndex = (pingIndex + 1) % 6;
-        nextPing = time + 0.9 + Math.random() * 1.6;
-      }
-      mouse.z += (mouse.target - mouse.z) * 0.08;
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, time);
-      gl.uniform1f(uCell, 3 * dpr);
-      gl.uniform3f(uMouse, mouse.x, mouse.y, mouse.z);
-      gl.uniform3fv(uPings, pings);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      draw(12);
+      draw(20);
       return;
     }
 
     let raf = 0;
     let visible = false;
-    const start = performance.now();
+    const start = performance.now() - 20000;
     const loop = () => {
       draw((performance.now() - start) / 1000);
       raf = requestAnimationFrame(loop);
