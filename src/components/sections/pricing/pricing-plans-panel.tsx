@@ -43,28 +43,28 @@ export function PricingPlansPanel({
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-muted-foreground text-xs">Events per month</p>
-          <p className="text-foreground mt-1 text-2xl font-medium tracking-tight">
+          <p className="text-foreground text-2xl font-medium tracking-tight">
             <AnimatedNumber
               value={tier.eventsCount}
               format={{ notation: "compact" }}
               className="tabular-nums"
             />
           </p>
+          <p className="text-muted-foreground mt-1 text-xs">Events per month</p>
         </div>
         <div className="flex flex-col items-end">
-          <p className="text-muted-foreground text-xs">
-            {period === "monthly"
-              ? formatTierBillingPeriodLabel(period)
-              : formatYearlyBillingBreakdownLabel(tier)}
-          </p>
           <PricingPriceDisplay
             period={period}
             displayAmount={getTierDisplayAmount(tier, period)}
             yearlyTotalAmount={period === "yearly" ? tier.yearly : undefined}
-            className="text-foreground mt-1 text-sm font-medium"
+            className="text-foreground text-sm font-medium"
             amountClassName="pr-1 text-2xl tracking-tight"
           />
+          <p className="text-muted-foreground mt-1 text-xs">
+            {period === "monthly"
+              ? formatTierBillingPeriodLabel(period)
+              : formatYearlyBillingBreakdownLabel(tier)}
+          </p>
         </div>
       </div>
 
