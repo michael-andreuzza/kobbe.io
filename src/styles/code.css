@@ -6,9 +6,9 @@
  */
 :root {
   --astro-code-background: var(--color-muted-surface);
-  --astro-code-foreground: oklch(0.576 0 0);
-  --astro-code-color-text: oklch(0.576 0 0);
-  --astro-code-token-comment: oklch(0.751 0 0);
+  --astro-code-foreground: oklch(0.75 0 0);
+  --astro-code-color-text: oklch(0.75 0 0);
+  --astro-code-token-comment: oklch(0.46 0 0);
   --astro-code-token-keyword: oklch(0.62 0.106 126.684);
   --astro-code-token-punctuation: oklch(0.7 0.155 56.883);
   --astro-code-token-link: oklch(0.62 0.05 306.519);
