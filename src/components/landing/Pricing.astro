@@ -4,12 +4,10 @@
  * plans card (billing toggle, tiers, trial CTA) and the included features
  * side by side on 6 columns each.
  */
-import { Image } from "astro:assets";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
 import { simplifiedPricingFeatures } from "@/components/sections/pricing/pricing-tiers";
-import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
 ---
 
 <section id="pricing">
@@ -32,17 +30,9 @@ import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
       class="grid gap-4 lg:col-span-full lg:grid-cols-subgrid lg:gap-x-8"
     >
       <article
-        class="bg-muted-surface text-foreground relative flex min-w-0 flex-col rounded-lg p-6 sm:p-8 lg:col-span-6"
+        class="bg-muted-surface text-foreground flex min-w-0 flex-col rounded-lg p-6 sm:p-8 lg:col-span-6"
         aria-label="Pricing plans"
       >
-        <Image
-          src={gullCoin}
-          alt=""
-          widths={[160, 320]}
-          sizes="64px"
-          loading="lazy"
-          class="pointer-events-none absolute bottom-full left-6 w-16"
-        />
         <PricingPlansPanel client:visible />
       </article>
       <article
