@@ -3,6 +3,7 @@ import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
+import HeroDetails from "@/components/landing/HeroDetails.astro";
 ---
 
 {/* A wide empty gap, then the statement sitting right on the screenshot.
@@ -19,12 +20,13 @@ import heroOverview from "@/images/assets/hero-overview-dark.png";
       <span class="text-foreground">web analytics that count the money.</span>
       <span class="block">See which pages pay off. No cookies, no banner, no bots.</span>
     </Text>
+    <HeroDetails />
   </Wrapper>
 
   {/* Outside the statement so it doesn't fade with .hero-statement. Spacing
       is padding, not margin, so shadow-panel-lifted has room inside the
       overflow clip. */}
-  <div class="hero-dashboard overflow-hidden pt-6 mask-b-from-80% lg:h-176">
+  <div class="hero-dashboard overflow-hidden pt-12 mask-b-from-80% lg:h-176">
     <Wrapper>
       <Image
         src={heroOverview}
