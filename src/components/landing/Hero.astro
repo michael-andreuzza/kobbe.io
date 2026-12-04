@@ -4,12 +4,14 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
 import HeroDetails from "@/components/landing/HeroDetails.astro";
+import HeroShader from "@/components/landing/HeroShader.astro";
 ---
 
 {/* A wide empty gap, then the statement sitting right on the screenshot.
     On lg the screenshot is clipped to a fixed height and fades out at the
     bottom; below lg it shows in full. */}
-<section class="flex flex-col overflow-x-clip">
+<section class="relative isolate flex flex-col overflow-x-clip">
+  <HeroShader />
   <Wrapper variant="grid" class="hero-statement pt-12 lg:pt-16">
     <Text
       tag="h1"
