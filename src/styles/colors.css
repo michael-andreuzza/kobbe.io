@@ -1,32 +1,32 @@
 /*
- * Kobbe marketing palette: Kromatika charcoal-dark, same values as the app's
- * dark mode.
+ * Kobbe marketing palette — warm neutrals, same model as lexingtonthemes.com.
  *
- * Fills: background (page) -> muted-surface (panels, app cards) -> dark-surface / border
- * Text: foreground / muted-foreground
- * Inverted chrome (solid buttons, menus): bg-dark-background with text-surface
+ * Light fills: background → muted-surface → border
+ * Dark fills: dark-background (= foreground)
+ * Light text: foreground / muted-foreground
+ * On dark panels: text-surface, text-surface/90, border-surface/20
  *
- * Dark-only site: one @theme block, no runtime overrides.
+ * Light-only site: one @theme block, no runtime overrides.
  * Code blocks read the palette from code.css.
  */
 @theme {
-  /* Fills */
-  --color-background: oklch(0.139 0 0);
+  /* Light fills */
+  --color-background: oklch(0.982 0.002 84.559);
   --color-surface: var(--color-background);
-  --color-muted-surface: oklch(0.168 0 0);
-  --color-dark-surface: oklch(0.222 0 0);
-  --color-border: oklch(0.222 0 0);
+  --color-muted-surface: oklch(0.965 0.004 84.559);
+  --color-dark-surface: oklch(0.94 0.006 84.567);
+  --color-border: oklch(0.912 0.006 84.559);
   /* Text */
-  --color-foreground: oklch(0.950 0.0027 286.3);
-  --color-muted-foreground: oklch(0.560 0.0030 286.3);
-  /* Inverted fills */
+  --color-foreground: oklch(0.289 0 0);
+  --color-muted-foreground: oklch(0.556 0.008 84.559);
+  /* Dark fills */
   --color-dark-background: var(--color-foreground);
-  /* Status: docs notification cards */
-  --color-destructive: oklch(0.60 0.095 12.263);
-  --color-caution: oklch(0.7 0.155 56.883);
-  --color-warning: oklch(0.66 0.065 71.707);
-  --color-info: oklch(0.65 0.12 250);
-  --color-success: oklch(0.60 0.065 164.584);
+  /* Status — docs notification cards */
+  --color-destructive: oklch(0.566 0.197 12.263);
+  --color-caution: oklch(0.7 0.17 45);
+  --color-warning: oklch(0.661 0.121 71.707);
+  --color-info: oklch(0.565 0.098 243.005);
+  --color-success: oklch(0.565 0.11 164.584);
   /* Brand */
-  --color-brand: oklch(0.68 0.17 261.7);
+  --color-brand: oklch(0.49 0.091 241.534);
 }
