@@ -4,11 +4,9 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
 import HeroDetails from "@/components/landing/HeroDetails.astro";
-import HeroShader from "@/components/landing/HeroShader.astro";
 ---
 
-{/* The statement and detail row, then the dashboard rising into a panel
-    with the shader playing behind it. */}
+{/* The statement and detail row, then the dashboard rising into a panel. */}
 <section class="flex flex-col overflow-x-clip">
   <Wrapper variant="grid" class="hero-statement pt-12 lg:pt-16">
     <Text
@@ -30,10 +28,7 @@ import HeroShader from "@/components/landing/HeroShader.astro";
         src={heroOverview}
         alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
         loading="eager"
-        tall
-      >
-        <HeroShader slot="backdrop" />
-      </ScreenshotPanel>
+      />
     </Wrapper>
   </div>
 </section>
