@@ -53,18 +53,18 @@ export function PricingPlansPanel({
           </p>
         </div>
         <div className="flex flex-col items-end">
-          <PricingPriceDisplay
-            period={period}
-            displayAmount={getTierDisplayAmount(tier, period)}
-            yearlyTotalAmount={period === "yearly" ? tier.yearly : undefined}
-            className="text-foreground text-sm font-medium"
-            amountClassName="pr-1 text-2xl tracking-tight"
-          />
-          <p className="text-muted-foreground mt-1 text-xs">
+          <p className="text-muted-foreground text-xs">
             {period === "monthly"
               ? formatTierBillingPeriodLabel(period)
               : formatYearlyBillingBreakdownLabel(tier)}
           </p>
+          <PricingPriceDisplay
+            period={period}
+            displayAmount={getTierDisplayAmount(tier, period)}
+            yearlyTotalAmount={period === "yearly" ? tier.yearly : undefined}
+            className="text-foreground mt-1 text-sm font-medium"
+            amountClassName="pr-1 text-2xl tracking-tight"
+          />
         </div>
       </div>
 
