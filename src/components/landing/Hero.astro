@@ -11,13 +11,9 @@ import MarketerLogo from "@/images/customers/marketer.svg";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
-{/*
-  The hero is exactly one screenful (minus the in-flow nav bar, 3.75rem on
-  both the mobile pill bar and the lg header), never shorter than min-h-176.
-  The overview screenshot takes whatever height is left below the buttons
-  and is clipped at the fold.
-*/}
-<section class="flex h-[calc(100svh-3.75rem)] min-h-176 flex-col overflow-x-clip">
+{/* On lg the overview screenshot is clipped to a fixed height and fades
+    out at the bottom; below lg it shows in full. */}
+<section class="flex flex-col overflow-x-clip">
   <SectionGrid
     lead="For founders and small teams,"
     title="privacy-friendly web analytics that count the money too."
@@ -71,7 +67,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
   {/* Outside SectionGrid so it doesn't fade with .hero-statement. Spacing
       is padding, not margin, so shadow-panel-lifted has room inside the
       overflow clip. */}
-  <div class="hero-dashboard min-h-0 flex-1 overflow-hidden pt-14 mask-b-from-80%">
+  <div class="hero-dashboard overflow-hidden pt-14 mask-b-from-80% lg:h-176">
     <Wrapper>
       <Image
         src={heroOverview}
