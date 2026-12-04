@@ -15,14 +15,6 @@
 }
 
 @font-face {
-  font-family: "Geist Serif";
-  src: url("/fonts/GeistSerif/GeistSerifVariable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Geist Mono";
   src: url("/fonts/GeistMono/GeistMonoVariable.woff2") format("woff2");
   font-weight: 100 900;
@@ -40,7 +32,7 @@
 
 @theme inline {
   --font-heading: var(--font-display);
-  --font-display: "Geist Serif", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-sans);
   /* Helvetica Neue from the machine; Switzer only downloads where it is missing. */
   --font-sans:
     "Helvetica Neue", "Switzer", system-ui, -apple-system, BlinkMacSystemFont,
