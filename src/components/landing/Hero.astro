@@ -1,65 +1,68 @@
 ---
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
-import { Button } from "@/components/ui/button";
-import LexingtonLogo from "@/images/customers/lexington.svg";
-import MarketerLogo from "@/images/customers/marketer.svg";
 import { APP_DEMO_URL } from "@/lib/site-mega-menu";
+
+const details = [
+  { label: "Kobbe", lines: ["Web analytics", "for founders and small teams"] },
+  { label: "Made in", lines: ["Åland Islands", "European Union"] },
+  { label: "Used by", lines: ["Marketer.com", "Lexington Themes"] },
+];
 ---
 
-{/* On lg the overview screenshot is clipped to a fixed height and fades
-    out at the bottom; below lg it shows in full. */}
+{/* A row of small details up top, a wide empty gap, then the statement
+    sitting right on the screenshot. On lg the screenshot is clipped to a
+    fixed height and fades out at the bottom; below lg it shows in full. */}
 <section class="flex flex-col overflow-x-clip">
-  <SectionGrid
-    lead="For founders and small teams,"
-    title="privacy-friendly web analytics that count the money too."
-    class="hero-statement pt-16 lg:pt-24"
-  >
-    <div class="flex flex-col gap-2">
-      <Text
-        tag="h1"
-        variant="displayMD"
-        class="max-w-lg font-medium tracking-tight leading-tight text-pretty lg:text-balance"
-      >
-        Your best marketing might be a page you forgot about.
-      </Text>
-      <Text
-        tag="p"
-        variant="textBase"
-        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-      >
-        Kobbe ties revenue to the pages and sources behind it, so the old post
-        that keeps selling finally gets credit. It would rather miss a sale
-        than follow a person. No cookies, no banner, no bots.
-      </Text>
-    </div>
-    <div class="flex flex-col gap-8">
-      <div class="flex flex-wrap gap-2">
-        <Button
-          label="Live demo"
-          href={`${APP_DEMO_URL}?range=30d`}
-          variant="muted"
-          arrow="up-right"
-          external
-          data-kobbe-event="Live demo"
-          data-kobbe-event-source="hero"
-        />
+  <Wrapper variant="grid" class="hero-statement gap-y-6 pt-8">
+    <dl class="grid grid-cols-2 gap-x-8 gap-y-6 text-xs uppercase lg:col-span-full lg:grid-cols-4">
+      {
+        details.map((detail) => (
+          <div class="flex gap-3">
+            <dt class="text-muted-foreground shrink-0">{detail.label}</dt>
+            <dd class="text-foreground">
+              {detail.lines.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+      <div class="flex gap-3">
+        <dt class="text-muted-foreground shrink-0">Try it</dt>
+        <dd>
+          <a
+            href={`${APP_DEMO_URL}?range=30d`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-foreground hover:text-muted-foreground block transition-colors"
+            data-kobbe-event="Live demo"
+            data-kobbe-event-source="hero"
+          >
+            Live demo ↗
+          </a>
+          <span class="text-foreground block">No signup needed</span>
+        </dd>
       </div>
-      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
-        <span class="text-sm font-medium">Used by</span>
-        <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
-        <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
-      </div>
-    </div>
-  </SectionGrid>
+    </dl>
 
-  {/* Outside SectionGrid so it doesn't fade with .hero-statement. Spacing
+    <Text
+      tag="h1"
+      variant="textLG"
+      class="text-muted-foreground mt-32 max-w-xl leading-snug text-pretty lg:mt-48"
+    >
+      Privacy-friendly
+      <span class="text-foreground">web analytics that count the money.</span>
+      <span class="block">See which pages pay off. No cookies, no banner, no bots.</span>
+    </Text>
+  </Wrapper>
+
+  {/* Outside the statement so it doesn't fade with .hero-statement. Spacing
       is padding, not margin, so shadow-panel-lifted has room inside the
       overflow clip. */}
-  <div class="hero-dashboard overflow-hidden pt-14 mask-b-from-80% lg:h-176">
+  <div class="hero-dashboard overflow-hidden pt-6 mask-b-from-80% lg:h-176">
     <Wrapper>
       <Image
         src={heroOverview}
