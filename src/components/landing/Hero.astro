@@ -4,12 +4,9 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
 import HeroDetails from "@/components/landing/HeroDetails.astro";
-import { Image } from "astro:assets";
-import heroPainting from "@/images/assets/hero-painting.jpg";
 ---
 
-{/* The statement and detail row, then the dashboard rising into a panel
-    in front of the painting. */}
+{/* The statement and detail row, then the dashboard rising into a panel. */}
 <section class="flex flex-col overflow-x-clip">
   <Wrapper variant="grid" class="hero-statement pt-12 lg:pt-16">
     <Text
@@ -31,17 +28,7 @@ import heroPainting from "@/images/assets/hero-painting.jpg";
         src={heroOverview}
         alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
         loading="eager"
-      >
-        <Image
-          slot="backdrop"
-          src={heroPainting}
-          alt=""
-          class="pointer-events-none absolute inset-0 -z-1 size-full object-cover"
-          widths={[768, 1280]}
-          sizes="100vw"
-          loading="eager"
-        />
-      </ScreenshotPanel>
+      />
     </Wrapper>
   </div>
 </section>
