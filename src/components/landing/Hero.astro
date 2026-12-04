@@ -2,7 +2,7 @@
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import TiltedScreenshot from "@/components/sections/TiltedScreenshot.astro";
+import { Image } from "astro:assets";
 import heroOverview from "@/images/assets/hero-overview-dark.png";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
@@ -10,6 +10,8 @@ import MarketerLogo from "@/images/customers/marketer.svg";
 import { APP_DEMO_URL } from "@/lib/site-mega-menu";
 ---
 
+{/* On lg the overview screenshot is clipped to a fixed height and fades
+    out at the bottom; below lg it shows in full. */}
 <section class="flex flex-col overflow-x-clip">
   <SectionGrid
     lead="For founders and small teams,"
@@ -54,13 +56,19 @@ import { APP_DEMO_URL } from "@/lib/site-mega-menu";
     </div>
   </SectionGrid>
 
-  {/* Outside SectionGrid so it doesn't fade with .hero-statement. */}
-  <div class="hero-dashboard pt-14">
+  {/* Outside SectionGrid so it doesn't fade with .hero-statement. Spacing
+      is padding, not margin, so shadow-panel-lifted has room inside the
+      overflow clip. */}
+  <div class="hero-dashboard overflow-hidden pt-14 mask-b-from-80% lg:h-176">
     <Wrapper>
-      <TiltedScreenshot
+      <Image
         src={heroOverview}
         alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
+        class="shadow-panel-lifted block w-full rounded-t-lg"
+        widths={[768, 1280, 1920, heroOverview.width].filter((w) => w <= heroOverview.width)}
+        sizes="(min-width: 1280px) 1216px, 100vw"
         loading="eager"
+        fetchpriority="high"
       />
     </Wrapper>
   </div>
