@@ -7,14 +7,14 @@ interface Props {
 const { variant = "default", class: extraClass = "", id } = Astro.props;
 // Map each variant to its specific classes
 const variantClasses: Record<NonNullable<Props["variant"]>, string> = {
-  nav: "mx-auto max-w-340  px-8",
+  nav: "mx-auto max-w-300  px-8",
   // Grids
-  default: "mx-auto max-w-340  px-8",
-  wide: "mx-auto px-8 max-w-340",
+  default: "mx-auto max-w-300  px-8",
+  wide: "mx-auto px-8 max-w-300",
   narrow: "mx-auto max-w-150 px-8  ",
   // Shared 12 column grid. Children span the full width unless they set
   // their own columns (see SectionGrid).
-  grid: "mx-auto grid w-full max-w-340 grid-cols-1 gap-x-8 px-8 lg:grid-cols-12 *:col-span-full",
+  grid: "mx-auto grid w-full max-w-300 grid-cols-1 gap-x-8 px-8 lg:grid-cols-12 *:col-span-full",
 
   prose: [
     // Base
