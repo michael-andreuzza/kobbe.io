@@ -164,7 +164,12 @@ const headerLinkClass =
       class="absolute top-0 right-2 left-64 hidden h-13 items-center justify-end gap-1 lg:flex"
     >
       <a href="/#pricing" class={headerLinkClass}>Pricing</a>
-      <a href={DEMO_URL} class={headerLinkClass}>Live demo</a>
+      <a
+        href={DEMO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={headerLinkClass}>Live demo</a
+      >
       <a href={APP_SIGNIN_URL} class={headerLinkClass}>Sign in</a>
       <Button
         href={APP_SIGNUP_URL}
