@@ -11,12 +11,10 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   loading?: "lazy" | "eager";
-  /** Extra top room for a backdrop that shows above the screenshot. */
-  tall?: boolean;
   class?: string;
 }
 
-const { src, alt, loading = "lazy", tall = false, class: className = "" } = Astro.props;
+const { src, alt, loading = "lazy", class: className = "" } = Astro.props;
 const widths = [
   ...[768, 1280, 1920, 2560].filter((width) => width < src.width),
   src.width,
@@ -25,8 +23,7 @@ const widths = [
 
 <div
   class:list={[
-    "bg-muted-surface relative isolate overflow-hidden px-4",
-    tall ? "pt-40 sm:pt-56 lg:pt-72" : "pt-12 sm:pt-16",
+    "bg-muted-surface relative isolate overflow-hidden px-4 pt-12 sm:pt-16",
     className,
   ]}
 >
