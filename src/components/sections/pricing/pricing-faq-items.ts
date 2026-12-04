@@ -35,7 +35,7 @@ export const pricingFaqItems = [
     id: "trial",
     question: "Do I need a credit card to start the trial?",
     answer:
-      "No. Start with a 15-day free trial without entering a card. Add billing details when you are ready to continue after the trial.",
+      "No. Start with a 30-day free trial without entering a card. Add billing details when you are ready to continue after the trial.",
   },
   {
     id: "yearly",

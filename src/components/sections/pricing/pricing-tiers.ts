@@ -81,7 +81,7 @@ export const pricingTiers = [
   },
 ] as const satisfies ReadonlyArray<PricingTier>;
 
-export const pricingTrialDays = 15;
+export const pricingTrialDays = 30;
 
 /** Maximum websites per workspace on paid plans. */
 export const PRICING_MAX_SITES_PER_WORKSPACE = 30;
