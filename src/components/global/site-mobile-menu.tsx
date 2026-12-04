@@ -255,7 +255,6 @@ export function SiteMobileMenu({ className, children }: SiteMobileMenuProps) {
             label="Start free"
             variant="solid"
             size="xs"
-            data-nav-cta=""
             data-kobbe-event="Start trial"
             data-kobbe-event-source="nav"
           />
