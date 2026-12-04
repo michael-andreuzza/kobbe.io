@@ -81,7 +81,7 @@ export function PricingVolumeSlider({
     <div className={cn("min-w-0", className)}>
       <div
         ref={trackRef}
-        className="group relative h-9 w-full touch-none cursor-grab active:cursor-grabbing"
+        className="group relative h-12 w-full touch-none cursor-grab active:cursor-grabbing"
         onPointerDown={handleTrackPointerDown}
         onPointerMove={handleTrackPointerMove}
       >
@@ -123,7 +123,7 @@ export function PricingVolumeSlider({
             animate={{ left: `${stopPercent}%` }}
             transition={reduceMotion ? { duration: 0 } : fillSpring}
           >
-            <span className="bg-background block h-5 w-1.5 rounded-full shadow-sm" />
+            <span className="bg-background block h-6 w-1.5 rounded-full shadow-sm" />
           </motion.span>
         </div>
 
