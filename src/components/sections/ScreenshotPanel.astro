@@ -28,13 +28,13 @@ const widths = [
   ]}
 >
   <slot name="backdrop" />
-  <div class="relative mx-auto -mb-12 w-full max-w-5xl sm:-mb-16 lg:-mb-24">
+  <div class="relative mx-auto -mb-12 w-full max-w-6xl sm:-mb-16 lg:-mb-24">
     <Image
       src={src}
       alt={alt}
       class="shadow-panel-lifted block w-full rounded-t lg:rounded-t-lg"
       widths={widths}
-      sizes="(min-width: 1024px) 1024px, 100vw"
+      sizes="(min-width: 1152px) 1152px, 100vw"
       loading={loading}
       fetchpriority={loading === "eager" ? "high" : undefined}
     />
