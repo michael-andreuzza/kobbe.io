@@ -39,5 +39,5 @@ const { Content } = await render(entry);
     Cross-domain handoff can use <code>sessionStorage</code> in the tab after
     you explicitly enable it.
   </NotificationCard>
-  <DocsPageNavigation docs={docs} currentId={entry.id} />
+  <DocsPageNavigation slot="pager" docs={docs} currentId={entry.id} />
 </DocsLayout>

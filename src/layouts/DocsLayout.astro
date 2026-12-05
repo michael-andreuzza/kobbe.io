@@ -2,19 +2,15 @@
 /**
  * Docs pages in the rule layout like every other page, with the docs groups
  * in the site sidebar: the doc title, a hairline, then the two-tone group
- * sentence beside the article.
- * Below it, the other docs in the same group as link rows; on /docs every
- * group is listed instead.
+ * sentence beside the article, and the previous and next doc below it.
  */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
-import DocsRows from "@/components/docs/DocsRows.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import { DocsCommandSearch } from "@/components/docs/docs-command-search";
 import { DocsPageActions } from "@/components/docs/docs-page-actions";
 import type { JsonLdBreadcrumb } from "@/lib/seo/json-ld";
@@ -92,8 +88,6 @@ const isIndex = currentPath === "/docs";
 const currentGroup = groupedNavLinks.find((group) =>
   group.items.some((item) => item.isActive),
 );
-const groupSiblings =
-  currentGroup?.items.filter((item) => !item.isActive) ?? [];
 ---
 
 <BaseLayout
@@ -135,28 +129,7 @@ const groupSiblings =
       <Wrapper variant="prose" id="markdown-content">
         <slot />
       </Wrapper>
-      {
-        isIndex &&
-          groupedNavLinks.map((group) => (
-            <div slot="full" class="mt-16 text-sm">
-              <h2 class="text-muted-foreground pb-2.5">{group.category}</h2>
-              <DocsRows items={group.items} />
-            </div>
-          ))
-      }
-      {
-        !isIndex && groupSiblings.length > 0 && (
-          <div slot="full" class="mt-16 text-sm">
-            <div class="flex items-center justify-between gap-4 pb-2.5">
-              <span class="text-muted-foreground">
-                More in {currentGroup?.category}
-              </span>
-              <ArrowLink label="All docs" href="/docs" />
-            </div>
-            <DocsRows items={groupSiblings} />
-          </div>
-        )
-      }
+      <slot name="pager" slot="full" />
     </RuleSection>
   </article>
   <DocsCommandSearch client:load hideTrigger items={siteSearchItems} />
