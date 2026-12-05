@@ -1,5 +1,4 @@
 ---
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Image } from "astro:assets";
@@ -7,56 +6,94 @@ import heroOverview from "@/images/assets/hero-overview.png";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
-import { APP_DEMO_URL } from "@/lib/site-mega-menu";
+import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const steps = [
+  {
+    title: "Paste one script tag",
+    body: "Works with any site builder or framework, about 2.5 KB.",
+  },
+  {
+    title: "Connect your revenue",
+    body: "Stripe, Polar, Paddle and more.",
+  },
+  {
+    title: "See which pages pay",
+    body: "Revenue per page, source, and campaign, without cookies.",
+  },
+];
 ---
 
 {/* On lg the overview screenshot is clipped to a fixed height and fades
     out at the bottom; below lg it shows in full. */}
 <section class="flex flex-col overflow-x-clip">
-  <SectionGrid
-    lead="For founders and small teams,"
-    title="privacy-friendly web analytics that count the money too."
-    class="hero-statement pt-16 lg:pt-24"
+  <Wrapper
+    variant="grid"
+    class="hero-statement content-center gap-y-10 pt-16 lg:min-h-svh lg:pt-0"
   >
-    <div class="flex flex-col gap-2">
-      <Text
-        tag="h1"
-        variant="displayLG"
-        class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
-      >
-        Your best marketing might be a page you forgot about.
-      </Text>
-      <Text
-        tag="p"
-        variant="textBase"
-        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-      >
-        Kobbe ties revenue to the pages and sources behind it, so the old post
-        that keeps selling finally gets credit. It would rather miss a sale
-        than follow a person. No cookies, no banner, no bots.
-      </Text>
-    </div>
-    <div class="flex flex-col gap-8">
-      <div class="flex flex-wrap gap-2">
-        <Button
-          label="Live demo"
-          href={`${APP_DEMO_URL}?range=30d`}
-          variant="muted"
-          arrow="up-right"
-          external
-          data-kobbe-event="Live demo"
-          data-kobbe-event-source="hero"
-        />
+    <Text
+      tag="h1"
+      variant="displayLG"
+      class="max-w-4xl font-medium tracking-tight leading-tight text-balance lg:col-span-full"
+    >
+      Your best marketing might be<br class="hidden lg:block" /> a page you forgot about.
+    </Text>
+    <div
+      class="border-border grid gap-10 border-t pt-6 lg:col-span-full lg:grid-cols-2"
+    >
+      <div class="flex flex-col gap-8">
+        <Text
+          tag="p"
+          variant="textBase"
+          class="text-muted-foreground max-w-md leading-relaxed text-pretty"
+        >
+          Kobbe ties revenue to the pages and sources behind it, so the old
+          post that keeps selling finally gets credit. It would rather miss a
+          sale than follow a person. No cookies, no banner, no bots.
+        </Text>
+        <div class="flex flex-wrap gap-2">
+          <Button
+            label="Start free for 30 days"
+            href={APP_SIGNUP_URL}
+            arrow
+            data-kobbe-event="Start trial"
+            data-kobbe-event-source="hero"
+          />
+          <Button
+            label="Live demo"
+            href={`${APP_DEMO_URL}?range=30d`}
+            variant="muted"
+            arrow="up-right"
+            external
+            data-kobbe-event="Live demo"
+            data-kobbe-event-source="hero"
+          />
+        </div>
+        <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span class="text-sm font-medium">Used by</span>
+          <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
+          <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
+        </div>
       </div>
-      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
-        <span class="text-sm font-medium">Used by</span>
-        <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
-        <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
-      </div>
+      <ol class="border-border border-b">
+        {
+          steps.map((step, index) => (
+            <li class="border-border grid grid-cols-12 gap-4 border-t py-4 first:border-t-0 first:pt-0">
+              <span class="text-muted-foreground col-span-2 text-sm tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div class="col-span-10 flex flex-col gap-1">
+                <span class="text-foreground text-sm font-medium">{step.title}</span>
+                <span class="text-muted-foreground text-sm text-pretty">{step.body}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
     </div>
-  </SectionGrid>
+  </Wrapper>
 
-  {/* Outside SectionGrid so it doesn't fade with .hero-statement. Spacing
+  {/* Outside the statement so it doesn't fade with .hero-statement. Spacing
       is padding, not margin, so shadow-panel-lifted has room inside the
       overflow clip. */}
   <div class="hero-dashboard overflow-hidden pt-14 mask-b-from-80% lg:h-176">

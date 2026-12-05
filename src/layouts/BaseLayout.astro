@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import Navigation from "@/components/global/Navigation.astro";
+import SiteSidebar from "@/components/global/SiteSidebar.astro";
 import Footer from "@/components/landing/Footer.astro";
 import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
 
@@ -29,6 +30,9 @@ interface Props {
   nav?: boolean | "mobile";
   /** Render the CTA + site footer. Docs and the 404 page turn it off. */
   footer?: boolean;
+  /** Desktop navigation chrome: the top header or the fixed left sidebar
+   * with grain. Mobile always uses the header menu. */
+  shell?: "header" | "sidebar";
 }
 
 const {
@@ -48,7 +52,11 @@ const {
   blurClass,
   nav = true,
   footer = true,
+  shell = "header",
 } = Astro.props;
+
+const sidebar = shell === "sidebar";
+const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 ---
 
 <html lang="en">
@@ -228,13 +236,23 @@ const {
     </script>
   </head>
   <body class="bg-background flex min-h-svh min-w-0 flex-col antialiased">
-    {nav && <Navigation desktop={nav !== "mobile"} />}
+    {nav && <Navigation desktop={nav !== "mobile" && !sidebar} />}
+    {nav && sidebar && <SiteSidebar />}
+    {
+      sidebar && (
+        <div
+          class="pointer-events-none fixed inset-0 z-60 opacity-25 mix-blend-multiply"
+          style={`background-image: ${grain}`}
+          aria-hidden="true"
+        />
+      )
+    }
     {
       /* No `isolate` here: it would trap the page's fixed UI (mobile nav card,
         floating mega menu) in main's stacking context, painting it below the
         body-level progressive blur. */
     }
-    <main class="min-w-0 grow">
+    <main class={`min-w-0 grow ${sidebar ? "lg:ml-72" : ""}`.trim()}>
       <slot />
       {footer && <Footer />}
     </main>

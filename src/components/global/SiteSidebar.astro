@@ -1,0 +1,230 @@
+---
+/**
+ * Desktop sidebar shell: logo on top, hairline nav rows at mid-height, the
+ * trial CTA at the bottom. "Product" and "Guides" open a mega panel that
+ * slides out beside the sidebar, over the content. Mobile keeps the header
+ * menu from Navigation.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import Logo from "@/components/assets/Logo.astro";
+import { Button } from "@/components/ui/button";
+import {
+  APP_DEMO_URL,
+  APP_SIGNIN_URL,
+  APP_SIGNUP_URL,
+} from "@/lib/site-mega-menu";
+import { siteMenuColumns } from "@/lib/site-menu-columns";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+type NavRow =
+  | { label: string; href: string; external?: boolean }
+  | { label: string; panel: string };
+
+const rows: NavRow[] = [
+  { label: "Home", href: "/" },
+  { label: "Product", panel: "product" },
+  { label: "Guides", panel: "guides" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Changelog", href: "/changelog" },
+  { label: "Live demo", href: `${APP_DEMO_URL}?range=30d`, external: true },
+  { label: "Sign in", href: APP_SIGNIN_URL },
+];
+
+const panels = [
+  {
+    id: "product",
+    columns: siteMenuColumns.filter((c) => ["product", "docs"].includes(c.id)),
+  },
+  {
+    id: "guides",
+    columns: siteMenuColumns.filter((c) =>
+      ["install", "revenue", "import"].includes(c.id),
+    ),
+  },
+];
+
+const isActive = (href: string) => href === pathname;
+---
+
+<div class="hidden lg:block" data-sidebar>
+  <aside
+    class="bg-background border-border fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r px-6 py-6"
+  >
+    <a href="/" class="flex items-center gap-2" aria-label="Kobbe home">
+      <Logo class="text-foreground size-5" />
+      <span class="text-foreground text-base font-medium tracking-tight">Kobbe</span>
+    </a>
+
+    <nav class="my-auto" aria-label="Primary">
+      <ul class="border-border border-b">
+        {
+          rows.map((row) => (
+            <li class="border-border border-t">
+              {"panel" in row ? (
+                <button
+                  type="button"
+                  class="text-muted-foreground hover:text-foreground aria-expanded:text-foreground flex w-full items-center justify-between py-2.5 pl-4 text-left text-sm transition-colors"
+                  aria-expanded="false"
+                  aria-controls={`sidebar-panel-${row.panel}`}
+                  data-panel-trigger={row.panel}
+                >
+                  {row.label}
+                  <span aria-hidden="true" class="text-xs">+</span>
+                </button>
+              ) : (
+                <a
+                  href={row.href}
+                  {...(row.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  aria-current={isActive(row.href) ? "page" : undefined}
+                  class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center py-2.5 pl-4 text-sm transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
+                >
+                  {row.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex flex-col gap-2">
+      <Button
+        href={APP_SIGNUP_URL}
+        label="Start free for 30 days"
+        variant="solid"
+        block
+        arrow
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="sidebar"
+      />
+      <p class="text-muted-foreground text-xs">No card required.</p>
+    </div>
+  </aside>
+
+  {
+    panels.map((panel) => (
+      <div
+        id={`sidebar-panel-${panel.id}`}
+        class="bg-background border-border fixed inset-y-0 left-72 z-40 hidden w-160 flex-col justify-center border-r px-10"
+        data-panel={panel.id}
+      >
+        <div
+          class="grid gap-x-10 gap-y-8"
+          style={`grid-template-columns: repeat(${panel.columns.length}, minmax(0, 1fr))`}
+        >
+          {panel.columns.map((section) => (
+            <div>
+              {section.seeAllHref ? (
+                <a
+                  href={section.seeAllHref}
+                  class="group text-foreground border-border flex items-center justify-between gap-3 border-b pb-2.5 text-sm font-medium"
+                  aria-label={`See all ${section.title.toLowerCase()}`}
+                >
+                  {section.title}
+                  <HugeiconsIcon
+                    icon={ArrowDownRight01Icon}
+                    size={16}
+                    strokeWidth={2}
+                    className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                <p class="text-foreground border-border border-b pb-2.5 text-sm font-medium">
+                  {section.title}
+                </p>
+              )}
+              <ul class="mt-3 flex flex-col">
+                {section.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="text-muted-foreground hover:text-foreground flex items-center gap-2 py-1.5 text-sm transition-colors"
+                    >
+                      {link.logo ? (
+                        <img
+                          src={link.logo.src}
+                          alt=""
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          class="size-4 shrink-0 rounded-xs object-contain"
+                        />
+                      ) : null}
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // Hovering or clicking a panel row opens its mega panel beside the
+  // sidebar; leaving both, Escape, an outside click, or picking a link closes it.
+  function bindSidebar() {
+    const root = document.querySelector<HTMLElement>("[data-sidebar]");
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = "true";
+
+    const triggers = root.querySelectorAll<HTMLButtonElement>("[data-panel-trigger]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
+    let closeTimer: number | undefined;
+
+    const open = (id: string | null) => {
+      window.clearTimeout(closeTimer);
+      panels.forEach((panel) => {
+        const show = panel.dataset.panel === id;
+        panel.classList.toggle("hidden", !show);
+        panel.classList.toggle("flex", show);
+      });
+      triggers.forEach((trigger) =>
+        trigger.setAttribute("aria-expanded", String(trigger.dataset.panelTrigger === id)),
+      );
+    };
+    const scheduleClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => open(null), 150);
+    };
+
+    triggers.forEach((trigger) => {
+      const id = trigger.dataset.panelTrigger ?? null;
+      trigger.addEventListener("mouseenter", () => open(id));
+      // Hover already opened it for pointer clicks; only keyboard toggles.
+      trigger.addEventListener("click", (event) => {
+        const expanded = trigger.getAttribute("aria-expanded") === "true";
+        open(event.detail === 0 && expanded ? null : id);
+      });
+    });
+    root.querySelectorAll("a:not([data-panel] a)").forEach((link) =>
+      link.addEventListener("mouseenter", () => open(null)),
+    );
+    panels.forEach((panel) => {
+      panel.addEventListener("mouseenter", () => window.clearTimeout(closeTimer));
+      panel.addEventListener("mouseleave", scheduleClose);
+      panel.addEventListener("click", (event) => {
+        if ((event.target as HTMLElement).closest("a")) open(null);
+      });
+    });
+    root.querySelector("aside")?.addEventListener("mouseleave", scheduleClose);
+    document.addEventListener("click", (event) => {
+      if (!root.contains(event.target as Node)) open(null);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") open(null);
+    });
+  }
+
+  document.addEventListener("astro:page-load", bindSidebar);
+  bindSidebar();
+</script>

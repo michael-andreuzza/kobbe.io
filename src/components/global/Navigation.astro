@@ -14,12 +14,8 @@ import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
 import { SiteMobileMenu } from "@/components/global/site-mobile-menu";
 import Logo from "@/components/assets/Logo.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import {
-  APP_SIGNIN_URL,
-  APP_SIGNUP_URL,
-  siteMegaMenuGuideGroups,
-  siteNavLinks,
-} from "@/lib/site-mega-menu";
+import { APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import { siteMenuColumns } from "@/lib/site-menu-columns";
 
 interface Props {
   /** Render the desktop header. The docs shell has its own. */
@@ -30,43 +26,8 @@ const { desktop = true } = Astro.props;
 
 const DEMO_URL = "https://app.kobbe.io/demo/kobbe-studio?range=30d";
 
-// Five columns of plain lists, all styled alike. Picks come from the list
-// shared with the mobile panel; install and revenue index links are skipped
-// since their guide groups carry a "See all" arrow instead.
-type MenuSection = {
-  title: string;
-  seeAllHref?: string;
-  links: { href: string; label: string; logo?: { src: string } }[];
-};
-
-const productIds = ["features", "ai-agents", "compare"];
-const pick = (id: string) => siteNavLinks.find((link) => link.id === id);
-const productLinks = [
-  pick("features"),
-  { href: "/docs", label: "Docs" },
-  { href: "/changelog", label: "Changelog" },
-  pick("ai-agents"),
-  pick("compare"),
-].filter((link) => link != null);
-const docsPageLinks = siteNavLinks.filter(
-  (link) =>
-    !productIds.includes(link.id) &&
-    link.id !== "install-guides" &&
-    link.id !== "revenue-attribution",
-);
-const guideGroup = (id: string) =>
-  siteMegaMenuGuideGroups.find((group) => group.id === id);
-const installGroup = guideGroup("install");
-const revenueGroup = guideGroup("revenue");
-const importGroup = guideGroup("import");
-
-const menuColumns: MenuSection[] = [
-  { title: "Product", links: productLinks },
-  { title: "Docs", seeAllHref: "/docs", links: docsPageLinks },
-  installGroup,
-  revenueGroup,
-  importGroup,
-].filter((section) => section != null);
+// Five columns of plain lists, all styled alike.
+const menuColumns = siteMenuColumns;
 ---
 
 {desktop && (
