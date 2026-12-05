@@ -12,6 +12,7 @@ import BrandLogo from "@/components/foundations/BrandLogo.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { Image } from "astro:assets";
+import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import RevenueJourneyWidget from "@/components/widgets/RevenueJourneyWidget.astro";
 import RevenueProvidersWidget from "@/components/widgets/RevenueProvidersWidget.astro";
 import RevenueRefundsWidget from "@/components/widgets/RevenueRefundsWidget.astro";
@@ -83,14 +84,10 @@ const screenshot = (image: ImageMetadata) => ({
       headingTag="h1"
       class="pt-6 lg:pt-8"
     >
-      <Image
+      <HeroScreenshot
         slot="media"
         src={revenuePage}
         alt="The Kobbe revenue page: gross, refunds, net and attributed revenue, attribution coverage, and revenue per landing page"
-        class="shadow-panel-lifted block w-full rounded-lg"
-        {...screenshot(revenuePage)}
-        loading="eager"
-        fetchpriority="high"
       />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Connect your payment provider, and Kobbe ties sales to the page,

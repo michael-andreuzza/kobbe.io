@@ -1,7 +1,7 @@
 ---
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import { Image } from "astro:assets";
+import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import heroOverview from "@/images/assets/hero-overview.png";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
@@ -9,23 +9,12 @@ import MarketerLogo from "@/images/customers/marketer.svg";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 ---
 
-<section class="flex flex-col gap-10 pt-6 lg:pt-8">
+<section class="flex flex-col gap-8 pt-6 lg:pt-8">
   <Wrapper variant="grid">
-    <div
-      class="shadow-panel-lifted overflow-hidden rounded-lg lg:h-[calc(100svh-26rem)] lg:min-h-80"
-    >
-      <Image
-        src={heroOverview}
-        alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
-        class="block size-full object-cover object-top"
-        widths={[768, 1280, 1920, heroOverview.width].filter(
-          (w) => w <= heroOverview.width,
-        )}
-        sizes="(min-width: 1280px) 1216px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </div>
+    <HeroScreenshot
+      src={heroOverview}
+      alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
+    />
   </Wrapper>
 
   <Wrapper variant="grid" class="gap-y-8">
