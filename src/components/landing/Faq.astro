@@ -1,14 +1,11 @@
 ---
 /**
- * Landing FAQ: the heading and two-tone sentence, then every question and
- * answer open in full width hairline rows, question left, answer right.
- * Carries the #faq anchor used by the footer, site search, and the
+ * Landing FAQ: the heading, then the two-tone sentence beside a compact
+ * accordion. Carries the #faq anchor used by the footer, site search, and the
  * /support/faq stub.
  */
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
-import Text from "@/components/foundations/elements/Text.astro";
-import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import { landingFaqItems } from "@/components/landing/landing-faq-items";
+import { LandingFaq } from "@/components/landing/landing-faq";
 ---
 
 <section id="faq">
@@ -17,24 +14,6 @@ import { landingFaqItems } from "@/components/landing/landing-faq-items";
     title="the doubts worth having, answered."
     heading="What people ask right before they switch"
   >
-    <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-      Something else on your mind? Write to us.
-    </Text>
-    <ArrowLink label="Contact support" href="/support/contact" />
-
-    <dl slot="full" class="border-border border-b">
-      {
-        landingFaqItems.map((item) => (
-          <div class="border-border grid gap-2 border-t py-6 lg:grid-cols-2 lg:gap-10">
-            <dt class="text-foreground text-base font-medium text-pretty">
-              {item.question}
-            </dt>
-            <dd class="text-muted-foreground max-w-xl text-base leading-relaxed text-pretty">
-              {item.answer}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <LandingFaq client:visible />
   </RuleSection>
 </section>

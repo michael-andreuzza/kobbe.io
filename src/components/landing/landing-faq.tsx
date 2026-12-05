@@ -1,6 +1,3 @@
-import { PlusSignIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
 import type { PricingFaqItem } from "@/components/sections/pricing/pricing-faq-items";
 import { landingFaqItems } from "@/components/landing/landing-faq-items";
 import {
@@ -19,17 +16,17 @@ import { cn } from "@/lib/utils";
 function LandingFaqItem({ item }: { item: PricingFaqItem }) {
   return (
     <AccordionItem value={item.id} className="last:border-b">
-      <AccordionTrigger className="gap-6 py-5 text-base font-medium hover:text-foreground [&[data-panel-open]_svg]:rotate-45">
+      <AccordionTrigger className="group text-muted-foreground hover:text-foreground data-panel-open:text-foreground gap-6 py-2.5 text-sm font-normal">
         <span>{item.question}</span>
-        <HugeiconsIcon
-          icon={PlusSignIcon}
-          aria-hidden
-          strokeWidth={1.5}
-          className="text-muted-foreground size-4 shrink-0 transition-transform duration-300 motion-reduce:transition-none"
-        />
+        <span aria-hidden className="text-xs group-data-panel-open:hidden">
+          +
+        </span>
+        <span aria-hidden className="hidden text-xs group-data-panel-open:inline">
+          −
+        </span>
       </AccordionTrigger>
       <AccordionPanel>
-        <p className="text-muted-foreground max-w-xl pb-6 text-base leading-relaxed text-pretty">
+        <p className="text-muted-foreground max-w-md pb-4 text-sm leading-relaxed text-pretty">
           {item.answer}
         </p>
       </AccordionPanel>
