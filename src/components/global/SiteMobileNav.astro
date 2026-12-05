@@ -28,6 +28,7 @@ const rows: NavRow[] = [
   { label: "Features", panel: "features" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
+  { label: "Docs", href: "/docs" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Changelog", href: "/changelog" },
   { label: "Sign in", href: APP_SIGNIN_URL },
@@ -40,7 +41,8 @@ const panelColumns = {
   ),
 };
 
-const isActive = (href: string) => href === pathname;
+const isActive = (href: string) =>
+  href === pathname || (href === "/docs" && pathname.startsWith("/docs/"));
 
 const rowClass =
   "text-muted-foreground hover:text-foreground flex w-full items-center justify-between py-2.5 pl-4 text-sm transition-colors";

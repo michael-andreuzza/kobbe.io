@@ -1,17 +1,17 @@
 ---
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+/**
+ * Docs pages in the sidebar shell and rule layout: the page title as the
+ * heading, a hairline, then a split row with the docs navigation on the left
+ * (sticky on lg) and the article on the right. Below lg the navigation
+ * collapses into the page select.
+ */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
-import Logo from "@/components/assets/Logo.astro";
-import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
-import { SidebarGroups } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
+import DocsNav from "@/components/docs/DocsNav.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import ToCScript from "@/components/foundations/scripts/ToCScript.astro";
-import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 import {
   DocsCommandSearch,
   DocsCommandSearchTrigger,
@@ -21,7 +21,6 @@ import { DocsPageSelect } from "@/components/docs/docs-page-select";
 import type { JsonLdBreadcrumb } from "@/lib/seo/json-ld";
 import { buildDocsNavLinks, groupDocsNavLinks } from "@/lib/docs-navigation";
 import { buildSiteSearchItems } from "@/lib/site-search";
-import { APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 
 interface Props {
   title?: string;
@@ -43,7 +42,7 @@ const {
   markdownHref,
 } = Astro.props;
 // At build time `format: "file"` makes pathname end in ".html"; normalise
-// so active-page matching (sidebar, page select, breadcrumbs) works on live.
+// so active-page matching (navigation, page select, breadcrumbs) works on live.
 const currentPath = Astro.url.pathname
   .replace(/\.html$/, "")
   .replace(/\/$/, "");
@@ -62,7 +61,7 @@ const jsonLdBreadcrumbs: JsonLdBreadcrumb[] =
         },
       ];
 
-/** Stable sidebar order so Dashboard stats sits under Get started (not after long guide groups). */
+/** Stable group order so Dashboard stats sits under Get started (not after long guide groups). */
 const NAV_GROUP_ORDER = [
   "Get started",
   "Dashboard stats",
@@ -93,205 +92,100 @@ const siteSearchItems = buildSiteSearchItems(allDocs);
 const currentGroup = groupedNavLinks.find((group) =>
   group.items.some((item) => item.isActive),
 )?.category;
-
-const DEMO_URL = "https://app.kobbe.io/demo/kobbe-studio?range=30d";
-const headerLinkClass =
-  "text-muted-foreground hover:text-foreground px-2 py-1.5 text-sm font-medium transition-colors";
 ---
 
 <BaseLayout
   title={title}
   description={description}
   jsonLdBreadcrumbs={jsonLdBreadcrumbs}
-  footer={false}
-  nav="mobile"
-  blurClass="lg:hidden"
 >
-  {
-    /* Same shell as the dashboard: on lg+ the sidebar sits on the gray
-       canvas and the page lives in an inset panel that scrolls on its own.
-       Below lg it falls back to the mobile header and page select. */
-  }
-  <div data-docs-shell class="lg:bg-muted-surface lg:fixed lg:inset-0">
-    <div class="sticky top-15 z-30 lg:hidden">
-      <div class="bg-background/90 backdrop-blur">
-        <Wrapper variant="default" class="flex items-center gap-2 py-2">
-          <DocsPageSelect
-            client:load
-            groups={groupedNavLinks}
-            className="min-w-0 flex-1"
-          />
+  <Wrapper variant="grid" class="gap-y-8 pt-6 pb-24 lg:pt-8">
+    {
+      displayTitle && (
+        <Text
+          tag="h1"
+          variant="displayMD"
+          class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
+        >
+          {displayTitle}
+        </Text>
+      )
+    }
+    <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
+      <aside class="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100svh-4rem)] lg:self-start">
+        <Text
+          tag="p"
+          variant="textSM"
+          class="text-muted-foreground max-w-xs leading-normal text-pretty"
+        >
+          <a href="/docs" class="text-foreground font-medium">Docs,</a>{" "}
+          {currentGroup ?? "guides and reference"}.
+        </Text>
+        <div class="flex items-center gap-2 lg:hidden">
+          <DocsPageSelect client:load groups={groupedNavLinks} className="min-w-0 flex-1" />
           <DocsCommandSearchTrigger client:load iconOnly />
+        </div>
+        <nav
+          aria-label="Docs navigation"
+          data-docs-nav
+          class="hidden min-h-0 overflow-y-auto overscroll-contain lg:block lg:max-w-xs"
+        >
+          <button
+            type="button"
+            class="border-border text-muted-foreground hover:text-foreground flex w-full items-center border-t py-2.5 text-sm transition-colors"
+            data-docs-search-open
+          >
+            Search
+          </button>
+          <DocsNav groups={groupedNavLinks} />
+        </nav>
+      </aside>
+
+      <div class="flex min-w-0 flex-col gap-8">
+        {
+          (description || markdown) && (
+            <div class="flex flex-col gap-4">
+              {description && (
+                <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+                  {description}
+                </Text>
+              )}
+              {markdown && (
+                <DocsPageActions
+                  client:load
+                  markdown={markdown}
+                  markdownHref={markdownHref}
+                  className="hidden sm:flex"
+                />
+              )}
+            </div>
+          )
+        }
+        <Wrapper variant="prose" id="markdown-content" class="prose-headings:scroll-mt-8">
+          <slot />
         </Wrapper>
       </div>
     </div>
-
-    <aside class="absolute inset-y-0 left-0 hidden w-64 flex-col pl-1 lg:flex">
-      <div class="flex shrink-0 flex-col gap-2 p-2">
-        <div class="flex h-9 items-center gap-2 pl-2 text-sm font-medium">
-          <a
-            href="/"
-            class="text-foreground flex items-center gap-2 transition-opacity hover:opacity-70"
-          >
-            <Logo class="size-4.5" />
-            Kobbe
-          </a>
-          <span class="text-muted-foreground/50" aria-hidden="true">/</span>
-          <a
-            href="/docs"
-            class="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Docs
-          </a>
-        </div>
-        <DocsCommandSearchTrigger client:load />
-      </div>
-      <nav
-        aria-label="Docs navigation"
-        data-docs-nav
-        data-lenis-prevent
-        class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-3 pb-8 scrollbar-none!"
-      >
-        <SidebarGroups groups={groupedNavLinks} />
-      </nav>
-    </aside>
-
-    {
-      /* Site links sit on the canvas above the panel, level with the
-         Kobbe / Docs row in the sidebar. */
-    }
-    <header
-      class="absolute top-0 right-2 left-64 hidden h-13 items-center justify-end gap-1 lg:flex"
-    >
-      <a href="/#pricing" class={headerLinkClass}>Pricing</a>
-      <a
-        href={DEMO_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class={headerLinkClass}>Live demo</a
-      >
-      <a href={APP_SIGNIN_URL} class={headerLinkClass}>Sign in</a>
-      <Button
-        href={APP_SIGNUP_URL}
-        size="sm"
-        className="ml-1"
-        label="Start free for 30 days"
-      />
-    </header>
-
-    <div class="relative lg:absolute lg:top-13 lg:right-2 lg:bottom-2 lg:left-64">
-      <div
-        data-docs-panel
-        data-progressive-blur-scroll
-        data-lenis-prevent
-        class="bg-background lg:shadow-panel lg:h-full lg:overflow-y-auto lg:overscroll-y-contain lg:rounded-lg"
-      >
-        <div>
-          <div
-            class="mx-auto flex w-full max-w-6xl gap-16 px-8 py-10 lg:px-12 lg:py-12"
-          >
-            {
-              /* min-w-0 lets this column shrink below the widest code block,
-                so long lines scroll inside the pre instead of widening the page. */
-            }
-            <div class="mx-auto w-full max-w-3xl min-w-0">
-              <Wrapper
-                variant="prose"
-                id="markdown-content"
-                class="prose-headings:scroll-mt-8"
-              >
-                {
-                  displayTitle && (
-                    <header class="not-prose pb-8">
-                      <div class="flex items-center justify-between gap-4">
-                      <nav
-                        aria-label="Breadcrumb"
-                        class="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm"
-                      >
-                        <a
-                          href="/docs"
-                          class="hover:text-foreground transition-colors"
-                        >
-                          Docs
-                        </a>
-                        {currentGroup && (
-                          <>
-                            <HugeiconsIcon
-                              icon={ArrowRight01Icon}
-                              size={12}
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-                            <span>{currentGroup}</span>
-                          </>
-                        )}
-                      </nav>
-                        {markdown && (
-                          <DocsPageActions
-                            client:load
-                            markdown={markdown}
-                            markdownHref={markdownHref}
-                            className="hidden shrink-0 sm:flex"
-                          />
-                        )}
-                      </div>
-                      <h1 class="text-foreground mt-8 text-3xl leading-tight font-semibold tracking-tight text-balance">
-                        {displayTitle}
-                      </h1>
-                      {description && (
-                        <p class="text-muted-foreground mt-3 text-lg leading-snug text-pretty">
-                          {description}
-                        </p>
-                      )}
-                    </header>
-                  )
-                }
-                <slot />
-              </Wrapper>
-            </div>
-            <TableOfContents />
-          </div>
-        </div>
-      </div>
-      <ProgressiveBlur contained class="hidden rounded-b-lg lg:block" />
-    </div>
-  </div>
+  </Wrapper>
   <DocsCommandSearch client:load hideTrigger items={siteSearchItems} />
-  <ToCScript />
 </BaseLayout>
 
 <script>
-  import Lenis from "lenis";
+  // Must match DOCS_SEARCH_OPEN_EVENT in docs-command-search.tsx.
+  const DOCS_SEARCH_OPEN_EVENT = "kobbe:docs-search-open";
 
-  // The panel is its own scroll container on lg+, so the window Lenis can't
-  // reach it; give it a dedicated instance, rebuilt after every page swap.
-  const desktop = window.matchMedia("(min-width: 1024px)");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let panelLenis: Lenis | undefined;
-
-  function mountPanelLenis() {
-    panelLenis?.destroy();
-    panelLenis = undefined;
-    const panel = document.querySelector<HTMLElement>("[data-docs-panel]");
-    const content = panel?.firstElementChild;
-    if (!panel || !(content instanceof HTMLElement)) return;
-    if (!desktop.matches || reducedMotion.matches) return;
-    panelLenis = new Lenis({
-      wrapper: panel,
-      content,
-      autoRaf: true,
-      anchors: { offset: -32 },
-      allowNestedScroll: true,
-    });
-  }
-
-  // Keep the sidebar's scroll position across page swaps, and make sure the
-  // current page is visible in it.
+  // Keep the navigation's scroll position across page swaps, and make sure
+  // the current page is visible in it.
   let navScrollTop: number | undefined;
 
-  function revealActiveNavItem() {
+  function bindDocsNav() {
     const nav = document.querySelector<HTMLElement>("[data-docs-nav]");
     if (!nav) return;
+    nav
+      .querySelector("[data-docs-search-open]")
+      ?.addEventListener("click", () =>
+        window.dispatchEvent(new Event(DOCS_SEARCH_OPEN_EVENT)),
+      );
     if (navScrollTop !== undefined) nav.scrollTop = navScrollTop;
     const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
     if (!active) return;
@@ -301,41 +195,14 @@ const headerLinkClass =
       nav.scrollTop +=
         itemRect.top - navRect.top - (nav.clientHeight - itemRect.height) / 2;
     }
-    slideActiveIndicator(nav);
   }
 
-  // Slide the active pill and rail marker from the previous page's item, the
-  // way the dashboard sidebar does.
-  let previousPillTop: number | undefined;
-
-  function slideActiveIndicator(nav: HTMLElement) {
-    const from = previousPillTop;
-    previousPillTop = undefined;
-    if (from === undefined || reducedMotion.matches) return;
-    const pill = nav.querySelector<HTMLElement>("[data-docs-nav-pill]");
-    const marker = nav.querySelector<HTMLElement>("[data-docs-nav-marker]");
-    if (!pill) return;
-    const dy = from - pill.getBoundingClientRect().top;
-    if (Math.abs(dy) < 1) return;
-    const keyframes = [{ transform: `translateY(${dy}px)` }, { transform: "none" }];
-    const timing = { duration: 400, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };
-    pill.animate(keyframes, timing);
-    marker?.animate(keyframes, timing);
-  }
-
-  document.addEventListener("astro:before-preparation", () => {
-    panelLenis?.stop();
-  });
   // Groups opened or closed by hand stay that way on the next docs page;
   // the group holding the new page is always open.
   document.addEventListener("astro:before-swap", (event) => {
     const nav = document.querySelector<HTMLElement>("[data-docs-nav]");
     navScrollTop = nav?.scrollTop;
     if (!nav) return;
-    const pillRect = nav
-      .querySelector<HTMLElement>("[data-docs-nav-pill]")
-      ?.getBoundingClientRect();
-    previousPillTop = pillRect && pillRect.height > 0 ? pillRect.top : undefined;
     const nextGroups = event.newDocument.querySelectorAll<HTMLDetailsElement>(
       "[data-docs-nav-group]",
     );
@@ -347,9 +214,5 @@ const headerLinkClass =
       if (current) group.open = current.open;
     }
   });
-  document.addEventListener("astro:page-load", () => {
-    mountPanelLenis();
-    revealActiveNavItem();
-  });
-  desktop.addEventListener("change", mountPanelLenis);
+  document.addEventListener("astro:page-load", bindDocsNav);
 </script>

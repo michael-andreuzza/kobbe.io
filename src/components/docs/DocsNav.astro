@@ -1,0 +1,61 @@
+---
+/**
+ * Docs navigation in the sidebar row style: each group a hairline row that
+ * expands with +/−, its pages as compact rows below, and the current page
+ * marked with the sidebar's dot. The group holding the current page opens.
+ */
+import type { DocsNavLink } from "@/lib/docs-navigation";
+
+interface Props {
+  groups: { category: string; items: DocsNavLink[] }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<ul class="border-border border-b text-sm">
+  {
+    groups.map((group) => {
+      const active = group.items.some((item) => item.isActive);
+      return (
+        <li class="border-border border-t">
+          <details
+            class="group"
+            open={active}
+            data-docs-nav-group={group.category}
+            data-active-group={active ? "" : undefined}
+          >
+            <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between py-2.5 transition-colors [&::-webkit-details-marker]:hidden">
+              {group.category}
+              <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
+              <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
+            </summary>
+            <ul class="pb-2.5">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={item.isActive ? "page" : undefined}
+                    class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center gap-2 py-1.5 pl-4 transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
+                  >
+                    {item.logo && (
+                      <img
+                        src={item.logo.src}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        class="size-4 shrink-0 rounded-xs object-contain"
+                      />
+                    )}
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      );
+    })
+  }
+</ul>
