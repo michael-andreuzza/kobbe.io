@@ -9,6 +9,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import RuleList from "@/components/sections/RuleList.astro";
 import BotAutomationWidget from "@/components/widgets/BotAutomationWidget.astro";
 import BotPeopleWidget from "@/components/widgets/BotPeopleWidget.astro";
 import BotSilentWidget from "@/components/widgets/BotSilentWidget.astro";
@@ -130,15 +131,7 @@ const checks = [
         Filtered hits are dropped before anything is stored, and never touch
         your quota.
       </Text>
-      <ul class="grid gap-x-8 sm:grid-cols-2" role="list">
-        {
-          checks.map((check) => (
-            <li class="border-border text-foreground border-t py-4 text-base font-medium">
-              {check}
-            </li>
-          ))
-        }
-      </ul>
+      <RuleList slot="full" items={checks} />
     </RuleSection>
   </section>
 </BaseLayout>

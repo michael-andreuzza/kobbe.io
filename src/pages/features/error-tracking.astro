@@ -9,6 +9,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import RuleList from "@/components/sections/RuleList.astro";
 import ErrorCleaningWidget from "@/components/widgets/ErrorCleaningWidget.astro";
 import ErrorConversionWidget from "@/components/widgets/ErrorConversionWidget.astro";
 import ErrorGroupsWidget from "@/components/widgets/ErrorGroupsWidget.astro";
@@ -113,15 +114,7 @@ const recorded = [
         Installation → Tracking options. It needs the full tracker and a
         paid plan.
       </Text>
-      <ul class="grid gap-x-8 sm:grid-cols-2" role="list">
-        {
-          recorded.map((item) => (
-            <li class="border-border text-foreground border-t py-4 text-base font-medium">
-              {item}
-            </li>
-          ))
-        }
-      </ul>
+      <RuleList slot="full" items={recorded} />
     </RuleSection>
   </section>
 </BaseLayout>

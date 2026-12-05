@@ -9,6 +9,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import RuleList from "@/components/sections/RuleList.astro";
 import ConversionFilterWidget from "@/components/widgets/ConversionFilterWidget.astro";
 import ConversionPresetsWidget from "@/components/widgets/ConversionPresetsWidget.astro";
 import FunnelBuilderWidget from "@/components/widgets/FunnelBuilderWidget.astro";
@@ -118,15 +119,7 @@ const flows = [
       title="wherever the order of steps matters."
       heading="Every business has a step people skip"
     >
-      <ul class="grid gap-x-8 sm:grid-cols-2" role="list">
-        {
-          flows.map((flow) => (
-            <li class="border-border text-foreground border-t py-4 text-base font-medium">
-              {flow}
-            </li>
-          ))
-        }
-      </ul>
+      <RuleList slot="full" items={flows} />
     </RuleSection>
   </section>
 </BaseLayout>

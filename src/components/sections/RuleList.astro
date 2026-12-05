@@ -1,0 +1,32 @@
+---
+/**
+ * A list of short labels as compact hairline rows, in the sidebar and FAQ
+ * row style. With a label it reads as one column of a table, with the label
+ * as its muted header.
+ */
+interface Props {
+  items: string[];
+  label?: string;
+  columns?: 1 | 4;
+  class?: string;
+}
+
+const { items, label, columns = 4, class: className = "" } = Astro.props;
+---
+
+<div class:list={["text-sm", className]}>
+  {label && <h3 class="text-muted-foreground pb-2.5">{label}</h3>}
+  <ul
+    class:list={[
+      "border-border grid gap-x-8 border-b",
+      columns === 4 && "sm:grid-cols-2 lg:grid-cols-4",
+    ]}
+    role="list"
+  >
+    {
+      items.map((item) => (
+        <li class="border-border text-foreground border-t py-2.5">{item}</li>
+      ))
+    }
+  </ul>
+</div>
