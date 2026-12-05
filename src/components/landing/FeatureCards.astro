@@ -1,13 +1,12 @@
 ---
 /**
- * Stacked feature sections on the 12 column grid: a two-tone sentence on the
- * left 4 columns; heading, subtitle, and link on the right 8; then
- * a full width muted panel the product screenshot rises into from the bottom.
+ * Stacked feature sections: the product screenshot on top, then the heading,
+ * a hairline, and the two-tone sentence beside the body and link.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
-import ScreenshotPanel from "@/components/sections/ScreenshotPanel.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import { Image } from "astro:assets";
 import featureBots from "@/images/assets/feature-bots.png";
 import featureRevenue from "@/images/assets/feature-revenue.png";
 import featureRealtime from "@/images/assets/feature-realtime.png";
@@ -65,22 +64,21 @@ const features = [
   {
     features.map((feature) => (
       <section>
-        <SectionGrid lead={feature.label} title={feature.summary} class="py-24">
-          <div class="flex flex-col gap-2">
-            <Text
-              tag="h2"
-              variant="displayMD"
-              class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
-            >
-              {feature.lead}
-            </Text>
-            <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-              {feature.body}
-            </Text>
-            <ArrowLink label={feature.linkLabel} href={feature.href} class="mt-8" />
-          </div>
-          <ScreenshotPanel slot="full" src={feature.image} alt={feature.imageAlt} />
-        </SectionGrid>
+        <RuleSection lead={feature.label} title={feature.summary} heading={feature.lead}>
+          <Image
+            slot="media"
+            src={feature.image}
+            alt={feature.imageAlt}
+            class="shadow-panel-lifted block w-full rounded-lg"
+            widths={[768, 1280, 1920, feature.image.width].filter((w) => w <= feature.image.width)}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            loading="lazy"
+          />
+          <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+            {feature.body}
+          </Text>
+          <ArrowLink label={feature.linkLabel} href={feature.href} />
+        </RuleSection>
       </section>
     ))
   }

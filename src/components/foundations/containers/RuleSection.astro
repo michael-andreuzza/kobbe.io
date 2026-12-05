@@ -1,0 +1,43 @@
+---
+/**
+ * Landing section in the sidebar shell: optional media on top, the heading,
+ * a hairline, then a split row with the two-tone sentence (`lead` in ink,
+ * `title` muted) on the left and the slot content on the right. Content in
+ * the `full` slot spans the whole width below.
+ */
+import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+
+interface Props {
+  lead: string;
+  title: string;
+  heading: string;
+  class?: string;
+}
+
+const { lead, title, heading, class: className = "" } = Astro.props;
+---
+
+<Wrapper variant="grid" class={`gap-y-8 py-24 ${className}`.trim()}>
+  {Astro.slots.has("media") && <slot name="media" />}
+  <Text
+    tag="h2"
+    variant="displayMD"
+    class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
+  >
+    {heading}
+  </Text>
+  <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
+    <Text
+      tag="p"
+      variant="textSM"
+      class="text-muted-foreground max-w-xs leading-normal text-pretty"
+    >
+      <span class="text-foreground font-medium">{lead}</span>{" "}{title}
+    </Text>
+    <div class="flex min-w-0 flex-col gap-8">
+      <slot />
+    </div>
+  </div>
+  {Astro.slots.has("full") && <slot name="full" />}
+</Wrapper>
