@@ -1,12 +1,9 @@
 ---
 /**
  * The catalog in the rule layout: one section per group with its heading,
- * summary, and blurb, and the features below as a full width list of
- * hairline rows, each linking to its feature or docs page.
+ * summary, and blurb, and the features below as compact hairline rows in the
+ * sidebar style, each linking to its feature or docs page.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { featureGroups } from "@/components/features/features";
@@ -19,25 +16,12 @@ import { featureGroups } from "@/components/features/features";
         <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
           {group.blurb}
         </Text>
-        <ul slot="full" class="grid gap-x-8 sm:grid-cols-2" role="list">
+        <ul slot="full" class="border-border grid gap-x-8 border-b text-sm sm:grid-cols-2 lg:grid-cols-3" role="list">
           {group.items.map((item) => (
-            <li class="border-border border-t py-4">
-              <a href={item.href} class="group flex items-center justify-between gap-4">
-                <div class="transition-transform duration-300 group-hover:translate-x-2">
-                  <Text tag="h3" variant="textBase" class="text-foreground font-medium">
-                    {item.title}
-                  </Text>
-                  <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 text-pretty">
-                    {item.description}
-                  </Text>
-                </div>
-                <HugeiconsIcon
-                  icon={ArrowDownRight01Icon}
-                  size={16}
-                  strokeWidth={1.8}
-                  className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                  aria-hidden="true"
-                />
+            <li class="border-border border-t">
+              <a href={item.href} class="flex flex-col gap-0.5 py-2.5 transition-opacity hover:opacity-70">
+                <h3 class="text-foreground">{item.title}</h3>
+                <p class="text-muted-foreground text-pretty">{item.description}</p>
               </a>
             </li>
           ))}
