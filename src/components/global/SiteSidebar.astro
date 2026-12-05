@@ -1,11 +1,11 @@
 ---
 /**
- * Desktop sidebar shell: logo on top, hairline nav rows at mid-height, the
+ * Desktop sidebar shell: logo on top, plain nav links right under it, the
  * trial CTA at the bottom. "Product" and "Guides" open a mega panel that
  * slides out beside the sidebar, over the content. Mobile keeps the header
  * menu from Navigation.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import LogoK from "@/components/assets/LogoK.astro";
@@ -74,25 +74,25 @@ const isActive = (href: string) =>
     </a>
 
     {docsNav ? (
-      <nav class="my-6 min-h-0 grow overflow-y-auto overscroll-contain" aria-label="Docs">
+      <nav class="mt-12 min-h-0 grow overflow-y-auto overscroll-contain" aria-label="Docs">
         <DocsNav groups={docsNav} />
       </nav>
     ) : (
-    <nav class="my-auto" aria-label="Primary">
-      <ul class="border-border border-b">
+    <nav class="mt-12" aria-label="Primary">
+      <ul class="flex flex-col gap-3">
         {
           rows.map((row) => (
-            <li class="border-border border-t">
+            <li>
               {"panel" in row ? (
                 <button
                   type="button"
-                  class="text-muted-foreground hover:text-foreground aria-expanded:text-foreground flex w-full items-center justify-between py-2.5 pl-4 text-left text-sm transition-colors"
+                  class="group text-muted-foreground hover:text-foreground aria-expanded:text-foreground flex w-full items-center justify-between text-left text-sm transition-colors"
                   aria-expanded="false"
                   aria-controls={`sidebar-panel-${row.panel}`}
                   data-panel-trigger={row.panel}
                 >
                   {row.label}
-                  <span aria-hidden="true" class="text-xs">+</span>
+                  <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} className="shrink-0 transition-transform duration-200 group-aria-expanded:rotate-45" aria-hidden="true" />
                 </button>
               ) : (
                 <a
@@ -101,7 +101,7 @@ const isActive = (href: string) =>
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                   aria-current={isActive(row.href) ? "page" : undefined}
-                  class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center py-2.5 pl-4 text-sm transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
+                  class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center text-sm transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:-left-3 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
                 >
                   {row.label}
                 </a>
@@ -113,7 +113,7 @@ const isActive = (href: string) =>
     </nav>
     )}
 
-    <div class="flex flex-col gap-2">
+    <div class="mt-auto flex flex-col gap-2 pt-6">
       <Button
         href={`${APP_DEMO_URL}?range=30d`}
         label="Live demo"
@@ -164,7 +164,7 @@ const isActive = (href: string) =>
               aria-current={isActive(page.href) ? "page" : undefined}
               class="flex flex-col gap-0.5 py-2.5 text-sm transition-opacity hover:opacity-70"
             >
-              <span class="text-foreground">{page.label}</span>
+              <span class="text-foreground font-medium">{page.label}</span>
               <span class="text-muted-foreground">{page.description}</span>
             </a>
           </li>

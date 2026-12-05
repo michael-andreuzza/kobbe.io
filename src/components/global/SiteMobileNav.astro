@@ -1,10 +1,10 @@
 ---
 /**
  * Mobile navigation in the sidebar language: a fixed bar with the wordmark
- * and a Menu toggle that opens the sidebar's rows below it, over the page. Features,
+ * and a Menu toggle that opens the sidebar's links below it, over the page. Features,
  * Product, and Guides expand to the same rows as their desktop panels.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import LogoK from "@/components/assets/LogoK.astro";
@@ -54,7 +54,7 @@ const isActive = (href: string) =>
   href === pathname || (href === "/docs" && pathname.startsWith("/docs/"));
 
 const rowClass =
-  "text-muted-foreground hover:text-foreground flex w-full items-center justify-between py-2.5 pl-4 text-sm transition-colors";
+  "text-muted-foreground hover:text-foreground flex w-full items-center justify-between text-sm transition-colors";
 const headClass =
   "group text-foreground border-border flex items-center justify-between gap-3 border-b pb-2.5 text-sm font-medium";
 ---
@@ -81,8 +81,7 @@ const headClass =
     >
       <span class="group-aria-expanded:hidden">Menu</span>
       <span class="hidden group-aria-expanded:inline">Close</span>
-      <span aria-hidden="true" class="group-aria-expanded:hidden">+</span>
-      <span aria-hidden="true" class="hidden group-aria-expanded:inline">−</span>
+      <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} className="shrink-0 transition-transform duration-200 group-aria-expanded:rotate-45" aria-hidden="true" />
     </button>
   </Wrapper>
 
@@ -97,10 +96,10 @@ const headClass =
       </nav>
       ) : (
       <nav aria-label="Primary">
-        <ul class="border-border border-b">
+        <ul class="flex flex-col gap-3">
           {
             rows.map((row) => (
-              <li class="border-border border-t">
+              <li>
                 {"panel" in row ? (
                   <details class="group">
                     <summary
@@ -110,10 +109,9 @@ const headClass =
                       ]}
                     >
                       {row.label}
-                      <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
-                      <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
+                      <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} className="shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
                     </summary>
-                    <div class="flex flex-col gap-8 pt-2 pb-6 pl-4">
+                    <div class="flex flex-col gap-8 pt-4 pb-3">
                       {row.panel === "features" ? (
                         <div>
                           <a href="/features" class={headClass}>
@@ -134,7 +132,7 @@ const headClass =
                                   aria-current={isActive(page.href) ? "page" : undefined}
                                   class="flex flex-col gap-0.5 py-2.5 text-sm transition-opacity hover:opacity-70"
                                 >
-                                  <span class="text-foreground">{page.label}</span>
+                                  <span class="text-foreground font-medium">{page.label}</span>
                                   <span class="text-muted-foreground">{page.description}</span>
                                 </a>
                               </li>
@@ -197,7 +195,7 @@ const headClass =
                     aria-current={isActive(row.href) ? "page" : undefined}
                     class:list={[
                       rowClass,
-                      "aria-[current=page]:text-foreground relative justify-start aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current",
+                      "aria-[current=page]:text-foreground relative justify-start aria-[current=page]:before:absolute aria-[current=page]:before:-left-3 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current",
                     ]}
                   >
                     {row.label}
