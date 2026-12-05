@@ -101,7 +101,7 @@ export default function AgentAnswerDemo() {
   return (
     <div
       ref={rootRef}
-      className="bg-background shadow-panel-lifted flex h-84 w-72 flex-col rounded-lg"
+      className="bg-background shadow-panel-lifted flex h-84 w-full flex-col rounded-lg"
     >
       <div className="border-border/60 flex items-center justify-between border-b px-4 pt-3.5 pb-3">
         <span className="text-foreground text-sm font-medium">Chat</span>

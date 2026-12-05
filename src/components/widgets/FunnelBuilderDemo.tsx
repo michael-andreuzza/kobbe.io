@@ -134,7 +134,7 @@ export default function FunnelBuilderDemo() {
   return (
     <div
       ref={rootRef}
-      className="bg-background shadow-panel-lifted relative flex h-80 w-72 flex-col rounded-lg"
+      className="bg-background shadow-panel-lifted relative flex h-80 w-full flex-col rounded-lg"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

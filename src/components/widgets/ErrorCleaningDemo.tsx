@@ -82,7 +82,7 @@ export default function ErrorCleaningDemo() {
   return (
     <div
       ref={rootRef}
-      className="bg-background shadow-panel-lifted flex w-72 flex-col rounded-lg"
+      className="bg-background shadow-panel-lifted flex w-full flex-col rounded-lg"
     >
       <div className="border-border/60 border-b px-4 pt-3.5 pb-3">
         <span className="text-foreground text-sm font-medium">
