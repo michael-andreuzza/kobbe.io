@@ -1,8 +1,8 @@
 ---
 /**
  * Mobile navigation in the sidebar language: a hairline header with the
- * wordmark and a Menu toggle, opening a full screen sheet with the sidebar's
- * rows. Features, Product, and Guides expand inline to the same rows as their
+ * wordmark and a Menu toggle, dropping down a sheet with the sidebar's rows
+ * over the dimmed page. Features, Product, and Guides expand inline to the same rows as their
  * desktop panels, and the trial CTA sits at the bottom.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
@@ -71,12 +71,12 @@ const headClass =
 </header>
 
 <dialog
-  class="bg-background text-foreground fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-transparent lg:hidden"
+  class="bg-background text-foreground border-border fixed inset-x-0 top-0 bottom-auto m-0 h-auto max-h-dvh w-full max-w-none overflow-y-auto overscroll-contain border-b p-0 backdrop:bg-background/70 lg:hidden"
   aria-label="Menu"
   data-mobile-nav
 >
-  <div class="site-grain pointer-events-none fixed inset-0" aria-hidden="true"></div>
-  <div class="flex min-h-full flex-col">
+  <div class="site-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative flex flex-col">
     <Wrapper variant="nav" class="flex w-full items-center justify-between py-4">
       <a
         href="/"
@@ -95,7 +95,7 @@ const headClass =
       </button>
     </Wrapper>
 
-    <Wrapper variant="nav" class="flex w-full grow flex-col justify-between gap-10 py-8">
+    <Wrapper variant="nav" class="flex w-full flex-col gap-8 pt-4 pb-6">
       <nav aria-label="Primary">
         <ul class="border-border border-b">
           {
@@ -236,8 +236,8 @@ const headClass =
 </dialog>
 
 <script>
-  // The Menu button opens the sheet as a modal dialog; Close, Escape, or
-  // picking a link closes it.
+  // The Menu button opens the sheet as a modal dialog; Close, Escape, the
+  // dimmed page, or picking a link closes it.
   function bindMobileNav() {
     const dialog = document.querySelector<HTMLDialogElement>("[data-mobile-nav]");
     if (!dialog || dialog.dataset.bound) return;
@@ -254,7 +254,9 @@ const headClass =
       });
     dialog.querySelector("[data-mobile-nav-close]")?.addEventListener("click", close);
     dialog.addEventListener("click", (event) => {
-      if ((event.target as HTMLElement).closest("a")) close();
+      const target = event.target as HTMLElement;
+      // A click on the dialog itself landed on the backdrop.
+      if (target === dialog || target.closest("a")) close();
     });
     dialog.addEventListener("close", () => root.classList.remove("overflow-hidden"));
   }
