@@ -31,8 +31,9 @@ interface Props {
   nav?: boolean | "mobile";
   /** Render the CTA + site footer. Docs and the 404 page turn it off. */
   footer?: boolean;
-  /** Desktop navigation chrome: the top header or the fixed left sidebar
-   * with grain. Mobile always uses the header menu. */
+  /** Desktop navigation chrome: the fixed left sidebar with grain, or the
+   * top header. Only applies with the full nav; mobile always uses the
+   * header menu. */
   shell?: "header" | "sidebar";
 }
 
@@ -53,10 +54,10 @@ const {
   blurClass,
   nav = true,
   footer = true,
-  shell = "header",
+  shell = "sidebar",
 } = Astro.props;
 
-const sidebar = shell === "sidebar";
+const sidebar = shell === "sidebar" && nav === true;
 const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 ---
 
