@@ -230,21 +230,26 @@ const isActive = (href: string) => href === pathname;
     const triggers = root.querySelectorAll<HTMLButtonElement>("[data-panel-trigger]");
     const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
 
-    const firstRow = root.querySelector<HTMLElement>("nav li > *");
-    // Start each panel's first line level with the first sidebar row's text.
-    const alignPanels = () => {
-      if (!firstRow) return;
-      const rowTop = firstRow.getBoundingClientRect().top;
-      const rowPadding = parseFloat(getComputedStyle(firstRow).paddingTop);
-      panels.forEach((panel) => (panel.style.paddingTop = `${rowTop + rowPadding}px`));
+    const firstRow = root.querySelector<HTMLElement>("nav li");
+    // Put the line under each panel's heading on the line above the first
+    // sidebar row, so both lists share their top hairline.
+    const alignPanel = (panel: HTMLElement) => {
+      const head = panel.querySelector<HTMLElement>(".border-b");
+      if (!firstRow || !head) return;
+      panel.style.paddingTop = "0px";
+      const headBottom = head.getBoundingClientRect().bottom - panel.getBoundingClientRect().top;
+      const lineTop = firstRow.getBoundingClientRect().top;
+      panel.style.paddingTop = `${Math.max(0, lineTop + 1 - headBottom)}px`;
     };
+    const openPanel = () =>
+      root.querySelector<HTMLElement>("[data-panel]:not(.hidden)");
 
     const open = (id: string | null) => {
-      if (id) alignPanels();
       panels.forEach((panel) => {
         const show = panel.dataset.panel === id;
         panel.classList.toggle("hidden", !show);
         panel.classList.toggle("flex", show);
+        if (show) alignPanel(panel);
       });
       triggers.forEach((trigger) =>
         trigger.setAttribute("aria-expanded", String(trigger.dataset.panelTrigger === id)),
@@ -266,7 +271,10 @@ const isActive = (href: string) => href === pathname;
     document.addEventListener("click", (event) => {
       if (!root.contains(event.target as Node)) open(null);
     });
-    window.addEventListener("resize", alignPanels);
+    window.addEventListener("resize", () => {
+      const panel = openPanel();
+      if (panel) alignPanel(panel);
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") open(null);
     });
