@@ -15,7 +15,7 @@ import { featureGroups } from "@/components/features/features";
   featureGroups.map((group) => (
     <section>
       <RuleSection lead={group.lead} title={group.summary} heading={group.title}>
-        <ul slot="full" class="border-border grid gap-x-8 border-b text-sm sm:grid-cols-2" role="list">
+        <ul slot="full" class="border-border border-b text-sm" role="list">
           {group.items.map((item) => (
             <li class="border-border border-t">
               <a href={item.href} class="group flex items-center justify-between gap-4 py-3">
