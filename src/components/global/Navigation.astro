@@ -5,13 +5,13 @@
  * pill with Pricing, Live demo, Sign in, and Start free on the right, always
  * visible via sticky. The Menu trigger opens the mega menu panel with the
  * same link columns as the mobile side panel.
- * Mobile: plain header row opening the side panel with the same links.
+ * Mobile: SiteMobileNav, the sidebar rows in a full screen sheet.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
-import { SiteMobileMenu } from "@/components/global/site-mobile-menu";
+import SiteMobileNav from "@/components/global/SiteMobileNav.astro";
 import Logo from "@/components/assets/Logo.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
@@ -153,14 +153,7 @@ const menuColumns = siteMenuColumns;
 </header>
 )}
 
-<header class="sticky top-0 z-40 lg:hidden">
-  <ProgressiveBlur edge="top" />
-  <Wrapper variant="nav" class="relative">
-    <SiteMobileMenu client:load>
-      <Logo class="text-foreground size-4.5" />
-    </SiteMobileMenu>
-  </Wrapper>
-</header>
+<SiteMobileNav />
 
 <script>
   // Mega menu behavior: toggle on click, close on outside click, Escape,

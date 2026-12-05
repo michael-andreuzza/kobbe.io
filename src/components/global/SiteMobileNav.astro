@@ -1,0 +1,264 @@
+---
+/**
+ * Mobile navigation in the sidebar language: a hairline header with the
+ * wordmark and a Menu toggle, opening a full screen sheet with the sidebar's
+ * rows. Features, Product, and Guides expand inline to the same rows as their
+ * desktop panels, and the trial CTA sits at the bottom.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import LogoK from "@/components/assets/LogoK.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import { Button } from "@/components/ui/button";
+import {
+  APP_DEMO_URL,
+  APP_SIGNIN_URL,
+  APP_SIGNUP_URL,
+} from "@/lib/site-mega-menu";
+import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+type NavRow =
+  | { label: string; href: string }
+  | { label: string; panel: "features" | "product" | "guides" };
+
+const rows: NavRow[] = [
+  { label: "Home", href: "/" },
+  { label: "Features", panel: "features" },
+  { label: "Product", panel: "product" },
+  { label: "Guides", panel: "guides" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Changelog", href: "/changelog" },
+  { label: "Sign in", href: APP_SIGNIN_URL },
+];
+
+const panelColumns = {
+  product: siteMenuColumns.filter((c) => ["product", "docs"].includes(c.id)),
+  guides: siteMenuColumns.filter((c) =>
+    ["install", "revenue", "import"].includes(c.id),
+  ),
+};
+
+const isActive = (href: string) => href === pathname;
+
+const rowClass =
+  "text-muted-foreground hover:text-foreground flex w-full items-center justify-between py-2.5 pl-4 text-sm transition-colors";
+const headClass =
+  "group text-foreground border-border flex items-center justify-between gap-3 border-b pb-2.5 text-sm font-medium";
+---
+
+<header class="bg-background border-border sticky top-0 z-40 border-b lg:hidden">
+  <Wrapper variant="nav" class="flex items-center justify-between py-4">
+    <a
+      href="/"
+      class="text-foreground flex items-baseline gap-2 text-xl leading-none font-bold tracking-tight"
+      aria-label="Kobbe home"
+    >
+      <LogoK class="h-[0.72em] w-auto shrink-0" />
+      <span>kobbe</span>
+    </a>
+    <button
+      type="button"
+      class="text-foreground flex items-center gap-2 text-sm"
+      aria-haspopup="dialog"
+      data-mobile-nav-open
+    >
+      Menu <span aria-hidden="true">+</span>
+    </button>
+  </Wrapper>
+</header>
+
+<dialog
+  class="bg-background text-foreground fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-transparent lg:hidden"
+  aria-label="Menu"
+  data-mobile-nav
+>
+  <div class="site-grain pointer-events-none fixed inset-0" aria-hidden="true"></div>
+  <div class="flex min-h-full flex-col">
+    <Wrapper variant="nav" class="flex w-full items-center justify-between py-4">
+      <a
+        href="/"
+        class="text-foreground flex items-baseline gap-2 text-xl leading-none font-bold tracking-tight"
+        aria-label="Kobbe home"
+      >
+        <LogoK class="h-[0.72em] w-auto shrink-0" />
+        <span>kobbe</span>
+      </a>
+      <button
+        type="button"
+        class="text-foreground flex items-center gap-2 text-sm"
+        data-mobile-nav-close
+      >
+        Close <span aria-hidden="true">−</span>
+      </button>
+    </Wrapper>
+
+    <Wrapper variant="nav" class="flex w-full grow flex-col justify-between gap-10 py-8">
+      <nav aria-label="Primary">
+        <ul class="border-border border-b">
+          {
+            rows.map((row) => (
+              <li class="border-border border-t">
+                {"panel" in row ? (
+                  <details class="group">
+                    <summary
+                      class:list={[
+                        rowClass,
+                        "group-open:text-foreground cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+                      ]}
+                    >
+                      {row.label}
+                      <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
+                      <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
+                    </summary>
+                    <div class="flex flex-col gap-8 pt-2 pb-6 pl-4">
+                      {row.panel === "features" ? (
+                        <div>
+                          <a href="/features" class={headClass}>
+                            All features
+                            <HugeiconsIcon
+                              icon={ArrowDownRight01Icon}
+                              size={16}
+                              strokeWidth={2}
+                              className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+                              aria-hidden="true"
+                            />
+                          </a>
+                          <ul>
+                            {siteFeaturePages.map((page) => (
+                              <li class="border-border border-b">
+                                <a
+                                  href={page.href}
+                                  aria-current={isActive(page.href) ? "page" : undefined}
+                                  class="flex flex-col gap-0.5 py-2.5 text-sm transition-opacity hover:opacity-70"
+                                >
+                                  <span class="text-foreground">{page.label}</span>
+                                  <span class="text-muted-foreground">{page.description}</span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        panelColumns[row.panel].map((section) => (
+                          <div>
+                            {section.seeAllHref ? (
+                              <a
+                                href={section.seeAllHref}
+                                class={headClass}
+                                aria-label={`See all ${section.title.toLowerCase()}`}
+                              >
+                                {section.title}
+                                <HugeiconsIcon
+                                  icon={ArrowDownRight01Icon}
+                                  size={16}
+                                  strokeWidth={2}
+                                  className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            ) : (
+                              <p class="text-foreground border-border border-b pb-2.5 text-sm font-medium">
+                                {section.title}
+                              </p>
+                            )}
+                            <ul>
+                              {section.links.map((link) => (
+                                <li class="border-border border-b">
+                                  <a
+                                    href={link.href}
+                                    class="text-foreground flex items-center gap-2 py-2.5 text-sm transition-opacity hover:opacity-70"
+                                  >
+                                    {link.logo ? (
+                                      <img
+                                        src={link.logo.src}
+                                        alt=""
+                                        width={16}
+                                        height={16}
+                                        loading="lazy"
+                                        class="size-4 shrink-0 rounded-xs object-contain"
+                                      />
+                                    ) : null}
+                                    {link.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </details>
+                ) : (
+                  <a
+                    href={row.href}
+                    aria-current={isActive(row.href) ? "page" : undefined}
+                    class:list={[
+                      rowClass,
+                      "aria-[current=page]:text-foreground relative justify-start aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current",
+                    ]}
+                  >
+                    {row.label}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="flex flex-col gap-2">
+        <Button
+          href={`${APP_DEMO_URL}?range=30d`}
+          label="Live demo"
+          variant="muted"
+          block
+          arrow="up-right"
+          external
+          data-kobbe-event="Live demo"
+          data-kobbe-event-source="mobile-menu"
+        />
+        <Button
+          href={APP_SIGNUP_URL}
+          label="Start free for 30 days"
+          variant="solid"
+          block
+          arrow
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="mobile-menu"
+        />
+        <p class="text-muted-foreground text-xs">No card required.</p>
+      </div>
+    </Wrapper>
+  </div>
+</dialog>
+
+<script>
+  // The Menu button opens the sheet as a modal dialog; Close, Escape, or
+  // picking a link closes it.
+  function bindMobileNav() {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-mobile-nav]");
+    if (!dialog || dialog.dataset.bound) return;
+    dialog.dataset.bound = "true";
+
+    const root = document.documentElement;
+    const close = () => dialog.close();
+
+    document
+      .querySelector("[data-mobile-nav-open]")
+      ?.addEventListener("click", () => {
+        dialog.showModal();
+        root.classList.add("overflow-hidden");
+      });
+    dialog.querySelector("[data-mobile-nav-close]")?.addEventListener("click", close);
+    dialog.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) close();
+    });
+    dialog.addEventListener("close", () => root.classList.remove("overflow-hidden"));
+  }
+
+  document.addEventListener("astro:page-load", bindMobileNav);
+  bindMobileNav();
+</script>
