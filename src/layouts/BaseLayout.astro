@@ -36,7 +36,7 @@ interface Props {
    * header menu. */
   shell?: "header" | "sidebar";
   /** Page tint and background glow from colors.css. Neutral when unset. */
-  theme?: "clay";
+  theme?: "moss" | "stone" | "sand" | "sage";
 }
 
 const {
@@ -180,6 +180,16 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
         Inline scripts re-initialize on the astro:page-load event. */
     }
     <ClientRouter />
+    {
+      import.meta.env.DEV && (
+        <script is:inline>
+          (function () {
+            var theme = new URLSearchParams(location.search).get("theme");
+            if (theme) document.documentElement.dataset.theme = theme;
+          })();
+        </script>
+      )
+    }
     <script>
       import Lenis from "lenis";
       import "lenis/dist/lenis.css";
