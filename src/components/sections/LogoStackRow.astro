@@ -32,7 +32,7 @@ const Tag = href ? "a" : "div";
       logos.slice(0, 5).map((logo) => (
         <BrandLogo
           src={logo.src}
-          class="ring-background -ml-1.5 size-6 rounded-md object-contain ring-2 first:ml-0"
+          class="ring-background -ml-1.5 size-6 rounded-sm object-contain ring-2 first:ml-0"
           width={24}
           height={24}
         />
@@ -40,8 +40,7 @@ const Tag = href ? "a" : "div";
     }
   </span>
   <span class="text-muted-foreground tabular-nums">
-    <span class="text-foreground">{logos.length}</span>
-    {unit}
+    <span class="text-foreground">{logos.length}</span>{" "}{unit}
   </span>
   {
     href && (

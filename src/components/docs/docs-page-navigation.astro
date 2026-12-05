@@ -1,10 +1,10 @@
 ---
 /**
- * Previous and next doc as hairline rows under the article, split on the same
- * columns as the rule layout: Previous on the left, Next on the right.
+ * Previous and next doc under the article, side by side: a hairline, a small
+ * label, the doc title, and the arrow below. Next always sits on the right.
  */
 import type { CollectionEntry } from "astro:content";
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDownLeft01Icon, ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 interface Props {
@@ -27,14 +27,16 @@ const getTitle = (doc: CollectionEntry<"docs">) =>
   doc.data.navLabel ?? doc.data.title;
 
 const linkClass =
-  "group border-border flex items-center gap-4 border-y py-3 select-none [-webkit-user-drag:none]";
+  "group border-border flex flex-col border-t pt-4 select-none [-webkit-user-drag:none]";
+const iconClass =
+  "text-muted-foreground group-hover:text-foreground mt-8 shrink-0 transition-[color,translate]";
 ---
 
 {
   (previousDoc || nextDoc) && (
     <nav
       aria-label="pagination"
-      class="mt-16 grid gap-x-6 gap-y-3 text-sm lg:grid-cols-2 lg:gap-x-10"
+      class="mt-16 grid gap-x-6 gap-y-8 text-sm sm:grid-cols-2 lg:gap-x-10"
     >
       {previousDoc && (
         <a
@@ -44,17 +46,15 @@ const linkClass =
           aria-label={`Previous: ${getTitle(previousDoc)}`}
           class={linkClass}
         >
+          <span class="text-muted-foreground text-xs">Previous</span>
+          <span class="text-foreground mt-1 truncate">{getTitle(previousDoc)}</span>
           <HugeiconsIcon
-            icon={ArrowLeft01Icon}
+            icon={ArrowDownLeft01Icon}
             size={16}
             strokeWidth={1.8}
-            className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+            className={`${iconClass} group-hover:-translate-x-0.5 group-hover:translate-y-0.5`}
             aria-hidden="true"
           />
-          <span class="text-muted-foreground">Previous</span>
-          <span class="text-foreground ml-auto truncate font-medium">
-            {getTitle(previousDoc)}
-          </span>
         </a>
       )}
       {nextDoc && (
@@ -63,17 +63,15 @@ const linkClass =
           data-astro-prefetch="viewport"
           draggable="false"
           aria-label={`Next: ${getTitle(nextDoc)}`}
-          class={`${linkClass} lg:col-start-2`}
+          class={`${linkClass} sm:col-start-2`}
         >
-          <span class="text-muted-foreground">Next</span>
-          <span class="text-foreground ml-auto truncate font-medium">
-            {getTitle(nextDoc)}
-          </span>
+          <span class="text-muted-foreground text-xs">Next</span>
+          <span class="text-foreground mt-1 truncate">{getTitle(nextDoc)}</span>
           <HugeiconsIcon
-            icon={ArrowRight01Icon}
+            icon={ArrowDownRight01Icon}
             size={16}
             strokeWidth={1.8}
-            className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+            className={`${iconClass} group-hover:translate-x-0.5 group-hover:translate-y-0.5`}
             aria-hidden="true"
           />
         </a>

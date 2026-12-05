@@ -34,12 +34,12 @@ type NavRow =
 
 const rows: NavRow[] = [
   { label: "Home", href: "/" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Features", panel: "features" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
-  { label: "Docs", href: "/docs" },
-  { label: "Pricing", href: "/#pricing" },
   { label: "Changelog", href: "/changelog" },
+  { label: "Docs", href: "/docs" },
   { label: "Sign in", href: APP_SIGNIN_URL },
 ];
 
@@ -133,7 +133,7 @@ const isActive = (href: string) =>
         data-kobbe-event="Start trial"
         data-kobbe-event-source="sidebar"
       />
-      <p class="text-muted-foreground text-xs">No card required.</p>
+      <p class="text-muted-foreground text-xs">No credit card required.</p>
     </div>
   </aside>
 

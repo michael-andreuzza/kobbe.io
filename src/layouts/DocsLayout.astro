@@ -1,16 +1,18 @@
 ---
 /**
- * Docs pages in the rule layout like every other page, with the docs groups
- * in the site sidebar: the doc title, a hairline, then the two-tone group
- * sentence beside the article, and the previous and next doc below it.
+ * Docs pages with the docs groups in the site sidebar: one reading column on
+ * the content's left edge (lined up with the footer and other pages) with the
+ * two-tone group line, the doc title, the article, and the previous and next
+ * doc, plus an "On this page" list on the right edge on wide screens.
  */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
+import ToCScript from "@/components/foundations/scripts/ToCScript.astro";
 import { DocsCommandSearch } from "@/components/docs/docs-command-search";
 import { DocsPageActions } from "@/components/docs/docs-page-actions";
 import type { JsonLdBreadcrumb } from "@/lib/seo/json-ld";
@@ -96,41 +98,47 @@ const currentGroup = groupedNavLinks.find((group) =>
   jsonLdBreadcrumbs={jsonLdBreadcrumbs}
   docsNav={groupedNavLinks}
 >
-  <article>
-    <RuleSection
-      lead="Docs,"
-      title={isIndex ? "guides and reference." : `${currentGroup?.category ?? "guides"}.`}
-      heading={displayTitle}
-      headingTag="h1"
-    >
-      {
-        (description || markdown) && (
-          <div class="flex flex-col gap-4">
-            {description && (
-              <Text
-                tag="p"
-                variant="textBase"
-                class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-              >
-                {description}
-              </Text>
-            )}
-            {markdown && (
-              <DocsPageActions
-                client:load
-                markdown={markdown}
-                markdownHref={markdownHref}
-                className="hidden sm:flex"
-              />
-            )}
-          </div>
-        )
-      }
-      <Wrapper variant="prose" id="markdown-content">
-        <slot />
-      </Wrapper>
-      <slot name="pager" slot="full" />
-    </RuleSection>
-  </article>
+  <Wrapper variant="grid" class="py-24">
+    <div class="flex justify-between gap-16">
+      <article class="flex max-w-3xl min-w-0 flex-1 flex-col">
+        <header class="border-border flex flex-col gap-4 border-b pb-8">
+          <Text tag="p" variant="textSM" class="text-muted-foreground">
+            <span class="text-foreground font-medium">Docs,</span>{" "}
+            {isIndex ? "guides and reference." : `${currentGroup?.category ?? "guides"}.`}
+          </Text>
+          <Text
+            tag="h1"
+            variant="displayMD"
+            class="leading-tight font-medium tracking-tight text-balance"
+          >
+            {displayTitle}
+          </Text>
+          {description && (
+            <Text
+              tag="p"
+              variant="textBase"
+              class="text-muted-foreground leading-relaxed text-pretty"
+            >
+              {description}
+            </Text>
+          )}
+          {markdown && (
+            <DocsPageActions
+              client:load
+              markdown={markdown}
+              markdownHref={markdownHref}
+              className="hidden sm:flex"
+            />
+          )}
+        </header>
+        <Wrapper variant="prose" id="markdown-content" class="mt-10">
+          <slot />
+        </Wrapper>
+        <slot name="pager" />
+      </article>
+      <TableOfContents class="pt-1" />
+    </div>
+  </Wrapper>
+  <ToCScript />
   <DocsCommandSearch client:load hideTrigger items={siteSearchItems} />
 </BaseLayout>
