@@ -98,7 +98,7 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
       <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
         No add-ons, and nothing held back to tempt you upward.
       </Text>
-      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2" role="list">
+      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" role="list">
         {
           simplifiedPricingFeatures.map((feature) => (
             <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
