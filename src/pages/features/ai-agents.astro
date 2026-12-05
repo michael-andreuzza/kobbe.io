@@ -8,7 +8,7 @@
 import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BrandLogo from "@/components/foundations/BrandLogo.astro";
+import LogoStackRow from "@/components/sections/LogoStackRow.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import RuleList from "@/components/sections/RuleList.astro";
@@ -102,21 +102,10 @@ const steps = [
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Most questions about your traffic are too small to open a dashboard for. Ask in plain English, and let your agent set up the goals and funnels too.
       </Text>
-      <ul class="flex flex-wrap gap-5" aria-label="Works with">
-        {
-          agents.map((agent) => (
-            <li title={agent.label}>
-              <BrandLogo
-                src={logo(agent.file).src}
-                alt={agent.label}
-                class="size-6 rounded-sm object-contain"
-                width={24}
-                height={24}
-              />
-            </li>
-          ))
-        }
-      </ul>
+      <LogoStackRow
+        logos={agents.map((agent) => ({ label: agent.label, src: logo(agent.file).src }))}
+        unit="agents"
+      />
       <div>
         <Button
           label="Connect your agent"

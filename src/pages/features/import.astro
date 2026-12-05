@@ -8,7 +8,8 @@
 import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BrandLogo from "@/components/foundations/BrandLogo.astro";
+import LogoLinkList from "@/components/sections/LogoLinkList.astro";
+import LogoStackRow from "@/components/sections/LogoStackRow.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import RuleList from "@/components/sections/RuleList.astro";
@@ -38,6 +39,12 @@ const sources: { label: string; slug: string; file?: string }[] = [
   { label: "Vercel", slug: "vercel" },
   { label: "Ahrefs", slug: "ahrefs" },
 ];
+
+const sourcesLinks = sources.map(({ label, slug, file }) => ({
+  label,
+  src: logo(`${file ?? slug}.svg`).src,
+  href: `/docs/import-from-${slug}`,
+}));
 
 const features = [
   {
@@ -100,32 +107,7 @@ const lists = [
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         The real cost of switching is losing last year to compare with. Bring your traffic from Google Analytics, Plausible, Matomo, Fathom, and more, and it sits next to everything Kobbe collects from day one.
       </Text>
-      <ul class="flex flex-wrap gap-5" aria-label="Import from">
-        {
-          sources.map((source) => (
-            <li class="group relative">
-              <a
-                href={`/docs/import-from-${source.slug}`}
-                aria-label={source.label}
-                class="block transition-opacity hover:opacity-70"
-              >
-                <BrandLogo
-                  src={logo(`${source.file ?? source.slug}.svg`).src}
-                  class="size-6 rounded-sm object-contain"
-                  width={24}
-                  height={24}
-                />
-              </a>
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100"
-              >
-                {source.label}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      <LogoStackRow logos={sourcesLinks} unit="tools" href="#sources" />
       <div class="flex flex-wrap gap-2">
         <Button
           label="How importing works"
@@ -178,6 +160,16 @@ const lists = [
       <div slot="full" class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
         {lists.map((list) => <RuleList label={list.label} items={list.items} columns={1} />)}
       </div>
+    </RuleSection>
+  </section>
+
+  <section id="sources" class="scroll-mt-8">
+    <RuleSection
+      lead="Sources,"
+      title="each with its own import guide."
+      heading="Bring it from wherever it lives now"
+    >
+      <LogoLinkList slot="full" items={sourcesLinks} />
     </RuleSection>
   </section>
 </BaseLayout>

@@ -8,7 +8,8 @@
 import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BrandLogo from "@/components/foundations/BrandLogo.astro";
+import LogoLinkList from "@/components/sections/LogoLinkList.astro";
+import LogoStackRow from "@/components/sections/LogoStackRow.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Screenshot from "@/components/sections/Screenshot.astro";
@@ -42,6 +43,12 @@ const providers: { label: string; slug: string; file?: string }[] = [
   { label: "Chargebee", slug: "chargebee" },
   { label: "Razorpay", slug: "razorpay" },
 ];
+
+const providersLinks = providers.map(({ label, slug, file }) => ({
+  label,
+  src: logo(`${file ?? slug}.svg`).src,
+  href: `/docs/revenue-attribution-${slug}`,
+}));
 
 const features = [
   {
@@ -90,32 +97,7 @@ const features = [
         source, and campaign that brought them in. Some of your quietest pages
         are doing the most work.
       </Text>
-      <ul class="flex flex-wrap gap-5" aria-label="Works with">
-        {
-          providers.map((provider) => (
-            <li class="group relative">
-              <a
-                href={`/docs/revenue-attribution-${provider.slug}`}
-                aria-label={provider.label}
-                class="block transition-opacity hover:opacity-70"
-              >
-                <BrandLogo
-                  src={logo(`${provider.file ?? provider.slug}.svg`).src}
-                  class="size-6 rounded-sm object-contain"
-                  width={24}
-                  height={24}
-                />
-              </a>
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100"
-              >
-                {provider.label}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      <LogoStackRow logos={providersLinks} unit="providers" href="#providers" />
       <Button
         label="Set up revenue"
         href="/docs/revenue-attribution"
@@ -184,6 +166,16 @@ const features = [
         channel, with its source and pages when Kobbe knows them.
       </Text>
       <SalePingWidget />
+    </RuleSection>
+  </section>
+
+  <section id="providers" class="scroll-mt-8">
+    <RuleSection
+      lead="Providers,"
+      title="each with its own setup guide."
+      heading="Works with the checkout you already have"
+    >
+      <LogoLinkList slot="full" items={providersLinks} />
     </RuleSection>
   </section>
 </BaseLayout>

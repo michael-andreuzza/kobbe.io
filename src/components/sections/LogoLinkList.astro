@@ -1,0 +1,43 @@
+---
+/**
+ * A full list of brands as link rows in the all features page style: a small
+ * logo, the name, and an arrow to its guide, three across on desktop.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import BrandLogo from "@/components/foundations/BrandLogo.astro";
+
+interface Props {
+  items: { label: string; src: string; href: string }[];
+  class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "border-border grid gap-x-8 border-b text-sm sm:grid-cols-2 lg:grid-cols-3",
+    className,
+  ]}
+  role="list"
+>
+  {
+    items.map((item) => (
+      <li class="border-border border-t">
+        <a href={item.href} class="group flex items-center gap-3 py-3">
+          <BrandLogo src={item.src} class="size-5 rounded-sm object-contain" width={20} height={20} />
+          <span class="text-foreground grow font-medium">{item.label}</span>
+          <HugeiconsIcon
+            icon={ArrowDownRight01Icon}
+            size={16}
+            strokeWidth={1.8}
+            className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+            aria-hidden="true"
+          />
+        </a>
+      </li>
+    ))
+  }
+</ul>

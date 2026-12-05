@@ -1,0 +1,57 @@
+---
+/**
+ * One hairline row with a stack of the first five logos and the total, in the
+ * landing setup row style. With an href the row is a link with an arrow.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import BrandLogo from "@/components/foundations/BrandLogo.astro";
+
+interface Props {
+  logos: { label: string; src: string }[];
+  unit: string;
+  href?: string;
+  class?: string;
+}
+
+const { logos, unit, href, class: className = "" } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  href={href}
+  class:list={[
+    "group border-border flex max-w-md items-center gap-3 border-y py-3 text-sm",
+    className,
+  ]}
+  title={logos.map((logo) => logo.label).join(", ")}
+>
+  <span class="flex items-center">
+    {
+      logos.slice(0, 5).map((logo) => (
+        <BrandLogo
+          src={logo.src}
+          class="ring-background -ml-1.5 size-6 rounded-md object-contain ring-2 first:ml-0"
+          width={24}
+          height={24}
+        />
+      ))
+    }
+  </span>
+  <span class="text-muted-foreground tabular-nums">
+    <span class="text-foreground">{logos.length}</span>
+    {unit}
+  </span>
+  {
+    href && (
+      <HugeiconsIcon
+        icon={ArrowDownRight01Icon}
+        size={16}
+        strokeWidth={1.8}
+        className="text-muted-foreground group-hover:text-foreground ml-auto shrink-0 transition-colors"
+        aria-hidden="true"
+      />
+    )
+  }
+</Tag>
