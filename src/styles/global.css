@@ -76,6 +76,13 @@
   scrollbar-width: thin;
   scrollbar-color: gray transparent;
 }
+/* The sidebar lists scroll without a visible bar. */
+[data-sidebar] nav {
+  scrollbar-width: none;
+}
+[data-sidebar] nav::-webkit-scrollbar {
+  display: none;
+}
 
 .prose :where(code):not(:where(.not-prose, .not-prose *))::before,
 .prose :where(code):not(:where(.not-prose, .not-prose *))::after {
