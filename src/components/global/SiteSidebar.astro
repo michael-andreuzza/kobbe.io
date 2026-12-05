@@ -52,9 +52,13 @@ const isActive = (href: string) => href === pathname;
   <aside
     class="bg-background border-border fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r px-6 py-6"
   >
-    <a href="/" class="flex items-center gap-2" aria-label="Kobbe home">
-      <LogoK class="text-foreground size-5" />
-      <span class="text-foreground text-base font-medium tracking-tight">Kobbe</span>
+    <a
+      href="/"
+      class="text-foreground flex items-baseline gap-2 text-xl leading-none font-medium tracking-tight"
+      aria-label="Kobbe home"
+    >
+      <LogoK class="h-[0.72em] w-auto shrink-0" />
+      <span>Kobbe</span>
     </a>
 
     <nav class="my-auto" aria-label="Primary">
