@@ -67,7 +67,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     heading="Some of your traffic pays for all of it. Find out which."
     class="pb-8"
   >
-    <a slot="side" href="/" class="text-foreground/10 hover:text-foreground/15 w-fit transition-colors" aria-label="Kobbe home">
+    <a slot="side" href="/" class="w-fit text-[color-mix(in_oklch,var(--color-foreground)_10%,var(--color-background))] transition-colors hover:text-[color-mix(in_oklch,var(--color-foreground)_15%,var(--color-background))]" aria-label="Kobbe home">
       <svg class="absolute size-0" aria-hidden="true">
         <filter id="footer-logo-grain" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" stitchTiles="stitch" />
