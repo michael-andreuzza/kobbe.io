@@ -15,7 +15,7 @@ import {
   APP_SIGNIN_URL,
   APP_SIGNUP_URL,
 } from "@/lib/site-mega-menu";
-import { siteMenuColumns } from "@/lib/site-menu-columns";
+import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -25,6 +25,7 @@ type NavRow =
 
 const rows: NavRow[] = [
   { label: "Home", href: "/" },
+  { label: "Features", panel: "features" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
   { label: "Pricing", href: "/#pricing" },
@@ -118,6 +119,44 @@ const isActive = (href: string) => href === pathname;
       <p class="text-muted-foreground text-xs">No card required.</p>
     </div>
   </aside>
+
+  <div
+    id="sidebar-panel-features"
+    class="bg-background border-border fixed inset-y-0 left-72 z-40 hidden w-160 flex-col justify-center border-r px-10"
+    data-panel="features"
+  >
+    <a
+      href="/features"
+      class="group text-foreground border-border flex items-center justify-between gap-3 border-b pb-2.5 text-sm font-medium"
+    >
+      All features
+      <HugeiconsIcon
+        icon={ArrowDownRight01Icon}
+        size={16}
+        strokeWidth={2}
+        className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+        aria-hidden="true"
+      />
+    </a>
+    <ul class="mt-2 grid grid-cols-2 gap-x-10">
+      {
+        siteFeaturePages.map((page) => (
+          <li class="border-border border-b">
+            <a
+              href={page.href}
+              aria-current={isActive(page.href) ? "page" : undefined}
+              class="group flex flex-col gap-0.5 py-3"
+            >
+              <span class="text-foreground text-sm font-medium">{page.label}</span>
+              <span class="text-muted-foreground group-hover:text-foreground text-sm transition-colors">
+                {page.description}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
   {
     panels.map((panel) => (

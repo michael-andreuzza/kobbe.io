@@ -37,3 +37,42 @@ export const siteMenuColumns: SiteMenuSection[] = [
   guideGroup("revenue"),
   guideGroup("import"),
 ].filter((section) => section != null);
+
+/** Feature pages for the sidebar's Features panel, with a one-line pitch. */
+export const siteFeaturePages = [
+  {
+    href: "/features/revenue-attribution",
+    label: "Revenue attribution",
+    description: "See which pages and sources lead to a sale.",
+  },
+  {
+    href: "/features/bot-filtering",
+    label: "Bot filtering",
+    description: "Headless browsers and datacenter traffic stay out.",
+  },
+  {
+    href: "/features/cookieless-analytics",
+    label: "Cookieless analytics",
+    description: "No cookies, no banner, nothing to consent to.",
+  },
+  {
+    href: "/features/funnels",
+    label: "Funnels and goals",
+    description: "See where visitors continue or drop off.",
+  },
+  {
+    href: "/features/error-tracking",
+    label: "Error tracking",
+    description: "JavaScript errors that cost you conversions.",
+  },
+  {
+    href: "/features/import",
+    label: "Data import",
+    description: "Your history from Google Analytics and 12 more.",
+  },
+  {
+    href: "/features/ai-agents",
+    label: "AI agents and CLI",
+    description: "Ask Cursor or Claude about your traffic.",
+  },
+];
