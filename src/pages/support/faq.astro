@@ -1,19 +1,16 @@
 ---
 /**
- * FAQ on the 12 column grid: one section per topic with a sticky two-tone
- * sentence on the left and the questions as collapsible hairline rows on the
- * right. Ends with the other support pages.
+ * FAQ in the rule layout: the text-first hero, then one split row per topic
+ * with the questions as compact accordion rows in the landing FAQ style, and
+ * the other support pages as link rows at the end.
  */
 import { getCollection } from "astro:content";
-import {
-  ArrowDownRight01Icon,
-  PlusSignIcon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import GridHero from "@/components/sections/GridHero.astro";
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
   pricingFaqItems,
   type PricingFaqItem,
@@ -68,66 +65,62 @@ const jsonLdFaq = {
   jsonLdBreadcrumbs={[{ name: "FAQ", item: "/support/faq" }]}
   jsonLdExtra={[jsonLdFaq]}
 >
-  <GridHero
-    lead="FAQ,"
-    title="pricing, trials, billing, and privacy."
-    heading="Questions, answered"
-    subtitle="Anything else, email support@kobbe.io and we reply as soon as we can."
-  />
+  <section>
+    <RuleSection
+      lead="FAQ,"
+      title="pricing, trials, billing, and privacy."
+      heading="Questions, answered"
+      headingTag="h1"
+      class="pb-16"
+    >
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Anything else, email support@kobbe.io and we reply as soon as we can.
+      </Text>
+    </RuleSection>
+  </section>
 
   {
     faqGroups.map((group) => (
       <section>
-        <SectionGrid lead={group.lead} title={group.blurb} sticky class="pb-24">
+        <RuleSection lead={group.lead} title={group.blurb} class="pt-0 pb-16">
           <ul class="border-border border-t" role="list">
             {group.items.map((item) => (
               <li class="border-border border-b">
                 <details class="group">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                    <h3 class="text-foreground text-base font-medium text-pretty">
-                      {item.question}
-                    </h3>
-                    <HugeiconsIcon
-                      icon={PlusSignIcon}
-                      strokeWidth={1.5}
-                      className="text-muted-foreground size-4 shrink-0 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                      aria-hidden="true"
-                    />
+                  <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between gap-6 py-2.5 text-sm transition-colors [&::-webkit-details-marker]:hidden">
+                    <h3>{item.question}</h3>
+                    <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
+                    <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
                   </summary>
-                  <p class="text-muted-foreground max-w-xl pb-6 text-base leading-relaxed text-pretty">
+                  <p class="text-muted-foreground max-w-md pb-4 text-sm leading-relaxed text-pretty">
                     {item.answer}
                   </p>
                 </details>
               </li>
             ))}
           </ul>
-        </SectionGrid>
+        </RuleSection>
       </section>
     ))
   }
 
   <section>
-    <SectionGrid
+    <RuleSection
       lead="Still have a question?"
       title="Email support, or check a charge on your statement."
-      class="pb-24"
+      class="pt-0"
     >
-      <ul class="border-border border-t" role="list">
+      <ul class="border-border border-b text-sm" role="list">
         {
           moreHelp.map((entry) => (
-            <li>
-              <a
-                href={`/support/${entry.id}`}
-                class="group border-border grid grid-cols-[1fr_auto] items-center gap-6 border-b py-5"
-              >
-                <span class="text-foreground text-base font-medium text-pretty transition-transform duration-300 group-hover:translate-x-2 sm:text-lg">
-                  {entry.data.title}
-                </span>
+            <li class="border-border border-t">
+              <a href={`/support/${entry.id}`} class="group flex items-center justify-between gap-4 py-3">
+                <span class="text-foreground font-medium">{entry.data.title}</span>
                 <HugeiconsIcon
                   icon={ArrowDownRight01Icon}
-                  size={18}
+                  size={16}
                   strokeWidth={1.8}
-                  className="text-muted-foreground group-hover:text-foreground transition-colors"
+                  className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -135,6 +128,6 @@ const jsonLdFaq = {
           ))
         }
       </ul>
-    </SectionGrid>
+    </RuleSection>
   </section>
 </BaseLayout>

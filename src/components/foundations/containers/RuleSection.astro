@@ -4,7 +4,8 @@
  * a hairline, then a split row with the two-tone sentence (`lead` in ink,
  * `title` muted) on the left and the slot content on the right. Content in
  * the `full` slot spans the whole width below; the `side` slot sits at the
- * bottom of the left column.
+ * bottom of the left column. Without a heading the section is just the
+ * hairline and split row, for groups under one page heading.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
@@ -12,7 +13,7 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 interface Props {
   lead: string;
   title: string;
-  heading: string;
+  heading?: string;
   /** "h1" when the section opens the page. */
   headingTag?: "h1" | "h2";
   class?: string;
@@ -29,13 +30,17 @@ const {
 
 <Wrapper variant="grid" class={`gap-y-8 py-24 ${className}`.trim()}>
   {Astro.slots.has("media") && <slot name="media" />}
-  <Text
-    tag={headingTag}
-    variant="displayMD"
-    class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
-  >
-    {heading}
-  </Text>
+  {
+    heading && (
+      <Text
+        tag={headingTag}
+        variant="displayMD"
+        class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
+      >
+        {heading}
+      </Text>
+    )
+  }
   <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
     <div class="flex flex-col justify-between gap-10">
       <Text
