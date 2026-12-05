@@ -1,13 +1,13 @@
 ---
 /**
- * The catalog on the 12 column grid: one section per group with a two-tone
- * sentence on the left 4 columns, the group heading and blurb on the right 8,
- * and the features below as a two column list, each linking to its docs page.
+ * The catalog in the rule layout: one section per group with its heading,
+ * summary, and blurb, and the features below as a full width list of
+ * hairline rows, each linking to its feature or docs page.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { featureGroups } from "@/components/features/features";
 ---
@@ -15,47 +15,34 @@ import { featureGroups } from "@/components/features/features";
 {
   featureGroups.map((group) => (
     <section>
-      <SectionGrid lead={group.lead} title={group.summary} sticky class="py-24">
-        <div class="flex flex-col gap-2">
-          <Text
-            tag="h2"
-            variant="displayMD"
-            class="font-medium tracking-tight leading-tight text-pretty lg:text-balance"
-          >
-            {group.title}
-          </Text>
-          <Text
-            tag="p"
-            variant="textBase"
-            class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-          >
-            {group.blurb}
-          </Text>
-        </div>
-        <ul class="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2" role="list">
+      <RuleSection lead={group.lead} title={group.summary} heading={group.title}>
+        <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+          {group.blurb}
+        </Text>
+        <ul slot="full" class="grid gap-x-8 sm:grid-cols-2" role="list">
           {group.items.map((item) => (
-            <li class="border-border border-t pt-6">
-              <a href={item.href} class="group block">
-                <span class="flex items-center justify-between gap-4">
+            <li class="border-border border-t py-4">
+              <a href={item.href} class="group flex items-center justify-between gap-4">
+                <div class="transition-transform duration-300 group-hover:translate-x-2">
                   <Text tag="h3" variant="textBase" class="text-foreground font-medium">
                     {item.title}
                   </Text>
-                  <HugeiconsIcon
-                    icon={ArrowDownRight01Icon}
-                    size={16}
-                    strokeWidth={1.8}
-                    className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </span>
-                <Text tag="p" variant="textSM" class="text-muted-foreground mt-2 max-w-xs text-pretty">
-                  {item.description}
-                </Text>
+                  <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 text-pretty">
+                    {item.description}
+                  </Text>
+                </div>
+                <HugeiconsIcon
+                  icon={ArrowDownRight01Icon}
+                  size={16}
+                  strokeWidth={1.8}
+                  className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+                  aria-hidden="true"
+                />
               </a>
             </li>
           ))}
         </ul>
-      </SectionGrid>
+      </RuleSection>
     </section>
   ))
 }
