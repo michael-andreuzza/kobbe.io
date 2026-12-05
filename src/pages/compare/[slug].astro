@@ -2,7 +2,8 @@
 /**
  * One comparison page in the rule layout: the title, the description beside
  * the date the facts were last checked, the feature table from frontmatter in
- * the pricing table style, then the prose body beside the other comparisons.
+ * the pricing table style, the prose body, then the other comparisons in
+ * the same rows as /compare, like the changelog's more entries.
  */
 import { getCollection, render } from "astro:content";
 
@@ -10,6 +11,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import CompareRows from "@/components/compare/CompareRows.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 
 export async function getStaticPaths() {
@@ -86,18 +88,18 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
         </tbody>
       </table>
 
-      <div
-        slot="full"
-        class="border-border mt-16 grid gap-10 border-t pt-6 lg:grid-cols-2"
-      >
-        <Wrapper variant="prose" class="lg:order-last">
+      <div slot="full" class="border-border mt-16 grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
+        <Wrapper variant="prose" class="lg:col-start-2">
           <Content />
         </Wrapper>
-        <nav aria-label="Other comparisons" class="text-sm lg:max-w-xs">
-          <p class="text-muted-foreground pb-2.5">Other comparisons</p>
-          <CompareRows entries={others} />
-        </nav>
       </div>
+      <nav slot="full" aria-label="Other comparisons" class="mt-16 text-sm">
+        <div class="flex items-center justify-between gap-4 pb-2.5">
+          <span class="text-muted-foreground">Other comparisons</span>
+          <ArrowLink label="All comparisons" href="/compare" />
+        </div>
+        <CompareRows entries={others} />
+      </nav>
     </RuleSection>
   </article>
 </BaseLayout>
