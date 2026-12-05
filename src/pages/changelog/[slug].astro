@@ -11,7 +11,7 @@ import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import Screenshot from "@/components/sections/Screenshot.astro";
+import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 export async function getStaticPaths() {
@@ -49,7 +49,7 @@ const otherEntries = (await getCollection("changelog"))
     >
       {
         entry.data.image && (
-          <Screenshot slot="media" src={entry.data.image} alt={entry.data.imageAlt ?? ""} />
+          <HeroScreenshot slot="media" src={entry.data.image} alt={entry.data.imageAlt ?? ""} />
         )
       }
       <Wrapper variant="prose">
