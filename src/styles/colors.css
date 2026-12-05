@@ -166,7 +166,9 @@
     var(--page-glow),
     transparent 75%
   );
-  background-attachment: fixed;
+  background-size: 100% 200svh;
+  background-position: bottom;
+  background-repeat: no-repeat;
 }
 
 .site-grain {

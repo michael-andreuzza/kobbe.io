@@ -1,64 +1,55 @@
 ---
 /**
  * Feature page for cookieless analytics on the 12 column grid: the hero with
- * three widget tiles below it, then what Kobbe never collects beside what
- * still works.
+ * what Kobbe never collects in a grid below it, then a short FAQ. Text only,
+ * since there is no screen in the product to show.
  * Every claim maps to
  * /docs/privacy-and-cookieless-tracking and
  * /docs/first-party-collect.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import RuleList from "@/components/sections/RuleList.astro";
-import CollectHostWidget from "@/components/widgets/CollectHostWidget.astro";
-import CookielessHashWidget from "@/components/widgets/CookielessHashWidget.astro";
-import CookielessStorageWidget from "@/components/widgets/CookielessStorageWidget.astro";
-import { Button } from "@/components/ui/button";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import { LandingFaq } from "@/components/landing/landing-faq";
+import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items";
 
 const features = [
-  {
-    lead: "Nothing left behind",
-    body: "The default tracker sets no cookies, uses no browser storage to measure, and never fingerprints.",
-    widget: CookielessStorageWidget,
-  },
-  {
-    lead: "Counted, never remembered",
-    body: "Same-day visitors are counted with an anonymous hash whose secret rotates every day.",
-    widget: CookielessHashWidget,
-  },
-  {
-    lead: "On your domain, not ours",
-    body: "Serve the tracker from a subdomain you control, like data.example.com. Included on every plan.",
-    widget: CollectHostWidget,
-  },
+  { title: "No cookies", description: "No analytics cookies, and no browser storage used to measure." },
+  { title: "Counted, never remembered", description: "Same-day visitors get an anonymous hash whose secret rotates every day." },
+  { title: "No raw IP addresses", description: "IPs are never stored in the database." },
+  { title: "No fingerprints", description: "No canvas, WebGL, or font tricks to recognize a browser." },
+  { title: "Opt-outs respected", description: "Nothing is sent when Global Privacy Control or Do Not Track is on." },
+  { title: "On your domain, not ours", description: "Serve the tracker from a subdomain you control. Included on every plan." },
 ];
 
-const lists = [
+const shared = (id: string) => pricingFaqItems.find((item) => item.id === id)!;
+
+const faq = [
+  shared("cookie-banner"),
+  shared("gdpr"),
   {
-    label: "Never collected",
-    items: [
-      "Analytics cookies",
-      "Raw IP addresses",
-      "Query strings",
-      "Browser fingerprints",
-      "Names or emails",
-      "Visits with GPC or DNT on",
-      "One browser across weeks",
-    ],
+    id: "accuracy",
+    question: "How accurate is it without cookies?",
+    answer:
+      "Visits, pages, sources, locations, devices, events, and funnels are counted the same way. Same-day unique visitors use an anonymous hash, so one person on two days counts as two visitors.",
   },
   {
-    label: "Still works",
-    items: [
-      "Visits and unique visitors",
-      "Pages, sources, and campaigns",
-      "Locations, devices, and browsers",
-      "Events, goals, and funnels",
-    ],
+    id: "tradeoff",
+    question: "What do I give up?",
+    answer:
+      "Kobbe does not recognize the same browser across weeks. For long sales cycles, session-level reporting is less complete than tools that use long-lived cookies or identified users. That is the point.",
+  },
+  {
+    id: "cross-domain",
+    question: "What about tracking across my own domains?",
+    answer:
+      "Cross-domain tracking is optional and off by default. When you turn it on, it uses sessionStorage in the current tab to keep the handoff stable, so mention it in your privacy notice.",
   },
 ];
----
+-----
 
 <BaseLayout
   theme="ink"
@@ -71,66 +62,20 @@ const lists = [
 >
   <section>
     <RuleSection
-      lead="Cookieless analytics,"
-      title="because the safest data is the data you never had."
       heading="Know your traffic without knowing your visitors"
       headingTag="h1"
     >
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Kobbe counts visits, sources, and conversions without cookies, browser storage, or fingerprinting. You learn what works, and nobody gets followed around.
       </Text>
-      <div class="flex flex-wrap gap-2">
-        <Button
-          label="How it works"
-          href="#how-it-works"
-          variant="muted"
-          arrow
-        />
-        <Button
-          label="Read the docs"
-          href="/docs/privacy-and-cookieless-tracking"
-          variant="ghost"
-          arrow
-        />
-      </div>
-      <ul
-        slot="full"
-        id="how-it-works"
-        class="grid scroll-mt-24 gap-x-8 gap-y-12 md:grid-cols-3"
-        role="list"
-      >
-        {
-          features.map((feature) => (
-            <li class="flex flex-col">
-              <div class="flex grow items-start pb-10">
-                <feature.widget />
-              </div>
-              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
-                {feature.lead}
-              </Text>
-              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
-                {feature.body}
-              </Text>
-            </li>
-          ))
-        }
-      </ul>
+      <ArrowLink label="Read the docs" href="/docs/privacy-and-cookieless-tracking" class="self-start" />
+      <TextGrid slot="full" items={features} />
     </RuleSection>
   </section>
 
   <section>
-    <RuleSection
-      lead="Your data,"
-      title="what is collected, and what never is."
-      heading="What we chose not to know"
-    >
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Built for aggregate analytics, not tracking people. You give up
-        following one browser across weeks, and that is the point.
-      </Text>
-      <div slot="full" class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
-        {lists.map((list) => <RuleList label={list.label} items={list.items} columns={1} />)}
-      </div>
+    <RuleSection heading="What people ask about going cookieless">
+      <LandingFaq slot="full" items={faq} className="border-border col-span-full border-t" client:visible />
     </RuleSection>
   </section>
 </BaseLayout>

@@ -15,11 +15,10 @@ export type SiteMenuSection = {
 const productIds = ["features", "ai-agents", "compare"];
 const pick = (id: string) => siteNavLinks.find((link) => link.id === id);
 const productLinks = [
-  pick("features"),
-  { href: "/docs", label: "Docs" },
   { href: "/changelog", label: "Changelog" },
-  pick("ai-agents"),
   pick("compare"),
+  { href: "/support/faq", label: "FAQ" },
+  { href: "/support/contact", label: "Contact" },
 ].filter((link) => link != null);
 const docsPageLinks = siteNavLinks.filter(
   (link) =>

@@ -1,6 +1,6 @@
 ---
 /**
- * Pricing: the heading and two-tone sentence, then a hairline table with
+ * Pricing: the heading and intro, then a hairline table with
  * every tier, monthly and yearly prices side by side (each row starts the
  * trial on that tier), and the features every plan includes.
  */
@@ -25,25 +25,22 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 ---
 
 <section id="pricing">
-  <RuleSection
-    lead="Pricing,"
-    title="that grows with your traffic, not your curiosity."
-    heading="Pay more only when you are doing well"
-  >
+  <RuleSection heading="Pay more only when you are doing well">
     <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
       Every plan has the same features. Move up a plan when your traffic
       grows, and back down any time it doesn't.
     </Text>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div slot="action" class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <Button
         label={`Start free for ${pricingTrialDays} days`}
         href={APP_SIGNUP_URL}
+        size="sm"
         arrow
         data-kobbe-event="Start trial"
         data-kobbe-event-source="pricing"
       />
-      <span class="text-muted-foreground text-sm leading-tight">No credit<br />card required.</span>
+      <span class="text-muted-foreground text-xs leading-tight">No credit<br />card required.</span>
     </div>
 
     <div slot="full" class="text-sm">
@@ -66,10 +63,10 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
               >
                 <span class="text-foreground col-span-4 font-medium sm:col-span-3">{tier.events}</span>
                 <span class="text-foreground col-span-4 text-right sm:col-span-3">
-                  {usd(tier.monthly)}<span class="text-muted-foreground">/mo</span>
+                  <span class="font-medium">{usd(tier.monthly)}</span><span class="text-muted-foreground">/mo</span>
                 </span>
                 <span class="text-foreground col-span-3 text-right">
-                  {usd(tier.yearlyMonthly)}<span class="text-muted-foreground">/mo</span>
+                  <span class="font-medium">{usd(tier.yearlyMonthly)}</span><span class="text-muted-foreground">/mo</span>
                 </span>
                 <span class="text-muted-foreground hidden text-right sm:col-span-2 sm:block">
                   {usd(tier.yearly)}/yr

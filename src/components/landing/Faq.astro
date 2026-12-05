@@ -1,7 +1,6 @@
 ---
 /**
- * Landing FAQ: the heading, then the two-tone sentence beside a compact
- * accordion. Carries the #faq anchor used by the footer, site search, and the
+ * Landing FAQ: the heading, then the compact accordion full width. Carries the #faq anchor used by the footer, site search, and the
  * /support/faq stub.
  */
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
@@ -9,11 +8,7 @@ import { LandingFaq } from "@/components/landing/landing-faq";
 ---
 
 <section id="faq">
-  <RuleSection
-    lead="FAQ,"
-    title="the doubts worth having, answered."
-    heading="What people ask right before they switch"
-  >
-    <LandingFaq client:visible />
+  <RuleSection heading="What people ask right before they switch">
+    <LandingFaq slot="full" className="border-border col-span-full border-t" client:visible />
   </RuleSection>
 </section>

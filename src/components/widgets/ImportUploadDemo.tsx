@@ -194,7 +194,7 @@ export default function ImportUploadDemo(props: { logoSrc: string }) {
         <DemoCursor ref={cursorRef}>
           {shown.dragging ? (
             <motion.span
-              className="bg-background shadow-panel-lifted text-foreground absolute top-4 left-3 flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs whitespace-nowrap"
+              className="bg-background shadow-panel-lifted text-foreground absolute top-4 right-full mr-1 flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs whitespace-nowrap"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.2 }}

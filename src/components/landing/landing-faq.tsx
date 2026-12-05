@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 function LandingFaqItem({ item }: { item: PricingFaqItem }) {
   return (
     <AccordionItem value={item.id} className="border-border border-b-0 border-t first:border-t-0">
-      <AccordionTrigger className="group text-muted-foreground hover:text-foreground data-panel-open:text-foreground gap-6 py-2.5 text-sm font-normal">
+      <AccordionTrigger className="group text-foreground hover:text-foreground gap-6 py-3 text-base font-medium">
         <span>{item.question}</span>
         <HugeiconsIcon
           icon={Add01Icon}

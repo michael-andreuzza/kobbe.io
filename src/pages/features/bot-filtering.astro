@@ -7,13 +7,14 @@
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
+import WidgetRows from "@/components/sections/WidgetRows.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import RuleList from "@/components/sections/RuleList.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 import BotAutomationWidget from "@/components/widgets/BotAutomationWidget.astro";
 import BotPeopleWidget from "@/components/widgets/BotPeopleWidget.astro";
 import BotSilentWidget from "@/components/widgets/BotSilentWidget.astro";
-import { Button } from "@/components/ui/button";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import botFiltering from "@/images/features/bot-filtering.png";
 
 const features = [
@@ -35,13 +36,34 @@ const features = [
 ];
 
 const checks = [
-  "Verified crawlers",
-  "Known bot signatures",
-  "HTTP tools like curl",
-  "Browser automation",
-  "Datacenter traffic",
-  "Referrer spam",
-  "Missing user agent",
+  {
+    title: "Verified crawlers",
+    description: "Bots the edge network has verified, like search engine crawlers.",
+  },
+  {
+    title: "Known bot signatures",
+    description: "Anything that names itself a bot: Googlebot, GPTBot, link previews, uptime monitors.",
+  },
+  {
+    title: "HTTP tools like curl",
+    description: "curl, wget, python-requests, Postman, and automation frameworks.",
+  },
+  {
+    title: "Browser automation",
+    description: "Real browsers driven by scripts, caught by their own webdriver flag.",
+  },
+  {
+    title: "Datacenter traffic",
+    description: "Requests from rented cloud servers. People browse from home, scrapers don't.",
+  },
+  {
+    title: "Referrer spam",
+    description: "Fake referrers from a list of 2,300+ spam domains, subdomains included.",
+  },
+  {
+    title: "Missing user agent",
+    description: "Requests with no user agent at all, which no real browser sends.",
+  },
 ];
 ---
 
@@ -56,8 +78,6 @@ const checks = [
 >
   <section>
     <RuleSection
-      lead="Bot filtering,"
-      title="because a bot that looks busy is still a bot."
       heading="A smaller number you can believe"
       headingTag="h1"
       class="pt-6 lg:pt-8"
@@ -65,73 +85,32 @@ const checks = [
       <HeroScreenshot
         slot="media"
         src={botFiltering}
-        alt="The Bots tab on the Kobbe dashboard: hits kept out of your stats, their share of requests, and the count for each filter reason"
+        alt="The Kobbe overview with the Sources card on its Bots tab: 5,092 hits kept out of stats, 3.9% of requests, and the count for each of the seven filter reasons"
       />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Most analytics would rather show you a big number. Kobbe checks every request for bot signals before anything is stored, so crawlers, scrapers, and headless browsers never count, and never eat your quota.
       </Text>
-      <div class="flex flex-wrap gap-2">
-        <Button
-          label="How it works"
-          href="#how-it-works"
-          variant="muted"
-          arrow
-        />
-        <Button
-          label="Read the docs"
-          href="/docs/bot-filtering"
-          variant="ghost"
-          arrow
-        />
-      </div>
-    </RuleSection>
-  </section>
-
-  <section id="how-it-works">
-    <RuleSection
-      lead="How it works,"
-      title="because modern scrapers dress like people."
-      heading="Judged by behavior, not by costume"
-    >
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        They run real browsers and rotate IPs, so Kobbe looks at how and
-        where they run, not what they claim to be.
-      </Text>
-      <ul
-        slot="full"
-        class="grid gap-x-8 gap-y-12 md:grid-cols-3"
-        role="list"
-      >
-        {
-          features.map((feature) => (
-            <li class="flex flex-col">
-              <div class="flex grow items-start pb-10">
-                <feature.widget />
-              </div>
-              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
-                {feature.lead}
-              </Text>
-              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
-                {feature.body}
-              </Text>
-            </li>
-          ))
-        }
-      </ul>
+      <ArrowLink label="Read the docs" href="/docs/bot-filtering" class="self-start" />
     </RuleSection>
   </section>
 
   <section>
-    <RuleSection
-      lead="Every check,"
-      title="and a hit only counts when it passes all of them."
-      heading="Seven doors, and a visit has to pass all of them"
-    >
+    <RuleSection heading="Judged by behavior, not by costume">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Modern scrapers run real browsers and rotate IPs. Kobbe ignores what
+        they claim to be and watches how and where they run.
+      </Text>
+      <WidgetRows slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="Seven doors, and a visit has to pass all of them">
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Filtered hits are dropped before anything is stored, and never touch
         your quota.
       </Text>
-      <RuleList slot="full" items={checks} />
+      <TextGrid slot="full" items={checks} />
     </RuleSection>
   </section>
 </BaseLayout>

@@ -1,7 +1,7 @@
 ---
 /**
  * Desktop sidebar shell: logo on top, plain nav links right under it, the
- * trial CTA at the bottom. "Product" and "Guides" open a mega panel that
+ * trial CTA at the bottom. "Features", "Product", and "Guides" open a panel that
  * slides out beside the sidebar, over the content. Mobile keeps the header
  * menu from Navigation.
  */
@@ -38,7 +38,6 @@ const rows: NavRow[] = [
   { label: "Features", panel: "features" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
-  { label: "Changelog", href: "/changelog" },
   { label: "Docs", href: "/docs" },
   { label: "Sign in", href: APP_SIGNIN_URL },
 ];
@@ -46,7 +45,7 @@ const rows: NavRow[] = [
 const panels = [
   {
     id: "product",
-    columns: siteMenuColumns.filter((c) => ["product", "docs"].includes(c.id)),
+    columns: siteMenuColumns.filter((c) => c.id === "product"),
   },
   {
     id: "guides",
@@ -57,7 +56,7 @@ const panels = [
 ];
 
 const isActive = (href: string) =>
-  href === pathname || (href === "/docs" && pathname.startsWith("/docs/"));
+  href === pathname || (href !== "/" && pathname.startsWith(`${href}/`));
 ---
 
 <div class="hidden lg:block" data-sidebar>

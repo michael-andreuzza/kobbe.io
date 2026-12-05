@@ -2,18 +2,19 @@
 /**
  * Feature page for funnels and goals: a grid hero with a real funnel
  * attached, three widget tiles for building funnels and tracking goals, and
- * common flows as plain rows. Every claim maps to
+ * common flows in a grid. Every claim maps to
  * /docs/funnels and /docs/conversions.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
+import WidgetRows from "@/components/sections/WidgetRows.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import RuleList from "@/components/sections/RuleList.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 import ConversionFilterWidget from "@/components/widgets/ConversionFilterWidget.astro";
 import ConversionPresetsWidget from "@/components/widgets/ConversionPresetsWidget.astro";
 import FunnelBuilderWidget from "@/components/widgets/FunnelBuilderWidget.astro";
-import { Button } from "@/components/ui/button";
 import funnels from "@/images/features/funnels.png";
 
 const features = [
@@ -35,14 +36,13 @@ const features = [
 ];
 
 const flows = [
-  "Marketing page to signup",
-  "Pricing page to checkout",
-  "Trial start to activation",
-  "Product page to purchase",
-  "Docs page to install",
-  "Blog post to newsletter",
-];
----
+  { title: "Marketing page to signup", description: "Which landing pages turn readers into accounts." },
+  { title: "Pricing page to checkout", description: "How many visitors who see the price go on to pay." },
+  { title: "Trial start to activation", description: "Where new users stall before the first real use." },
+  { title: "Product page to purchase", description: "Which products get looked at and never bought." },
+  { title: "Docs page to install", description: "Whether your guides end with a working setup." },
+  { title: "Blog post to newsletter", description: "Which posts earn a subscriber, not just a read." },
+];---
 
 <BaseLayout
   theme="harbor"
@@ -55,8 +55,6 @@ const flows = [
 >
   <section>
     <RuleSection
-      lead="Funnels and goals,"
-      title="because people rarely say no. They just stop."
       heading="Find the step where people quietly give up"
       headingTag="h1"
       class="pt-6 lg:pt-8"
@@ -64,62 +62,27 @@ const flows = [
       <HeroScreenshot
         slot="media"
         src={funnels}
-        alt="A four-step Kobbe funnel from the homepage to signup, with visitors, conversion, and drop-off for each step"
+        alt="The Kobbe Funnels page: a three-step funnel from the homepage to pricing to signup, 28.1% total conversion, with a step breakdown of visitors, conversion, and drop-off"
       />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Build funnels from pages and events, track goals without code, and see how many visitors make it through every step. Fixing one step is often cheaper than buying more traffic.
       </Text>
-      <div>
-        <Button
-          label="Create a funnel"
-          href="/docs/funnels"
-          variant="muted"
-          arrow
-        />
-      </div>
+      <ArrowLink label="Create a funnel" href="/docs/funnels" class="self-start" />
     </RuleSection>
   </section>
 
   <section>
-    <RuleSection
-      lead="How it works,"
-      title="funnels for the flow, goals for the actions inside it."
-      heading="Fix the leak before you buy more water"
-    >
+    <RuleSection heading="Fix the leak before you buy more water">
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Measure the flow, and the actions that matter inside it.
       </Text>
-      <ul
-        slot="full"
-        class="grid gap-x-8 gap-y-12 md:grid-cols-3"
-        role="list"
-      >
-        {
-          features.map((feature) => (
-            <li class="flex flex-col">
-              <div class="flex grow items-start pb-10">
-                <feature.widget />
-              </div>
-              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
-                {feature.lead}
-              </Text>
-              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
-                {feature.body}
-              </Text>
-            </li>
-          ))
-        }
-      </ul>
+      <WidgetRows slot="full" items={features} />
     </RuleSection>
   </section>
 
   <section>
-    <RuleSection
-      lead="Common flows,"
-      title="wherever the order of steps matters."
-      heading="Every business has a step people skip"
-    >
-      <RuleList slot="full" items={flows} />
+    <RuleSection heading="Every business has a step people skip">
+      <TextGrid slot="full" items={flows} />
     </RuleSection>
   </section>
 </BaseLayout>

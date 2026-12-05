@@ -24,8 +24,6 @@ const routes = [
 <BaseLayout title="Not found: Kobbe" noindex nofollow>
   <section data-kobbe-not-found>
     <RuleSection
-      lead="404,"
-      title="nothing lives at this address."
       heading="This page took a wrong turn."
       headingTag="h1"
     >
@@ -39,7 +37,7 @@ const routes = [
         It moved, or the link has a typo. One of these should get you where
         you were going.
       </Text>
-      <p slot="side" class="text-muted-foreground flex max-w-xs flex-col gap-2 text-sm">
+      <p class="text-muted-foreground flex max-w-md flex-col gap-2 text-sm">
         Kobbe just logged this miss in our own 404 report, so we will fix
         the link that sent you here.
         <ArrowLink label="404 tracking" href="/docs/404-tracking" />

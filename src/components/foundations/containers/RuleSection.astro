@@ -5,14 +5,17 @@
  * `title` muted) on the left and the slot content on the right. Content in
  * the `full` slot spans the whole width below; the `side` slot sits at the
  * bottom of the left column. Without a heading the section is just the
- * hairline and split row, for groups under one page heading.
+ * hairline and split row, for groups under one page heading. Without `lead`
+ * there is no split row: the slot content sits right under the heading, and
+ * the `action` slot (a link or button) sits below it.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 
 interface Props {
-  lead: string;
-  title: string;
+  /** Omit both for a section without the two-tone sentence. */
+  lead?: string;
+  title?: string;
   heading?: string;
   /** "h1" when the section opens the page. */
   headingTag?: "h1" | "h2";
@@ -41,20 +44,40 @@ const {
       </Text>
     )
   }
-  <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
-    <div class="flex flex-col justify-between gap-10">
-      <Text
-        tag="p"
-        variant="textSM"
-        class="text-muted-foreground max-w-xs leading-normal text-pretty"
+  {
+    lead ? (
+      <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
+        <div class="flex flex-col justify-between gap-10">
+          <Text
+            tag="p"
+            variant="textSM"
+            class="text-muted-foreground max-w-xs leading-normal text-pretty"
+          >
+            <span class="text-foreground font-medium">{lead}</span>{" "}{title}
+          </Text>
+          {Astro.slots.has("side") && <slot name="side" />}
+        </div>
+        <div class="flex min-w-0 flex-col gap-8">
+          <slot />
+        </div>
+      </div>
+    ) : (Astro.slots.has("default") || Astro.slots.has("action")) && (
+      <div
+        class:list={[
+          "flex min-w-0 flex-col gap-8",
+          heading && "-mt-4",
+        ]}
       >
-        <span class="text-foreground font-medium">{lead}</span>{" "}{title}
-      </Text>
-      {Astro.slots.has("side") && <slot name="side" />}
-    </div>
-    <div class="flex min-w-0 flex-col gap-8">
-      <slot />
-    </div>
-  </div>
+        <div class="flex min-w-0 flex-col gap-8">
+          <slot />
+        </div>
+        {Astro.slots.has("action") && (
+          <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
+            <slot name="action" />
+          </div>
+        )}
+      </div>
+    )
+  }
   {Astro.slots.has("full") && <slot name="full" />}
 </Wrapper>

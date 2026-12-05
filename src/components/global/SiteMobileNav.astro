@@ -38,13 +38,12 @@ const rows: NavRow[] = [
   { label: "Features", panel: "features" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
-  { label: "Changelog", href: "/changelog" },
   { label: "Docs", href: "/docs" },
   { label: "Sign in", href: APP_SIGNIN_URL },
 ];
 
 const panelColumns = {
-  product: siteMenuColumns.filter((c) => ["product", "docs"].includes(c.id)),
+  product: siteMenuColumns.filter((c) => c.id === "product"),
   guides: siteMenuColumns.filter((c) =>
     ["install", "revenue", "import"].includes(c.id),
   ),

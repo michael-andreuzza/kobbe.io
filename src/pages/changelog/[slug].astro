@@ -1,7 +1,7 @@
 ---
 /**
  * Permalink page for a single changelog entry in the rule layout: the entry
- * image, the title, the date beside the body, then a short "More entries"
+ * image, the title, the date above the body, then a short "More entries"
  * list in the same rows as /changelog.
  */
 import { getCollection, render } from "astro:content";
@@ -9,6 +9,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
@@ -41,8 +42,6 @@ const otherEntries = (await getCollection("changelog"))
 >
   <article>
     <RuleSection
-      lead="Changelog,"
-      title={`${changelogDateFormatter.format(entry.data.date)}.`}
       heading={entry.data.title}
       headingTag="h1"
       class={entry.data.image ? "pt-6 lg:pt-8" : ""}
@@ -52,9 +51,14 @@ const otherEntries = (await getCollection("changelog"))
           <HeroScreenshot slot="media" src={entry.data.image} alt={entry.data.imageAlt ?? ""} />
         )
       }
-      <Wrapper variant="prose">
-        <Content />
-      </Wrapper>
+      <Text tag="p" variant="textSM" class="text-muted-foreground">
+        <time datetime={entry.data.date.toISOString()}>{changelogDateFormatter.format(entry.data.date)}</time>
+      </Text>
+      <div class="max-w-3xl">
+        <Wrapper variant="prose">
+          <Content />
+        </Wrapper>
+      </div>
       <div slot="full" class="mt-16 text-sm">
         <div class="flex items-center justify-between gap-4 pb-2.5">
           <span class="text-muted-foreground">More entries</span>

@@ -7,13 +7,14 @@
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import WidgetRows from "@/components/sections/WidgetRows.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import RuleList from "@/components/sections/RuleList.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 import ErrorCleaningWidget from "@/components/widgets/ErrorCleaningWidget.astro";
 import ErrorConversionWidget from "@/components/widgets/ErrorConversionWidget.astro";
 import ErrorGroupsWidget from "@/components/widgets/ErrorGroupsWidget.astro";
-import { Button } from "@/components/ui/button";
 
 const features = [
   {
@@ -34,14 +35,12 @@ const features = [
 ];
 
 const recorded = [
-  "Uncaught errors",
-  "Unhandled promise rejections",
-  "File and line",
-  "Page, browser, and country",
-  "At most 5 errors per page load",
-  "Repeats on a page sent once",
-  "One batched request",
-  "Empty third-party errors dropped",
+  { title: "Uncaught errors", description: "Anything that breaks a script on the page." },
+  { title: "Unhandled rejections", description: "Promises that fail with nobody catching them." },
+  { title: "Where it happened", description: "The file and line, the page, the browser, and the country." },
+  { title: "Five per page load", description: "At most 5 errors per page, and repeats are sent once." },
+  { title: "One request", description: "Errors are batched, so your pages stay fast." },
+  { title: "No empty noise", description: "Generic Script error messages from third parties are dropped." },
 ];
 ---
 
@@ -56,65 +55,25 @@ const recorded = [
 >
   <section>
     <RuleSection
-      lead="JavaScript error tracking,"
-      title="because customers rarely report a bug. They just leave."
       heading="The bug nobody reported"
       headingTag="h1"
     >
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Most people who hit a broken checkout never write in. Kobbe records the JavaScript errors on your site and shows them on the Performance page, beside your Web Vitals.
       </Text>
-      <div class="flex flex-wrap gap-2">
-        <Button
-          label="How it works"
-          href="#how-it-works"
-          variant="muted"
-          arrow
-        />
-        <Button
-          label="Read the docs"
-          href="/docs/error-tracking"
-          variant="ghost"
-          arrow
-        />
-      </div>
-      <ul
-        slot="full"
-        id="how-it-works"
-        class="grid scroll-mt-24 gap-x-8 gap-y-12 md:grid-cols-3"
-        role="list"
-      >
-        {
-          features.map((feature) => (
-            <li class="flex flex-col">
-              <div class="flex grow items-start pb-10">
-                <feature.widget />
-              </div>
-              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
-                {feature.lead}
-              </Text>
-              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
-                {feature.body}
-              </Text>
-            </li>
-          ))
-        }
-      </ul>
+      <ArrowLink label="Read the docs" href="/docs/error-tracking" class="self-start" />
+      <WidgetRows slot="full" items={features} />
     </RuleSection>
   </section>
 
   <section>
-    <RuleSection
-      lead="What gets recorded,"
-      title="and the caps that keep usage predictable."
-      heading="A noisy bug can't eat your quota"
-    >
+    <RuleSection heading="A noisy bug can't eat your quota">
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Each error counts as one event. Turn it on in Site settings →
         Installation → Tracking options. It needs the full tracker and a
         paid plan.
       </Text>
-      <RuleList slot="full" items={recorded} />
+      <TextGrid slot="full" items={recorded} />
     </RuleSection>
   </section>
 </BaseLayout>

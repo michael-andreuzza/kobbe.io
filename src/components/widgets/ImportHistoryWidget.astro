@@ -94,9 +94,9 @@ const area = `${line} L${plotWidth} ${baseline} L0 ${baseline} Z`;
     >
       <defs>
         <linearGradient id="import-history-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--color-brand)" stop-opacity="0.1"
+          <stop offset="0%" stop-color="var(--color-muted-foreground)" stop-opacity="0.1"
           ></stop>
-          <stop offset="100%" stop-color="var(--color-brand)" stop-opacity="0"
+          <stop offset="100%" stop-color="var(--color-muted-foreground)" stop-opacity="0"
           ></stop>
         </linearGradient>
       </defs>
@@ -111,8 +111,8 @@ const area = `${line} L${plotWidth} ${baseline} L0 ${baseline} Z`;
       <path
         d={line}
         fill="none"
-        stroke="var(--color-brand)"
-        stroke-width="1.5"
+        stroke="var(--color-muted-foreground)"
+        stroke-width="1"
         stroke-linecap="round"></path>
       {
         xLabels.map((tick) => (

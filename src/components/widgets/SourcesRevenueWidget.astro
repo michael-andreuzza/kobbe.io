@@ -1,0 +1,77 @@
+---
+/**
+ * The dashboard Sources card in revenue mode: referrers sorted by what they
+ * earned, each with a wash bar sized by revenue, its visitors, the revenue,
+ * and revenue per visitor.
+ */
+const tabs = ["Referrers", "Channels", "AI", "Hostnames"];
+
+const sources = [
+  { name: "reddit.com", visitors: 412, revenue: 1537 },
+  { name: "t.co", visitors: 1980, revenue: 1433 },
+  { name: "claude.ai", visitors: 96, revenue: 1262 },
+  { name: "google.com", visitors: 3240, revenue: 1190 },
+  { name: "news.ycombinator.com", visitors: 2610, revenue: 640 },
+];
+const max = Math.max(...sources.map((source) => source.revenue));
+const usd = (value: number) =>
+  `$${value.toLocaleString("en-US", { minimumFractionDigits: value < 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+---
+
+<div class="bg-background shadow-panel-lifted flex w-full flex-col rounded-lg text-xs">
+  <div class="border-border/60 flex flex-col gap-1 border-b px-5 pt-4 pb-3.5">
+    <span class="text-foreground text-sm font-medium">Sources</span>
+    <span class="text-muted-foreground">Sorted by revenue, last 30 days</span>
+  </div>
+  <div class="flex flex-col gap-2 p-3">
+    <div class="flex items-center gap-1 px-1 font-medium">
+      {
+        tabs.map((tab, i) => (
+          <span
+            class:list={[
+              "inline-flex h-7 items-center rounded-md px-2.5",
+              i === 0 ? "bg-muted-surface text-foreground" : "text-muted-foreground",
+            ]}
+          >
+            {tab}
+          </span>
+        ))
+      }
+    </div>
+    <div class="text-muted-foreground flex justify-between gap-3 px-3 pt-1">
+      <span>Referrer</span>
+      <span class="flex gap-3">
+        <span class="w-12 text-right">Visitors</span>
+        <span class="w-14 text-right">Revenue</span>
+        <span class="w-16 text-right">Per visitor</span>
+      </span>
+    </div>
+    <ul class="flex flex-col">
+      {
+        sources.map((source) => (
+          <li class="relative">
+            <span
+              class="bg-muted-surface absolute inset-y-1 left-0 rounded-sm"
+              style={`width: ${(source.revenue / max) * 100}%`}
+              aria-hidden="true"
+            />
+            <span class="relative flex items-center justify-between gap-3 px-3 py-2">
+              <span class="text-foreground min-w-0 truncate">{source.name}</span>
+              <span class="flex shrink-0 gap-3 tabular-nums">
+                <span class="text-muted-foreground w-12 text-right">
+                  {source.visitors.toLocaleString("en-US")}
+                </span>
+                <span class="text-foreground w-14 text-right font-medium">
+                  {usd(source.revenue)}
+                </span>
+                <span class="text-muted-foreground w-16 text-right">
+                  {usd(source.revenue / source.visitors)}
+                </span>
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

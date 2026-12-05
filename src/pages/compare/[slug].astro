@@ -46,13 +46,14 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
 >
   <article>
     <RuleSection
-      lead="Compare,"
-      title={`${competitor} facts checked on ${checkedLabel} from their public pages.`}
       heading={title}
       headingTag="h1"
     >
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         {description}
+      </Text>
+      <Text tag="p" variant="textSM" class="text-muted-foreground">
+        {competitor} facts checked on {checkedLabel} from their public pages.
       </Text>
 
       <table slot="full" class="w-full table-fixed text-left text-sm">
@@ -88,8 +89,8 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
         </tbody>
       </table>
 
-      <div slot="full" class="border-border mt-16 grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
-        <Wrapper variant="prose" class="lg:col-start-2">
+      <div slot="full" class="mt-16 max-w-3xl">
+        <Wrapper variant="prose">
           <Content />
         </Wrapper>
       </div>

@@ -1,14 +1,18 @@
 ---
 /**
- * Why use Kobbe: the heading, the two-tone sentence beside a short intro and
- * link, then the reasons in a full width grid, each a hairline, a title, and a
- * short description.
+ * Why use Kobbe: the heading, a short intro, then the reasons in a full width
+ * grid, each a hairline, a title, and a short description.
  */
-import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 
 const reasons = [
+  {
+    title: "See which pages make money",
+    description:
+      "Sales from Stripe, Polar, Paddle, and Shopify tied to the page and source behind them.",
+  },
   {
     title: "Bots never reach your stats",
     description:
@@ -22,12 +26,7 @@ const reasons = [
   {
     title: "No cookie banner",
     description:
-      "Kobbe counts visits without cookies or personal data, so there is nothing to consent to.",
-  },
-  {
-    title: "Privacy rules, handled",
-    description:
-      "Global Privacy Control and Do Not Track are respected, and a DPA comes included.",
+      "No cookies or personal data, so there is nothing to consent to. GPC is respected and a DPA comes included.",
   },
   {
     title: "Light on your pages",
@@ -43,30 +42,11 @@ const reasons = [
 ---
 
 <section id="why">
-  <RuleSection
-    lead="Why Kobbe,"
-    title="the short version, before the long list."
-    heading="Why use Kobbe?"
-  >
+  <RuleSection heading="Why use Kobbe?">
     <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
       Most analytics count bots, ask your visitors for consent, and slow your
-      pages down. Kobbe does none of that, and still tells you which pages
-      make money.
+      pages down. Kobbe does none of that.
     </Text>
-    <ArrowLink label="Kobbe vs Google Analytics" href="/compare/google-analytics" />
-    <ul slot="full" class="grid gap-x-8 gap-y-8 pt-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
-      {
-        reasons.map((reason) => (
-          <li class="border-border flex flex-col gap-1 border-t pt-4">
-            <Text tag="h3" variant="textBase" class="text-foreground font-medium">
-              {reason.title}
-            </Text>
-            <Text tag="p" variant="textSM" class="text-muted-foreground max-w-xs text-pretty">
-              {reason.description}
-            </Text>
-          </li>
-        ))
-      }
-    </ul>
+    <TextGrid slot="full" items={reasons} />
   </RuleSection>
 </section>

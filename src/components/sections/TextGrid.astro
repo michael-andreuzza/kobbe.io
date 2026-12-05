@@ -1,0 +1,58 @@
+---
+/**
+ * Full width grid for the sidebar-shell pages: each item a hairline, a title,
+ * and a short description, three columns on desktop. Items with an `href`
+ * link and get an arrow. `ordered` numbers the titles, for steps.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import Text from "@/components/foundations/elements/Text.astro";
+
+interface Props {
+  items: ReadonlyArray<{ title: string; description: string; href?: string }>;
+  ordered?: boolean;
+  class?: string;
+}
+
+const { items, ordered = false, class: className = "" } = Astro.props;
+const List = ordered ? "ol" : "ul";
+---
+
+<List class:list={["grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3", className]} role="list">
+  {
+    items.map((item, index) => {
+      const body = (
+        <>
+          <Text tag="h3" variant="textBase" class="text-foreground font-medium">
+            {ordered && <span class="text-muted-foreground tabular-nums">{index + 1}. </span>}
+            {item.title}
+          </Text>
+          <Text tag="p" variant="textSM" class="text-muted-foreground max-w-xs text-pretty">
+            {item.description}
+          </Text>
+        </>
+      );
+      return (
+        <li class="border-border border-t pt-4">
+          {item.href ? (
+            <a href={item.href} class="group flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1 transition-transform duration-300 group-hover:translate-x-2">
+                {body}
+              </div>
+              <HugeiconsIcon
+                icon={ArrowDownRight01Icon}
+                size={16}
+                strokeWidth={1.8}
+                className="text-muted-foreground group-hover:text-foreground mt-1 shrink-0 transition-colors"
+                aria-hidden="true"
+              />
+            </a>
+          ) : (
+            <div class="flex flex-col gap-1">{body}</div>
+          )}
+        </li>
+      );
+    })
+  }
+</List>

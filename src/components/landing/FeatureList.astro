@@ -1,10 +1,8 @@
 ---
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 
 /**
  * Everything else: a full width three column list below the 12 column
@@ -54,53 +52,20 @@ const listRows = [
     href: "/features/import",
   },
   {
-    title: "Ask Kobbe",
-    description: "Chat with your analytics using your own AI key.",
-    href: "/docs/ask-kobbe",
-  },
-  {
-    title: "AI agents and CLI",
-    description: "Ask Cursor or Claude about your traffic.",
+    title: "AI agents",
+    description: "Chat in Kobbe, or ask Cursor and Claude about your traffic.",
     href: "/features/ai-agents",
   },
 ];
 ---
 
 <section>
-  <RuleSection
-    lead="Every feature,"
-    title="on every plan, so you never hit a paywall halfway through a question."
-    heading="Nobody likes finding the feature they need on the next plan up"
-  >
+  <RuleSection heading="Nobody likes finding the feature they need on the next plan up">
     <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
       Every plan has the same features. Only the event volume changes, and
       there is no enterprise tier to be talked into.
     </Text>
-    <ArrowLink label="See all features" href="/features" />
-    <ul slot="full" class="grid gap-x-8 sm:grid-cols-2" role="list">
-      {
-        listRows.map((row) => (
-          <li class="border-border border-t py-4">
-            <a href={row.href} class="group flex items-center justify-between gap-4">
-              <div class="transition-transform duration-300 group-hover:translate-x-2">
-                <Text tag="h3" variant="textBase" class="text-foreground font-medium">
-                  {row.title}
-                </Text>
-                <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 text-pretty">
-                  {row.description}
-                </Text>
-              </div>
-              <HugeiconsIcon
-                icon={ArrowDownRight01Icon}
-                size={16}
-                strokeWidth={1.8}
-                className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <ArrowLink slot="action" label="See all features" href="/features" />
+    <TextGrid slot="full" items={listRows} />
   </RuleSection>
 </section>

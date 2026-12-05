@@ -1,8 +1,8 @@
 ---
 /**
  * Legal and support pages in the rule layout, like a changelog entry: the
- * h1, then the section and page name beside the description and prose, then
- * the sibling pages as link rows.
+ * h1 and the description, the prose with the docs table of contents beside
+ * it, then the sibling pages as link rows.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -11,6 +11,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
+import ToCScript from "@/components/foundations/scripts/ToCScript.astro";
 
 interface Props {
   section: string;
@@ -24,8 +26,6 @@ interface Props {
 }
 
 const {
-  section,
-  navLabel,
   title,
   description,
   path,
@@ -42,17 +42,20 @@ const {
 >
   <article>
     <RuleSection
-      lead={`${section},`}
-      title={`${navLabel}.`}
       heading={title}
       headingTag="h1"
     >
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         {description}
       </Text>
-      <Wrapper variant="prose">
-        <slot />
-      </Wrapper>
+      <div slot="full" class="flex justify-between gap-16">
+        <div class="max-w-3xl min-w-0 flex-1">
+          <Wrapper variant="prose" id="markdown-content">
+            <slot />
+          </Wrapper>
+        </div>
+        <TableOfContents class="pt-1" />
+      </div>
       <nav slot="full" aria-label={othersTitle} class="mt-16 text-sm">
         <p class="text-muted-foreground pb-2.5">
           <span class="text-foreground">{othersTitle},</span> {othersSummary}
@@ -78,4 +81,5 @@ const {
       </nav>
     </RuleSection>
   </article>
+  <ToCScript />
 </BaseLayout>

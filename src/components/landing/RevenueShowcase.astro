@@ -1,28 +1,24 @@
 ---
 /**
- * The one feature the landing gives a full section: revenue attribution, with
- * the copy on the left and the Pages card with revenue on the right.
+ * The one feature the landing gives a full section: revenue attribution, as a
+ * row with the copy on the left and the Pages card with revenue on the right.
  */
-import Text from "@/components/foundations/elements/Text.astro";
-import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import WidgetRows from "@/components/sections/WidgetRows.astro";
 import PagesRevenueWidget from "@/components/widgets/PagesRevenueWidget.astro";
+
+const rows = [
+  {
+    lead: "The old post finally shows up at the top",
+    body: "Revenue for every page and source, from Stripe, Polar, Paddle, Shopify, and more.",
+    widget: PagesRevenueWidget,
+    link: { label: "How attribution works", href: "/features/revenue-attribution" },
+  },
+];
 ---
 
 <section id="revenue">
-  <RuleSection
-    lead="Revenue attribution,"
-    title="because a visit is a guess and a sale is a fact."
-    heading="Some pages get the applause. Others get the money."
-  >
-    <div slot="side" class="flex flex-col gap-8">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Gross, net, and attributed revenue for every page, source, and
-        campaign, through Stripe, Polar, Paddle, Shopify, and more. The old
-        post that keeps selling finally shows up at the top.
-      </Text>
-      <ArrowLink label="How attribution works" href="/features/revenue-attribution" />
-    </div>
-    <PagesRevenueWidget />
+  <RuleSection heading="Some pages get the applause. Others get the money.">
+    <WidgetRows slot="full" items={rows} />
   </RuleSection>
 </section>
