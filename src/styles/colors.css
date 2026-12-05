@@ -99,11 +99,59 @@
   --page-glow: oklch(0.5 0.065 108 / 0.9);
 }
 
+[data-theme="pine"] {
+  color-scheme: dark;
+  --color-background: oklch(0.29 0.034 175);
+  --color-muted-surface: oklch(0.33 0.036 175);
+  --color-dark-surface: oklch(0.37 0.038 175);
+  --color-border: oklch(0.4 0.036 175);
+  --color-foreground: oklch(0.94 0.016 150);
+  --color-muted-foreground: oklch(0.75 0.028 170);
+  --page-glow: oklch(0.47 0.06 170 / 0.9);
+}
+
+[data-theme="ink"] {
+  color-scheme: dark;
+  --color-background: oklch(0.27 0.04 268);
+  --color-muted-surface: oklch(0.31 0.042 268);
+  --color-dark-surface: oklch(0.35 0.044 268);
+  --color-border: oklch(0.38 0.042 268);
+  --color-foreground: oklch(0.94 0.014 260);
+  --color-muted-foreground: oklch(0.75 0.03 265);
+  --page-glow: oklch(0.45 0.07 265 / 0.9);
+}
+
+[data-theme="oxblood"] {
+  color-scheme: dark;
+  --color-background: oklch(0.27 0.045 18);
+  --color-muted-surface: oklch(0.31 0.047 18);
+  --color-dark-surface: oklch(0.35 0.049 18);
+  --color-border: oklch(0.38 0.045 18);
+  --color-foreground: oklch(0.94 0.014 40);
+  --color-muted-foreground: oklch(0.75 0.03 25);
+  --page-glow: oklch(0.44 0.075 20 / 0.9);
+}
+
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --color-background: oklch(0.27 0.006 80);
+  --color-muted-surface: oklch(0.31 0.007 80);
+  --color-dark-surface: oklch(0.35 0.008 80);
+  --color-border: oklch(0.38 0.008 80);
+  --color-foreground: oklch(0.94 0.008 85);
+  --color-muted-foreground: oklch(0.74 0.01 80);
+  --page-glow: oklch(0.45 0.02 80 / 0.9);
+}
+
 :root:is(
     [data-theme="bark"],
     [data-theme="basalt"],
     [data-theme="mulberry"],
-    [data-theme="army"]
+    [data-theme="army"],
+    [data-theme="pine"],
+    [data-theme="ink"],
+    [data-theme="oxblood"],
+    [data-theme="graphite"]
   ) {
   --ring-highlight: color-mix(in oklab, var(--color-foreground) 8%, transparent);
   --shadow-ink: oklch(0.12 0.01 0);

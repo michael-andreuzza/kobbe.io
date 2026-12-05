@@ -36,7 +36,17 @@ interface Props {
    * header menu. */
   shell?: "header" | "sidebar";
   /** Page tint and background glow from colors.css. Neutral when unset. */
-  theme?: "stone" | "sand" | "bark" | "basalt" | "mulberry" | "army";
+  theme?:
+    | "stone"
+    | "sand"
+    | "bark"
+    | "basalt"
+    | "mulberry"
+    | "army"
+    | "pine"
+    | "ink"
+    | "oxblood"
+    | "graphite";
 }
 
 const {
