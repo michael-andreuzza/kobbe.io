@@ -1,11 +1,10 @@
 ---
 /**
- * The catalog in the rule layout: one section per group with its heading,
- * summary, and blurb, and the features below as compact hairline rows in the
- * sidebar style, each linking to its feature or docs page.
+ * The catalog in the rule layout: one section per group with its heading and
+ * summary, and its features below as compact hairline rows of names, each
+ * linking to its feature or docs page.
  */
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
-import Text from "@/components/foundations/elements/Text.astro";
 import { featureGroups } from "@/components/features/features";
 ---
 
@@ -13,15 +12,11 @@ import { featureGroups } from "@/components/features/features";
   featureGroups.map((group) => (
     <section>
       <RuleSection lead={group.lead} title={group.summary} heading={group.title}>
-        <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-          {group.blurb}
-        </Text>
-        <ul slot="full" class="border-border grid gap-x-8 border-b text-sm sm:grid-cols-2 lg:grid-cols-3" role="list">
+        <ul slot="full" class="border-border grid gap-x-8 border-b text-sm sm:grid-cols-2 lg:grid-cols-4" role="list">
           {group.items.map((item) => (
             <li class="border-border border-t">
-              <a href={item.href} class="flex flex-col gap-0.5 py-2.5 transition-opacity hover:opacity-70">
-                <h3 class="text-foreground">{item.title}</h3>
-                <p class="text-muted-foreground text-pretty">{item.description}</p>
+              <a href={item.href} class="text-foreground block py-2.5 transition-opacity hover:opacity-70">
+                {item.title}
               </a>
             </li>
           ))}
