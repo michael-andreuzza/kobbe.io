@@ -145,11 +145,11 @@ const screenshot = (image: ImageMetadata) => ({
       <ul slot="full" class="grid gap-x-8 gap-y-12 md:grid-cols-3" role="list">
         {
           features.map((feature) => (
-            <li>
-              <div class="bg-muted-surface flex h-96 items-center justify-center rounded-lg p-6">
+            <li class="flex flex-col">
+              <div class="flex grow items-start pb-10">
                 <feature.widget />
               </div>
-              <Text tag="h3" variant="textBase" class="mt-6 font-medium">
+              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
                 {feature.lead}
               </Text>
               <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
@@ -193,9 +193,7 @@ const screenshot = (image: ImageMetadata) => ({
         Paste a Slack or Discord webhook, and each new sale posts to your
         channel, with its source and pages when Kobbe knows them.
       </Text>
-      <div slot="full" class="bg-muted-surface flex h-96 items-center justify-center rounded-lg p-6">
-        <SalePingWidget />
-      </div>
+      <SalePingWidget />
     </RuleSection>
   </section>
 </BaseLayout>

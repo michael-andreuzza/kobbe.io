@@ -96,7 +96,7 @@
   --color-border: oklch(0.43 0.034 118);
   --color-foreground: oklch(0.94 0.022 95);
   --color-muted-foreground: oklch(0.76 0.03 108);
-  --page-glow: oklch(0.46 0.05 112 / 0.55);
+  --page-glow: oklch(0.5 0.065 108 / 0.9);
 }
 
 :root:is(
@@ -114,9 +114,9 @@
 
 [data-theme] body {
   background-image: radial-gradient(
-    ellipse 70% 60% at 85% 105%,
+    ellipse 110% 70% at 70% 110%,
     var(--page-glow),
-    transparent 70%
+    transparent 75%
   );
   background-attachment: fixed;
 }
