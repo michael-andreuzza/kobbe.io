@@ -2,7 +2,7 @@
 /**
  * Page-opening product screenshot. On lg it is cropped from the top to a
  * height that leaves the heading and intro below it inside the first screen,
- * the same on every page.
+ * the same on every page. With `tint`, it is toned in the page theme's colour.
  */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -10,25 +10,37 @@ import { Image } from "astro:assets";
 interface Props {
   src: ImageMetadata;
   alt: string;
+  tint?: boolean;
   class?: string;
 }
 
-const { src, alt, class: className = "" } = Astro.props;
+const { src, alt, tint = false, class: className = "" } = Astro.props;
 ---
 
 <div
   class:list={[
-    "shadow-panel-lifted overflow-hidden rounded-lg lg:h-[calc(100svh-26rem)] lg:min-h-80",
+    "shadow-panel-lifted relative isolate overflow-hidden rounded-lg lg:h-[calc(100svh-26rem)] lg:min-h-80",
     className,
   ]}
 >
   <Image
     src={src}
     alt={alt}
-    class="block size-full object-cover object-top"
+    class:list={[
+      "block size-full object-cover object-top",
+      tint && "brightness-90 contrast-110 grayscale",
+    ]}
     widths={[768, 1280, 1920, src.width].filter((w) => w <= src.width)}
     sizes="(min-width: 1280px) 1216px, 100vw"
     loading="eager"
     fetchpriority="high"
   />
+  {
+    tint && (
+      <div
+        aria-hidden="true"
+        class="bg-dark-surface pointer-events-none absolute inset-0 mix-blend-color"
+      />
+    )
+  }
 </div>
