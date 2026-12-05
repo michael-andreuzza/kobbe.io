@@ -36,7 +36,7 @@ interface Props {
    * header menu. */
   shell?: "header" | "sidebar";
   /** Page tint and background glow from colors.css. Neutral when unset. */
-  theme?: "moss" | "stone" | "sand" | "sage";
+  theme?: "stone" | "sand" | "bark" | "basalt" | "mulberry" | "army";
 }
 
 const {
@@ -256,7 +256,7 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
     {
       sidebar && (
         <div
-          class="pointer-events-none fixed inset-0 z-60 opacity-25 mix-blend-multiply"
+          class="site-grain pointer-events-none fixed inset-0 z-60"
           style={`background-image: ${grain}`}
           aria-hidden="true"
         />

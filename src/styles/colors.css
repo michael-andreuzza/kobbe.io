@@ -7,8 +7,10 @@
  * On dark panels: text-surface, text-surface/90, border-surface/20
  *
  * Light-only site. Pages can opt into a tinted theme with
- * `data-theme` on <html>: it swaps the neutral tokens for a hue and adds a
- * soft glow to the page background, so components need no changes.
+ * `data-theme` on <html>: it swaps the neutral tokens for a hue (light:
+ * stone, sand; dark: bark, basalt, mulberry, army) and adds a soft glow to the
+ * page background, so components need no changes. Dark themes also flip
+ * the grain so it reads on a dark page.
  * Code blocks read the palette from code.css.
  */
 @theme {
@@ -33,16 +35,6 @@
   --color-brand: oklch(0.49 0.091 241.534);
 }
 
-[data-theme="moss"] {
-  --color-background: oklch(0.958 0.012 115);
-  --color-muted-surface: oklch(0.935 0.016 115);
-  --color-dark-surface: oklch(0.905 0.02 115);
-  --color-border: oklch(0.875 0.02 115);
-  --color-foreground: oklch(0.26 0.015 120);
-  --color-muted-foreground: oklch(0.5 0.026 115);
-  --page-glow: oklch(0.8 0.045 118 / 0.65);
-}
-
 [data-theme="stone"] {
   --color-background: oklch(0.958 0.008 70);
   --color-muted-surface: oklch(0.935 0.011 70);
@@ -63,14 +55,60 @@
   --page-glow: oklch(0.86 0.045 85 / 0.7);
 }
 
-[data-theme="sage"] {
-  --color-background: oklch(0.958 0.01 155);
-  --color-muted-surface: oklch(0.935 0.014 155);
-  --color-dark-surface: oklch(0.905 0.018 155);
-  --color-border: oklch(0.875 0.018 155);
-  --color-foreground: oklch(0.26 0.012 160);
-  --color-muted-foreground: oklch(0.5 0.022 155);
-  --page-glow: oklch(0.82 0.035 155 / 0.65);
+[data-theme="bark"] {
+  color-scheme: dark;
+  --color-background: oklch(0.21 0.012 55);
+  --color-muted-surface: oklch(0.25 0.012 55);
+  --color-dark-surface: oklch(0.29 0.012 55);
+  --color-border: oklch(0.32 0.012 55);
+  --color-foreground: oklch(0.94 0.008 80);
+  --color-muted-foreground: oklch(0.7 0.012 55);
+  --page-glow: oklch(0.4 0.035 60 / 0.55);
+  --grain-filter: invert(1);
+  --grain-blend: screen;
+  --grain-opacity: 0.12;
+}
+
+[data-theme="basalt"] {
+  color-scheme: dark;
+  --color-background: oklch(0.21 0.01 250);
+  --color-muted-surface: oklch(0.25 0.01 250);
+  --color-dark-surface: oklch(0.29 0.01 250);
+  --color-border: oklch(0.32 0.01 250);
+  --color-foreground: oklch(0.94 0.006 250);
+  --color-muted-foreground: oklch(0.7 0.01 250);
+  --page-glow: oklch(0.42 0.03 245 / 0.5);
+  --grain-filter: invert(1);
+  --grain-blend: screen;
+  --grain-opacity: 0.12;
+}
+
+[data-theme="mulberry"] {
+  color-scheme: dark;
+  --color-background: oklch(0.21 0.014 350);
+  --color-muted-surface: oklch(0.25 0.014 350);
+  --color-dark-surface: oklch(0.29 0.014 350);
+  --color-border: oklch(0.32 0.014 350);
+  --color-foreground: oklch(0.94 0.008 350);
+  --color-muted-foreground: oklch(0.7 0.014 350);
+  --page-glow: oklch(0.4 0.04 350 / 0.55);
+  --grain-filter: invert(1);
+  --grain-blend: screen;
+  --grain-opacity: 0.12;
+}
+
+[data-theme="army"] {
+  color-scheme: dark;
+  --color-background: oklch(0.32 0.032 118);
+  --color-muted-surface: oklch(0.36 0.034 118);
+  --color-dark-surface: oklch(0.4 0.036 118);
+  --color-border: oklch(0.43 0.034 118);
+  --color-foreground: oklch(0.94 0.022 95);
+  --color-muted-foreground: oklch(0.76 0.03 108);
+  --page-glow: oklch(0.46 0.05 112 / 0.55);
+  --grain-filter: invert(1);
+  --grain-blend: screen;
+  --grain-opacity: 0.12;
 }
 
 [data-theme] body {
@@ -80,4 +118,10 @@
     transparent 70%
   );
   background-attachment: fixed;
+}
+
+.site-grain {
+  filter: var(--grain-filter, none);
+  mix-blend-mode: var(--grain-blend, multiply);
+  opacity: var(--grain-opacity, 0.25);
 }
