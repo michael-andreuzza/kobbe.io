@@ -13,16 +13,24 @@ interface Props {
   lead: string;
   title: string;
   heading: string;
+  /** "h1" when the section opens the page. */
+  headingTag?: "h1" | "h2";
   class?: string;
 }
 
-const { lead, title, heading, class: className = "" } = Astro.props;
+const {
+  lead,
+  title,
+  heading,
+  headingTag = "h2",
+  class: className = "",
+} = Astro.props;
 ---
 
 <Wrapper variant="grid" class={`gap-y-8 py-24 ${className}`.trim()}>
   {Astro.slots.has("media") && <slot name="media" />}
   <Text
-    tag="h2"
+    tag={headingTag}
     variant="displayMD"
     class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
   >
