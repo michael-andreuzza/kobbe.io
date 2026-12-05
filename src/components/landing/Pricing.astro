@@ -1,12 +1,27 @@
 ---
 /**
- * Pricing: the heading and two-tone sentence, then the plans card (billing
- * toggle, tiers, trial CTA) and the included features side by side.
+ * Pricing: the heading and two-tone sentence, then a hairline table with
+ * every tier, monthly and yearly prices side by side (each row starts the
+ * trial on that tier), and the features every plan includes.
  */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
-import { simplifiedPricingFeatures } from "@/components/sections/pricing/pricing-tiers";
+import { Button } from "@/components/ui/button";
+import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import {
+  buildSignupHref,
+  formatPricingCurrency,
+  pricingTiers,
+  pricingTrialDays,
+  simplifiedPricingFeatures,
+  yearlyBillingSavingsLabel,
+} from "@/components/sections/pricing/pricing-tiers";
+
+const appBaseUrl = "https://app.kobbe.io";
+const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 ---
 
 <section id="pricing">
@@ -19,39 +34,84 @@ import { simplifiedPricingFeatures } from "@/components/sections/pricing/pricing
       Every plan has the same features. Move up a plan when your traffic
       grows, and back down any time it doesn't.
     </Text>
-    <div
-      slot="full"
-      class="grid gap-4 lg:grid-cols-2 lg:gap-x-10"
-    >
-      <article
-        class="bg-muted-surface text-foreground flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
-        aria-label="Pricing plans"
-      >
-        <PricingPlansPanel client:visible />
-      </article>
-      <article
-        class="bg-muted-surface flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
-        aria-label="Included features"
-      >
-        <Text tag="h3" variant="textBase" class="font-medium">
-          What every plan includes
-        </Text>
-        <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-          No add-ons, and nothing held back to tempt you upward.
-        </Text>
-        <ul
-          class="mt-8 grid list-none grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2"
-          role="list"
-        >
-          {
-            simplifiedPricingFeatures.map((feature) => (
-              <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm font-medium tracking-tight before:size-1 before:shrink-0 before:rounded-full before:content-['']">
-                {feature}
-              </li>
-            ))
-          }
-        </ul>
-      </article>
+
+    <div class="text-sm">
+      <div class="text-muted-foreground grid grid-cols-12 gap-4 pb-2.5">
+        <span class="col-span-4">Events per month</span>
+        <span class="col-span-3 text-right">Monthly</span>
+        <span class="col-span-4 text-right">Yearly, {yearlyBillingSavingsLabel}</span>
+      </div>
+      <ul class="border-border border-b" role="list">
+        {
+          pricingTiers.map((tier) => (
+            <li class="border-border border-t">
+              <a
+                href={buildSignupHref(appBaseUrl, tier.key, "monthly")}
+                class="group grid grid-cols-12 items-baseline gap-4 py-3"
+                aria-label={`Start free on ${tier.events} events per month`}
+                data-kobbe-event="Start trial"
+                data-kobbe-event-source="pricing-table"
+              >
+                <span class="text-foreground col-span-4 font-medium tabular-nums">
+                  {tier.events}
+                </span>
+                <span class="text-foreground col-span-3 text-right tabular-nums">
+                  {usd(tier.monthly)}
+                  <span class="text-muted-foreground">/mo</span>
+                </span>
+                <span class="col-span-4 flex flex-col items-end tabular-nums">
+                  <span class="text-foreground">
+                    {usd(tier.yearlyMonthly)}
+                    <span class="text-muted-foreground">/mo</span>
+                  </span>
+                  <span class="text-muted-foreground text-xs">
+                    {usd(tier.yearly)}/yr
+                  </span>
+                </span>
+                <HugeiconsIcon
+                  icon={ArrowDownRight01Icon}
+                  size={16}
+                  strokeWidth={1.8}
+                  className="text-muted-foreground group-hover:text-foreground col-span-1 self-center justify-self-end transition-colors"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-muted-foreground mt-3 text-xs">
+        Prices in USD, plus local taxes. Change plans or cancel anytime.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Button
+        label={`Start free for ${pricingTrialDays} days`}
+        href={APP_SIGNUP_URL}
+        arrow
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="pricing"
+      />
+      <span class="text-muted-foreground text-sm">No card required.</span>
+    </div>
+
+    <div class="border-border border-t pt-6">
+      <Text tag="h3" variant="textBase" class="font-medium">
+        What every plan includes
+      </Text>
+      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
+        No add-ons, and nothing held back to tempt you upward.
+      </Text>
+      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2" role="list">
+        {
+          simplifiedPricingFeatures.map((feature) => (
+            <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+              {feature}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </RuleSection>
 </section>
