@@ -11,24 +11,31 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 
 <section class="flex flex-col gap-10 pt-6 lg:pt-8">
   <Wrapper variant="grid">
-    <Image
-      src={heroOverview}
-      alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
-      class="shadow-panel-lifted block w-full rounded-lg"
-      widths={[768, 1280, 1920, heroOverview.width].filter((w) => w <= heroOverview.width)}
-      sizes="(min-width: 1280px) 1216px, 100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div
+      class="shadow-panel-lifted overflow-hidden rounded-lg lg:h-[calc(100svh-26rem)] lg:min-h-80"
+    >
+      <Image
+        src={heroOverview}
+        alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
+        class="block size-full object-cover object-top"
+        widths={[768, 1280, 1920, heroOverview.width].filter(
+          (w) => w <= heroOverview.width,
+        )}
+        sizes="(min-width: 1280px) 1216px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
   </Wrapper>
 
   <Wrapper variant="grid" class="gap-y-8">
     <Text
       tag="h1"
       variant="displayMD"
-      class="max-w-2xl font-medium tracking-tight leading-tight text-balance"
+      class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
     >
-      Your best marketing might be<br class="hidden lg:block" /> a page you forgot about.
+      Your best marketing might be<br class="hidden lg:block" /> a page you forgot
+      about.
     </Text>
     <div class="border-border grid gap-10 border-t pt-6 lg:grid-cols-2">
       <div class="flex flex-col gap-8">
@@ -37,16 +44,15 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
           variant="textBase"
           class="text-muted-foreground max-w-md leading-relaxed text-pretty"
         >
-          Kobbe ties revenue to the pages and sources behind it, so the old
-          post that keeps selling finally gets credit. It would rather miss a
-          sale than follow a person. No cookies, no banner, no bots.
+          Kobbe ties revenue to the pages and sources behind it, so the old post
+          that keeps selling finally gets credit. It would rather miss a sale
+          than follow a person. No cookies, no banner, no bots.
         </Text>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 lg:hidden">
           <Button
             label="Start free for 30 days"
             href={APP_SIGNUP_URL}
             arrow
-            className="lg:hidden"
             data-kobbe-event="Start trial"
             data-kobbe-event-source="hero"
           />
@@ -60,10 +66,16 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
             data-kobbe-event-source="hero"
           />
         </div>
-        <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div
+          class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3"
+        >
           <span class="text-sm font-medium">Used by</span>
           <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
-          <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
+          <LexingtonLogo
+            class="h-3.5 w-auto translate-y-0.5"
+            role="img"
+            aria-label="Lexington Themes"
+          />
         </div>
       </div>
     </div>

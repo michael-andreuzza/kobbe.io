@@ -29,7 +29,6 @@ const rows: NavRow[] = [
   { label: "Guides", panel: "guides" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Changelog", href: "/changelog" },
-  { label: "Live demo", href: `${APP_DEMO_URL}?range=30d`, external: true },
   { label: "Sign in", href: APP_SIGNIN_URL },
 ];
 
@@ -93,6 +92,16 @@ const isActive = (href: string) => href === pathname;
     </nav>
 
     <div class="flex flex-col gap-2">
+      <Button
+        href={`${APP_DEMO_URL}?range=30d`}
+        label="Live demo"
+        variant="muted"
+        block
+        arrow="up-right"
+        external
+        data-kobbe-event="Live demo"
+        data-kobbe-event-source="sidebar"
+      />
       <Button
         href={APP_SIGNUP_URL}
         label="Start free for 30 days"
