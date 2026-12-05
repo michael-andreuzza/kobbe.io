@@ -1,9 +1,8 @@
 ---
 /**
- * Mobile navigation in the sidebar language: a hairline header with the
- * wordmark and a Menu toggle, dropping down a sheet with the sidebar's rows
- * over the dimmed page. Features, Product, and Guides expand inline to the same rows as their
- * desktop panels, and the trial CTA sits at the bottom.
+ * Mobile navigation in the sidebar language: a fixed bar with the wordmark
+ * and a Menu toggle that opens the sidebar's rows below it, over the page. Features,
+ * Product, and Guides expand to the same rows as their desktop panels.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -49,8 +48,11 @@ const headClass =
   "group text-foreground border-border flex items-center justify-between gap-3 border-b pb-2.5 text-sm font-medium";
 ---
 
-<header class="bg-background border-border sticky top-0 z-40 border-b lg:hidden">
-  <Wrapper variant="nav" class="flex items-center justify-between py-4">
+<header
+  class="bg-background fixed inset-x-0 top-0 z-50 flex max-h-dvh flex-col overflow-y-auto overscroll-contain lg:hidden"
+  data-mobile-nav
+>
+  <Wrapper variant="nav" class="flex h-13 w-full shrink-0 items-center justify-between">
     <a
       href="/"
       class="text-foreground flex items-baseline gap-2 text-xl leading-none font-bold tracking-tight"
@@ -61,41 +63,23 @@ const headClass =
     </a>
     <button
       type="button"
-      class="text-foreground flex items-center gap-2 text-sm"
-      aria-haspopup="dialog"
-      data-mobile-nav-open
+      class="group text-foreground flex items-center gap-2 text-sm"
+      aria-expanded="false"
+      aria-controls="mobile-nav-menu"
+      data-mobile-nav-toggle
     >
-      Menu <span aria-hidden="true">+</span>
+      <span class="group-aria-expanded:hidden">Menu</span>
+      <span class="hidden group-aria-expanded:inline">Close</span>
+      <span aria-hidden="true" class="group-aria-expanded:hidden">+</span>
+      <span aria-hidden="true" class="hidden group-aria-expanded:inline">−</span>
     </button>
   </Wrapper>
-</header>
 
-<dialog
-  class="bg-background text-foreground border-border fixed inset-x-0 top-0 bottom-auto m-0 h-auto max-h-dvh w-full max-w-none overflow-y-auto overscroll-contain border-b p-0 backdrop:bg-background/70 lg:hidden"
-  aria-label="Menu"
-  data-mobile-nav
->
-  <div class="site-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="relative flex flex-col">
-    <Wrapper variant="nav" class="flex w-full items-center justify-between py-4">
-      <a
-        href="/"
-        class="text-foreground flex items-baseline gap-2 text-xl leading-none font-bold tracking-tight"
-        aria-label="Kobbe home"
-      >
-        <LogoK class="h-[0.72em] w-auto shrink-0" />
-        <span>kobbe</span>
-      </a>
-      <button
-        type="button"
-        class="text-foreground flex items-center gap-2 text-sm"
-        data-mobile-nav-close
-      >
-        Close <span aria-hidden="true">−</span>
-      </button>
-    </Wrapper>
-
-    <Wrapper variant="nav" class="flex w-full flex-col gap-8 pt-4 pb-6">
+  <div
+    id="mobile-nav-menu"
+    class="mx-auto hidden w-full max-w-320 flex-col gap-8 px-8 pt-4 pb-10"
+    data-mobile-nav-menu
+  >
       <nav aria-label="Primary">
         <ul class="border-border border-b">
           {
@@ -209,56 +193,54 @@ const headClass =
         </ul>
       </nav>
 
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-wrap gap-2">
+        <Button
+          href={APP_SIGNUP_URL}
+          label="Start free for 30 days"
+          variant="solid"
+          arrow
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="mobile-menu"
+        />
         <Button
           href={`${APP_DEMO_URL}?range=30d`}
           label="Live demo"
           variant="muted"
-          block
           arrow="up-right"
           external
           data-kobbe-event="Live demo"
           data-kobbe-event-source="mobile-menu"
         />
-        <Button
-          href={APP_SIGNUP_URL}
-          label="Start free for 30 days"
-          variant="solid"
-          block
-          arrow
-          data-kobbe-event="Start trial"
-          data-kobbe-event-source="mobile-menu"
-        />
-        <p class="text-muted-foreground text-xs">No card required.</p>
       </div>
-    </Wrapper>
   </div>
-</dialog>
+</header>
+<div class="h-13 lg:hidden" aria-hidden="true"></div>
 
 <script>
-  // The Menu button opens the sheet as a modal dialog; Close, Escape, the
-  // dimmed page, or picking a link closes it.
+  // The Menu button opens the rows below the fixed bar; Close, Escape, or
+  // picking a link closes them.
   function bindMobileNav() {
-    const dialog = document.querySelector<HTMLDialogElement>("[data-mobile-nav]");
-    if (!dialog || dialog.dataset.bound) return;
-    dialog.dataset.bound = "true";
+    const root = document.querySelector<HTMLElement>("[data-mobile-nav]");
+    const toggle = root?.querySelector<HTMLButtonElement>("[data-mobile-nav-toggle]");
+    const menu = root?.querySelector<HTMLElement>("[data-mobile-nav-menu]");
+    if (!root || !toggle || !menu || root.dataset.bound) return;
+    root.dataset.bound = "true";
 
-    const root = document.documentElement;
-    const close = () => dialog.close();
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("hidden", !open);
+      menu.classList.toggle("flex", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
 
-    document
-      .querySelector("[data-mobile-nav-open]")
-      ?.addEventListener("click", () => {
-        dialog.showModal();
-        root.classList.add("overflow-hidden");
-      });
-    dialog.querySelector("[data-mobile-nav-close]")?.addEventListener("click", close);
-    dialog.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement;
-      // A click on the dialog itself landed on the backdrop.
-      if (target === dialog || target.closest("a")) close();
+    toggle.addEventListener("click", () =>
+      setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
     });
-    dialog.addEventListener("close", () => root.classList.remove("overflow-hidden"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
   }
 
   document.addEventListener("astro:page-load", bindMobileNav);
