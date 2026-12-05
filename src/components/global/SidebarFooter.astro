@@ -68,7 +68,14 @@ const columns: { title: string; links: FooterLink[] }[] = [
     class="pb-8"
   >
     <a slot="side" href="/" class="text-foreground w-fit" aria-label="Kobbe home">
-      <LogoK class="h-auto w-40 lg:w-64" />
+      <svg class="absolute size-0" aria-hidden="true">
+        <filter id="footer-logo-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.5 0 0 0 -0.3" result="grain" />
+          <feComposite in="SourceGraphic" in2="grain" operator="in" />
+        </filter>
+      </svg>
+      <LogoK class="h-auto w-40 [filter:url(#footer-logo-grain)] lg:w-64" />
     </a>
     <Button
       label={`Start free for ${pricingTrialDays} days`}
