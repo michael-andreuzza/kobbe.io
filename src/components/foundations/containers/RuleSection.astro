@@ -34,7 +34,7 @@ const {
     heading && (
       <Text
         tag={headingTag}
-        variant="displayMD"
+        variant={headingTag === "h1" ? "displayMD" : "displaySM"}
         class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
       >
         {heading}
