@@ -1,17 +1,17 @@
 ---
 /**
- * Permalink page for a single changelog entry: breadcrumb, sans title,
- * prose body, then a short "More entries" list in the same hairline rows
- * as /changelog.
+ * Permalink page for a single changelog entry in the rule layout: the entry
+ * image, the title, the date beside the body, then a short "More entries"
+ * list in the same rows as /changelog.
  */
-import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import { Button } from "@/components/ui/button";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import Screenshot from "@/components/sections/Screenshot.astro";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 export async function getStaticPaths() {
@@ -39,84 +39,29 @@ const otherEntries = (await getCollection("changelog"))
     { name: entry.data.title, item: `/changelog/${changelogSlug(entry.id)}` },
   ]}
 >
-  <section class="pt-24 pb-32 lg:pt-24">
-    <Wrapper variant="default">
-      <div class="mx-auto max-w-2xl">
-        <article>
-          {
-            entry.data.image ? (
-              <Image
-                src={entry.data.image}
-                alt={entry.data.imageAlt ?? ""}
-                class="shadow-panel w-full rounded-lg"
-                widths={[672, 1344]}
-                sizes="(min-width: 768px) 672px, 100vw"
-                loading="eager"
-              />
-            ) : null
-          }
-          <p class="text-muted-foreground mt-12 text-xs font-medium uppercase">
-            <a
-              href="/changelog"
-              class="hover:text-foreground transition-colors"
-            >
-              Changelog
-            </a>
-            <span aria-hidden="true"> / </span>
-            <time datetime={entry.data.date.toISOString().slice(0, 10)}>
-              {changelogDateFormatter.format(entry.data.date)}
-            </time>
-          </p>
-          <h1
-            class="text-foreground mt-4 text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl"
-          >
-            {entry.data.title}
-          </h1>
-          <div class="mt-10">
-            <Wrapper variant="prose">
-              <Content />
-            </Wrapper>
-          </div>
-        </article>
-
-        <aside class="mt-32">
-          <div class="flex items-end justify-between gap-6">
-            <p class="text-muted-foreground text-xs font-medium uppercase">
-              More entries
-            </p>
-            <Button label="All entries" href="/changelog" variant="outline" />
-          </div>
-          <div class="border-border mt-8 border-t">
-            {
-              otherEntries.map((other) => (
-                <a
-                  href={`/changelog/${changelogSlug(other.id)}`}
-                  class="group border-border grid grid-cols-[1fr_auto] items-center gap-6 border-b py-5"
-                >
-                  <span class="min-w-0">
-                    <time
-                      datetime={other.data.date.toISOString().slice(0, 10)}
-                      class="text-muted-foreground block text-sm"
-                    >
-                      {changelogDateFormatter.format(other.data.date)}
-                    </time>
-                    <span class="text-foreground mt-1 block text-base text-pretty transition-transform duration-300 group-hover:translate-x-3">
-                      {other.data.title}
-                    </span>
-                  </span>
-                  <HugeiconsIcon
-                    icon={ArrowDownRight01Icon}
-                    size={20}
-                    strokeWidth={1.8}
-                    className="text-foreground"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))
-            }
-          </div>
-        </aside>
+  <article>
+    <RuleSection
+      lead="Changelog,"
+      title={`${changelogDateFormatter.format(entry.data.date)}.`}
+      heading={entry.data.title}
+      headingTag="h1"
+      class={entry.data.image ? "pt-6 lg:pt-8" : ""}
+    >
+      {
+        entry.data.image && (
+          <Screenshot slot="media" src={entry.data.image} alt={entry.data.imageAlt ?? ""} />
+        )
+      }
+      <Wrapper variant="prose">
+        <Content />
+      </Wrapper>
+      <div slot="full" class="mt-16 text-sm">
+        <div class="flex items-center justify-between gap-4 pb-2.5">
+          <span class="text-muted-foreground">More entries</span>
+          <ArrowLink label="All entries" href="/changelog" />
+        </div>
+        <ChangelogRows entries={otherEntries} />
       </div>
-    </Wrapper>
-  </section>
+    </RuleSection>
+  </article>
 </BaseLayout>

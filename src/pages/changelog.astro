@@ -1,17 +1,15 @@
 ---
 /**
- * Changelog index: the grid hero with the entries below it as full width
- * rows on the 12 column subgrid, the date in the left 4 columns and the title and a
- * trailing arrow on the right. Entry bodies live on their /changelog/[slug]
+ * Changelog index in the rule layout: the text-first hero with every entry
+ * below it as a link row. Entry bodies live on their /changelog/[slug]
  * permalink pages.
  */
 import { getCollection } from "astro:content";
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import GridHero from "@/components/sections/GridHero.astro";
-import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
+import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 
 const title = "Kobbe changelog: what shipped and when";
 const description =
@@ -27,45 +25,18 @@ const entries = (await getCollection("changelog")).sort(
   description={description}
   jsonLdBreadcrumbs={[{ name: "Changelog", item: "/changelog" }]}
 >
-  <GridHero
-    lead="Changelog,"
-    title="every release, in one place."
-    heading="What shipped, and when"
-    subtitle="Every improvement to Kobbe, newest first. Features, fixes, and performance work as it ships."
-  >
-    <ul
-      slot="full"
-      class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid"
-      role="list"
+  <section>
+    <RuleSection
+      lead="Changelog,"
+      title="every release, in one place."
+      heading="What shipped, and when"
+      headingTag="h1"
     >
-      {
-        entries.map((entry) => (
-          <li class="lg:col-span-full lg:grid lg:grid-cols-subgrid">
-            <a
-              href={`/changelog/${changelogSlug(entry.id)}`}
-              class="group border-border grid grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-1 border-b py-5 lg:col-span-full lg:grid-cols-subgrid"
-            >
-              <time
-                datetime={entry.data.date.toISOString().slice(0, 10)}
-                class="text-muted-foreground col-span-full text-sm tabular-nums lg:col-span-4"
-              >
-                {changelogDateFormatter.format(entry.data.date)}
-              </time>
-              <span class="text-foreground text-base font-medium text-pretty transition-transform duration-300 group-hover:translate-x-2 sm:text-lg lg:col-span-7">
-                {entry.data.title}
-              </span>
-              <HugeiconsIcon
-                icon={ArrowDownRight01Icon}
-                size={18}
-                strokeWidth={1.8}
-                className="text-muted-foreground group-hover:text-foreground self-center justify-self-end transition-colors lg:col-span-1"
-                aria-hidden="true"
-              />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </GridHero>
-
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Every improvement to Kobbe, newest first. Features, fixes, and
+        performance work as it ships.
+      </Text>
+      <ChangelogRows slot="full" entries={entries} />
+    </RuleSection>
+  </section>
 </BaseLayout>

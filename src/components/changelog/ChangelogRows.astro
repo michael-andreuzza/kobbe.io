@@ -1,0 +1,47 @@
+---
+/**
+ * Changelog entries as link rows in the pricing table style: the date, the
+ * title, and an arrow to the entry's permalink.
+ */
+import type { CollectionEntry } from "astro:content";
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
+
+interface Props {
+  entries: CollectionEntry<"changelog">[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="border-border border-b text-sm" role="list">
+  {
+    entries.map((entry) => (
+      <li class="border-border border-t">
+        <a
+          href={`/changelog/${changelogSlug(entry.id)}`}
+          class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 py-3 sm:grid-cols-12"
+        >
+          <time
+            datetime={entry.data.date.toISOString().slice(0, 10)}
+            class="text-muted-foreground tabular-nums sm:col-span-3"
+          >
+            {changelogDateFormatter.format(entry.data.date)}
+          </time>
+          <span class="text-foreground col-start-1 font-medium text-pretty sm:col-span-8 sm:col-start-auto">
+            {entry.data.title}
+          </span>
+          <HugeiconsIcon
+            icon={ArrowDownRight01Icon}
+            size={16}
+            strokeWidth={1.8}
+            className="text-muted-foreground group-hover:text-foreground col-start-2 row-span-2 row-start-1 self-center justify-self-end transition-colors sm:col-span-1 sm:col-start-auto sm:row-span-1 sm:row-start-auto"
+            aria-hidden="true"
+          />
+        </a>
+      </li>
+    ))
+  }
+</ul>
