@@ -35,11 +35,23 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
       grows, and back down any time it doesn't.
     </Text>
 
-    <div class="text-sm">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Button
+        label={`Start free for ${pricingTrialDays} days`}
+        href={APP_SIGNUP_URL}
+        arrow
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="pricing"
+      />
+      <span class="text-muted-foreground text-sm">No card required.</span>
+    </div>
+
+    <div slot="full" class="text-sm">
       <div class="text-muted-foreground grid grid-cols-12 gap-4 pb-2.5">
-        <span class="col-span-4">Events per month</span>
+        <span class="col-span-3">Events per month</span>
         <span class="col-span-3 text-right">Monthly</span>
-        <span class="col-span-4 text-right">Yearly, {yearlyBillingSavingsLabel}</span>
+        <span class="col-span-3 text-right">Yearly, {yearlyBillingSavingsLabel}</span>
+        <span class="col-span-2 text-right">Billed yearly</span>
       </div>
       <ul class="border-border border-b" role="list">
         {
@@ -47,32 +59,26 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
             <li class="border-border border-t">
               <a
                 href={buildSignupHref(appBaseUrl, tier.key, "monthly")}
-                class="group grid grid-cols-12 items-baseline gap-4 py-3"
+                class="group grid grid-cols-12 items-center gap-4 py-3 tabular-nums"
                 aria-label={`Start free on ${tier.events} events per month`}
                 data-kobbe-event="Start trial"
                 data-kobbe-event-source="pricing-table"
               >
-                <span class="text-foreground col-span-4 font-medium tabular-nums">
-                  {tier.events}
+                <span class="text-foreground col-span-3 font-medium">{tier.events}</span>
+                <span class="text-foreground col-span-3 text-right">
+                  {usd(tier.monthly)}<span class="text-muted-foreground">/mo</span>
                 </span>
-                <span class="text-foreground col-span-3 text-right tabular-nums">
-                  {usd(tier.monthly)}
-                  <span class="text-muted-foreground">/mo</span>
+                <span class="text-foreground col-span-3 text-right">
+                  {usd(tier.yearlyMonthly)}<span class="text-muted-foreground">/mo</span>
                 </span>
-                <span class="col-span-4 flex flex-col items-end tabular-nums">
-                  <span class="text-foreground">
-                    {usd(tier.yearlyMonthly)}
-                    <span class="text-muted-foreground">/mo</span>
-                  </span>
-                  <span class="text-muted-foreground text-xs">
-                    {usd(tier.yearly)}/yr
-                  </span>
+                <span class="text-muted-foreground col-span-2 text-right">
+                  {usd(tier.yearly)}/yr
                 </span>
                 <HugeiconsIcon
                   icon={ArrowDownRight01Icon}
                   size={16}
                   strokeWidth={1.8}
-                  className="text-muted-foreground group-hover:text-foreground col-span-1 self-center justify-self-end transition-colors"
+                  className="text-muted-foreground group-hover:text-foreground col-span-1 justify-self-end transition-colors"
                   aria-hidden="true"
                 />
               </a>
@@ -85,18 +91,7 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <Button
-        label={`Start free for ${pricingTrialDays} days`}
-        href={APP_SIGNUP_URL}
-        arrow
-        data-kobbe-event="Start trial"
-        data-kobbe-event-source="pricing"
-      />
-      <span class="text-muted-foreground text-sm">No card required.</span>
-    </div>
-
-    <div class="border-border border-t pt-6">
+    <div slot="full" class="border-border border-t pt-6">
       <Text tag="h3" variant="textBase" class="font-medium">
         What every plan includes
       </Text>
