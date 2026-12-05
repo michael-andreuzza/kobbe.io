@@ -1,14 +1,16 @@
 ---
 /**
- * One comparison page in the changelog permalink layout: a single centered
- * column with breadcrumb, title, description, the feature table from
- * frontmatter, the prose body, the date the facts were last checked, and
- * links to the other comparisons.
+ * One comparison page in the rule layout: the title, the description beside
+ * the date the facts were last checked, the feature table from frontmatter in
+ * the pricing table style, then the prose body beside the other comparisons.
  */
 import { getCollection, render } from "astro:content";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import CompareRows from "@/components/compare/CompareRows.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 
 export async function getStaticPaths() {
   const entries = await getCollection("compare");
@@ -40,93 +42,62 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
     { name: title, item: `/compare/${entry.id}` },
   ]}
 >
-  <section class="pt-24 pb-32">
-    <Wrapper variant="default">
-      <article class="mx-auto max-w-2xl">
-        <p class="text-muted-foreground text-xs font-medium uppercase">
-          <a href="/compare" class="hover:text-foreground transition-colors">
-            Compare
-          </a>
-        </p>
-        <h1
-          class="text-foreground mt-4 text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl"
-        >
-          {title}
-        </h1>
-        <p class="text-muted-foreground mt-4 text-base text-pretty">
-          {description}
-        </p>
+  <article>
+    <RuleSection
+      lead="Compare,"
+      title={`${competitor} facts checked on ${checkedLabel} from their public pages.`}
+      heading={title}
+      headingTag="h1"
+    >
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        {description}
+      </Text>
 
-        <div class="bg-muted-surface mt-10 rounded-lg p-2 sm:p-3">
-          <table class="w-full table-fixed text-left text-sm">
-            <thead>
-              <tr>
-                <th class="w-1/2 px-3 py-3 font-medium">
-                  <span class="sr-only">Feature</span>
+      <table slot="full" class="w-full table-fixed text-left text-sm">
+        <thead class="text-muted-foreground">
+          <tr>
+            <th class="w-1/2 pb-2.5 font-normal">
+              <span class="sr-only">Feature</span>
+            </th>
+            <th class="pb-2.5 font-normal">Kobbe</th>
+            <th class="pb-2.5 font-normal">{competitor}</th>
+          </tr>
+        </thead>
+        <tbody class="border-border border-b">
+          {
+            rows.map((row) => (
+              <tr class="border-border border-t align-top">
+                <th scope="row" class="text-foreground py-3 pr-4 font-medium">
+                  {row.feature}
                 </th>
-                <th class="text-foreground px-3 py-3 font-medium">Kobbe</th>
-                <th class="text-foreground px-3 py-3 font-medium">
-                  {competitor}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                rows.map((row) => (
-                  <tr class="odd:bg-background align-top *:first:rounded-l-md *:last:rounded-r-md">
-                    <th
-                      scope="row"
-                      class="text-muted-foreground px-3 py-2.5 font-medium"
-                    >
-                      {row.feature}
-                    </th>
-                    {[row.kobbe, row.competitor].map((value) => (
-                      <td
-                        class:list={[
-                          "px-3 py-2.5",
-                          value === "No"
-                            ? "text-muted-foreground"
-                            : "text-foreground font-medium",
-                        ]}
-                      >
-                        {value}
-                      </td>
-                    ))}
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mt-12">
-          <Wrapper variant="prose">
-            <Content />
-          </Wrapper>
-        </div>
-
-        <p class="text-muted-foreground mt-12 text-xs">
-          {competitor} facts checked on {checkedLabel} from their public pages.
-        </p>
-
-        <nav aria-label="Other comparisons" class="mt-16">
-          <h2 class="text-foreground text-sm font-medium">Other comparisons</h2>
-          <ul class="mt-4 space-y-2 text-sm">
-            {
-              others.map((other) => (
-                <li>
-                  <a
-                    href={`/compare/${other.id}`}
-                    class="text-muted-foreground hover:text-foreground transition-colors"
+                {[row.kobbe, row.competitor].map((value) => (
+                  <td
+                    class:list={[
+                      "py-3 pr-4",
+                      value === "No" ? "text-muted-foreground" : "text-foreground",
+                    ]}
                   >
-                    {other.data.title}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div
+        slot="full"
+        class="border-border mt-16 grid gap-10 border-t pt-6 lg:grid-cols-2"
+      >
+        <Wrapper variant="prose" class="lg:order-last">
+          <Content />
+        </Wrapper>
+        <nav aria-label="Other comparisons" class="text-sm lg:max-w-xs">
+          <p class="text-muted-foreground pb-2.5">Other comparisons</p>
+          <CompareRows entries={others} />
         </nav>
-      </article>
-    </Wrapper>
-  </section>
+      </div>
+    </RuleSection>
+  </article>
 </BaseLayout>
