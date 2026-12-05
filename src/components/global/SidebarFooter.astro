@@ -5,6 +5,7 @@
  * trial button only shows below lg, where there is no sidebar.
  */
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import LogoK from "@/components/assets/LogoK.astro";
 import { Button } from "@/components/ui/button";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
@@ -66,6 +67,9 @@ const columns: { title: string; links: FooterLink[] }[] = [
     heading="Some of your traffic pays for all of it. Find out which."
     class="pb-8"
   >
+    <a slot="side" href="/" class="text-foreground w-fit" aria-label="Kobbe home">
+      <LogoK class="h-auto w-40 lg:w-64" />
+    </a>
     <Button
       label={`Start free for ${pricingTrialDays} days`}
       href={APP_SIGNUP_URL}
