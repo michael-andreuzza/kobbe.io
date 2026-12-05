@@ -64,9 +64,6 @@
   --color-foreground: oklch(0.94 0.008 80);
   --color-muted-foreground: oklch(0.7 0.012 55);
   --page-glow: oklch(0.4 0.035 60 / 0.55);
-  --grain-filter: invert(1);
-  --grain-blend: screen;
-  --grain-opacity: 0.12;
 }
 
 [data-theme="basalt"] {
@@ -78,9 +75,6 @@
   --color-foreground: oklch(0.94 0.006 250);
   --color-muted-foreground: oklch(0.7 0.01 250);
   --page-glow: oklch(0.42 0.03 245 / 0.5);
-  --grain-filter: invert(1);
-  --grain-blend: screen;
-  --grain-opacity: 0.12;
 }
 
 [data-theme="mulberry"] {
@@ -92,9 +86,6 @@
   --color-foreground: oklch(0.94 0.008 350);
   --color-muted-foreground: oklch(0.7 0.014 350);
   --page-glow: oklch(0.4 0.04 350 / 0.55);
-  --grain-filter: invert(1);
-  --grain-blend: screen;
-  --grain-opacity: 0.12;
 }
 
 [data-theme="army"] {
@@ -106,6 +97,16 @@
   --color-foreground: oklch(0.94 0.022 95);
   --color-muted-foreground: oklch(0.76 0.03 108);
   --page-glow: oklch(0.46 0.05 112 / 0.55);
+}
+
+:root:is(
+    [data-theme="bark"],
+    [data-theme="basalt"],
+    [data-theme="mulberry"],
+    [data-theme="army"]
+  ) {
+  --ring-highlight: color-mix(in oklab, var(--color-foreground) 8%, transparent);
+  --shadow-ink: oklch(0.12 0.01 0);
   --grain-filter: invert(1);
   --grain-blend: screen;
   --grain-opacity: 0.12;
