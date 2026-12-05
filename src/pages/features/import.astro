@@ -9,9 +9,8 @@ import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BrandLogo from "@/components/foundations/BrandLogo.astro";
-import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import GridHero from "@/components/sections/GridHero.astro";
 import ImportHistoryWidget from "@/components/widgets/ImportHistoryWidget.astro";
 import ImportMergeWidget from "@/components/widgets/ImportMergeWidget.astro";
 import ImportUploadWidget from "@/components/widgets/ImportUploadWidget.astro";
@@ -82,6 +81,7 @@ const lists = [
 ---
 
 <BaseLayout
+  theme="bark"
   title="Import your analytics: bring your Google Analytics, Plausible, Matomo, and other history"
   description="Move your history from Google Analytics, Plausible, PostHog, Fathom, Umami, Matomo, Cloudflare, Vercel, Rybbit, Ahrefs, Pirsch, Simple Analytics, or DataFast into Kobbe. Old traffic sits next to new data, and live days are never overwritten."
   jsonLdBreadcrumbs={[
@@ -89,88 +89,92 @@ const lists = [
     { name: "Import", item: "/features/import" },
   ]}
 >
-  <GridHero
-    lead="Data import,"
-    title="from 13 analytics tools, with your history intact."
-    heading="Change tools, keep the past"
-    subtitle="The real cost of switching is losing last year to compare with. Bring your traffic from Google Analytics, Plausible, Matomo, Fathom, and more, and it sits next to everything Kobbe collects from day one."
-  >
-    <ul class="flex flex-wrap gap-5" aria-label="Import from">
-      {
-        sources.map((source) => (
-          <li class="group relative">
-            <a
-              href={`/docs/import-from-${source.slug}`}
-              aria-label={source.label}
-              class="block transition-opacity hover:opacity-70"
-            >
-              <BrandLogo
-                src={logo(`${source.file ?? source.slug}.svg`).src}
-                class="size-6 rounded-sm object-contain"
-                width={24}
-                height={24}
-              />
-            </a>
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100"
-            >
-              {source.label}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="mt-10 flex flex-wrap gap-2">
-      <Button
-        label="How importing works"
-        href="#how-it-works"
-        variant="muted"
-        arrow
-      />
-      <Button
-        label="Read the docs"
-        href="/docs/import-analytics-data"
-        variant="ghost"
-        arrow
-      />
-    </div>
-    <ul
-      slot="full"
-      id="how-it-works"
-      class="grid scroll-mt-24 gap-x-8 gap-y-12 md:grid-cols-3 lg:col-span-full lg:grid-cols-subgrid"
-      role="list"
+  <section>
+    <RuleSection
+      lead="Data import,"
+      title="from 13 analytics tools, with your history intact."
+      heading="Change tools, keep the past"
+      headingTag="h1"
     >
-      {
-        features.map((feature) => (
-          <li class="lg:col-span-4">
-            <div class="bg-muted-surface flex h-96 items-center justify-center rounded-lg p-6">
-              <feature.widget />
-            </div>
-            <Text tag="h3" variant="textBase" class="mt-6 font-medium">
-              {feature.lead}
-            </Text>
-            <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
-              {feature.body}
-            </Text>
-          </li>
-        ))
-      }
-    </ul>
-  </GridHero>
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        The real cost of switching is losing last year to compare with. Bring your traffic from Google Analytics, Plausible, Matomo, Fathom, and more, and it sits next to everything Kobbe collects from day one.
+      </Text>
+      <ul class="flex flex-wrap gap-5" aria-label="Import from">
+        {
+          sources.map((source) => (
+            <li class="group relative">
+              <a
+                href={`/docs/import-from-${source.slug}`}
+                aria-label={source.label}
+                class="block transition-opacity hover:opacity-70"
+              >
+                <BrandLogo
+                  src={logo(`${source.file ?? source.slug}.svg`).src}
+                  class="size-6 rounded-sm object-contain"
+                  width={24}
+                  height={24}
+                />
+              </a>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-sm bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100"
+              >
+                {source.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex flex-wrap gap-2">
+        <Button
+          label="How importing works"
+          href="#how-it-works"
+          variant="muted"
+          arrow
+        />
+        <Button
+          label="Read the docs"
+          href="/docs/import-analytics-data"
+          variant="ghost"
+          arrow
+        />
+      </div>
+      <ul
+        slot="full"
+        id="how-it-works"
+        class="grid scroll-mt-24 gap-x-8 gap-y-12 md:grid-cols-3"
+        role="list"
+      >
+        {
+          features.map((feature) => (
+            <li class="flex flex-col">
+              <div class="flex grow items-start pb-10">
+                <feature.widget />
+              </div>
+              <Text tag="h3" variant="textBase" class="border-border border-t pt-6 font-medium">
+                {feature.lead}
+              </Text>
+              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
+                {feature.body}
+              </Text>
+            </li>
+          ))
+        }
+      </ul>
+    </RuleSection>
+  </section>
 
   <section>
-    <SectionGrid lead="Your history," title="what carries over, and what starts fresh." class="py-24">
-      <div class="flex flex-col gap-2">
-        <Text tag="h2" variant="displayMD" class="font-medium tracking-tight leading-tight text-pretty lg:text-balance">
-          What comes with you
-        </Text>
-        <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-          Imports bring daily totals, so reports work right away. From Umami,
-          only the daily totals come over for now.
-        </Text>
-      </div>
-      <div class="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+    <RuleSection
+      lead="Your history,"
+      title="what carries over, and what starts fresh."
+      heading="What comes with you"
+    >
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Imports bring daily totals, so reports work right away. From Umami,
+        only the daily totals come over for now.
+      </Text>
+      <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
         {
           lists.map((list) => (
             <div>
@@ -188,6 +192,6 @@ const lists = [
           ))
         }
       </div>
-    </SectionGrid>
+    </RuleSection>
   </section>
 </BaseLayout>

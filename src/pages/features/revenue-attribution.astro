@@ -11,7 +11,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import BrandLogo from "@/components/foundations/BrandLogo.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import { Image } from "astro:assets";
+import Screenshot from "@/components/sections/Screenshot.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import RevenueJourneyWidget from "@/components/widgets/RevenueJourneyWidget.astro";
 import RevenueProvidersWidget from "@/components/widgets/RevenueProvidersWidget.astro";
@@ -61,10 +61,6 @@ const features = [
   },
 ];
 
-const screenshot = (image: ImageMetadata) => ({
-  widths: [768, 1280, 1920, image.width].filter((w) => w <= image.width),
-  sizes: "(min-width: 1280px) 1216px, 100vw",
-});
 ---
 
 <BaseLayout
@@ -165,13 +161,10 @@ const screenshot = (image: ImageMetadata) => ({
       title="one click on the revenue tile."
       heading="Sort by money, not by noise"
     >
-      <Image
+      <Screenshot
         slot="media"
         src={revenueMode}
         alt="The Kobbe dashboard ranked by revenue: pages and referrers sorted by what they earned, each with its visitor count"
-        class="shadow-panel-lifted block w-full rounded-lg"
-        {...screenshot(revenueMode)}
-        loading="lazy"
       />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Click the revenue tile at the top, and every panel sorts by what it
