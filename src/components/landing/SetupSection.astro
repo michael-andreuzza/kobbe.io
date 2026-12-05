@@ -152,36 +152,34 @@ const total = (group: (typeof groups)[number]) =>
             <a
               href={group.link.href}
               aria-label={`${group.title}: ${group.link.label}`}
-              class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-12"
+              class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-[11rem_1fr_8rem_7rem_1rem] lg:gap-x-6"
             >
-              <h3 class="text-foreground font-medium lg:col-span-3">{group.title}</h3>
-              <p class="text-muted-foreground col-start-1 text-pretty lg:col-span-4 lg:col-start-auto">
+              <h3 class="text-foreground font-medium">{group.title}</h3>
+              <p class="text-muted-foreground col-start-1 text-pretty lg:col-start-auto">
                 {group.body}
               </p>
               <div
-                class="col-start-1 flex items-center gap-3 lg:col-span-4 lg:col-start-auto lg:justify-end"
+                class="col-start-1 flex items-center lg:col-start-auto"
                 title={group.items.map((item) => item.label).join(", ")}
               >
-                <div class="flex items-center">
-                  {group.items.slice(0, stackSize).map((item) => (
-                    <BrandLogo
-                      src={logo(item.file).src}
-                      alt=""
-                      class="ring-background -ml-1.5 size-6 rounded-md object-contain ring-2 first:ml-0"
-                      width={24}
-                      height={24}
-                    />
-                  ))}
-                </div>
-                <span class="text-muted-foreground tabular-nums">
-                  <span class="text-foreground">{total(group)}</span> {group.unit}
-                </span>
+                {group.items.slice(0, stackSize).map((item) => (
+                  <BrandLogo
+                    src={logo(item.file).src}
+                    alt=""
+                    class="ring-background -ml-1.5 size-6 rounded-md object-contain ring-2 first:ml-0"
+                    width={24}
+                    height={24}
+                  />
+                ))}
               </div>
+              <span class="text-muted-foreground col-start-1 tabular-nums lg:col-start-auto lg:text-right lg:whitespace-nowrap">
+                <span class="text-foreground">{total(group)}</span> {group.unit}
+              </span>
               <HugeiconsIcon
                 icon={ArrowDownRight01Icon}
                 size={16}
                 strokeWidth={1.8}
-                className="text-muted-foreground group-hover:text-foreground col-start-2 row-span-3 row-start-1 justify-self-end transition-colors lg:col-span-1 lg:col-start-auto lg:row-span-1 lg:row-start-auto"
+                className="text-muted-foreground group-hover:text-foreground col-start-2 row-span-3 row-start-1 justify-self-end transition-colors lg:col-start-auto lg:row-span-1 lg:row-start-auto"
                 aria-hidden="true"
               />
             </a>
