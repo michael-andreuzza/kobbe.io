@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import Navigation from "@/components/global/Navigation.astro";
 import SiteSidebar from "@/components/global/SiteSidebar.astro";
 import Footer from "@/components/landing/Footer.astro";
+import SidebarFooter from "@/components/global/SidebarFooter.astro";
 import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
 
 import SiteSeo from "@/components/foundations/head/SiteSeo.astro";
@@ -254,7 +255,7 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
     }
     <main class={`min-w-0 grow ${sidebar ? "lg:ml-72" : ""}`.trim()}>
       <slot />
-      {footer && <Footer />}
+      {footer && (sidebar ? <SidebarFooter /> : <Footer />)}
     </main>
     <ProgressiveBlur class={blurClass} />
   </body>

@@ -1,0 +1,110 @@
+---
+/**
+ * Footer for the sidebar shell: the closing line as a section heading, the
+ * trial terms beside the link columns, then a hairline copyright bar. The
+ * trial button only shows below lg, where there is no sidebar.
+ */
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import { Button } from "@/components/ui/button";
+import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Live demo", href: `${APP_DEMO_URL}?range=30d`, external: true },
+      { label: "All features", href: "/features" },
+      { label: "Changelog", href: "/changelog" },
+      { label: "Compare", href: "/compare" },
+    ],
+  },
+  {
+    title: "Docs",
+    links: [
+      { label: "Get started", href: "/docs" },
+      { label: "Add the tracker", href: "/docs/add-the-tracker" },
+      { label: "Install guides", href: "/docs/installation-guides" },
+      { label: "CLI and MCP", href: "/docs/cli" },
+      { label: "Import your data", href: "/docs/import-analytics-data" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Contact", href: "/support/contact" },
+      { label: "FAQ", href: "/support/faq" },
+      { label: "Charges", href: "/support/charges" },
+      { label: "Billing and usage", href: "/docs/billing-and-usage-limits" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "/legal/privacy" },
+      { label: "Terms", href: "/legal/terms" },
+      { label: "GDPR", href: "/legal/gdpr-compliance" },
+      { label: "DPA", href: "/legal/dpa" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Astro Themes", href: "https://lexingtonthemes.com", external: true },
+    ],
+  },
+];
+---
+
+<footer>
+  <RuleSection
+    lead={`Free for ${pricingTrialDays} days,`}
+    title="no credit card required."
+    heading="Some of your traffic pays for all of it. Find out which."
+    class="pb-8"
+  >
+    <Button
+      label={`Start free for ${pricingTrialDays} days`}
+      href={APP_SIGNUP_URL}
+      arrow
+      className="lg:hidden"
+      data-kobbe-event="Start trial"
+      data-kobbe-event-source="footer"
+    />
+    <nav class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3" aria-label="Footer">
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-3">
+            <p class="text-foreground text-sm font-medium">{column.title}</p>
+            <ul class="flex flex-col gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    class="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+
+    <div
+      slot="full"
+      class="border-border text-muted-foreground mt-16 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t pt-6 text-xs"
+    >
+      <span>© 2026 Kobbe. All rights reserved.</span>
+      <span>Made in Åland Islands, Finland. EU</span>
+    </div>
+  </RuleSection>
+</footer>
