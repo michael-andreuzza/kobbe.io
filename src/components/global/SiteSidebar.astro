@@ -220,8 +220,8 @@ const isActive = (href: string) => href === pathname;
 </div>
 
 <script>
-  // Hovering or clicking a panel row opens its mega panel beside the
-  // sidebar; leaving both, Escape, an outside click, or picking a link closes it.
+  // Clicking a panel row toggles its mega panel beside the sidebar; Escape,
+  // an outside click, or picking a link closes it.
   function bindSidebar() {
     const root = document.querySelector<HTMLElement>("[data-sidebar]");
     if (!root || root.dataset.bound) return;
@@ -229,10 +229,8 @@ const isActive = (href: string) => href === pathname;
 
     const triggers = root.querySelectorAll<HTMLButtonElement>("[data-panel-trigger]");
     const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
-    let closeTimer: number | undefined;
 
     const open = (id: string | null) => {
-      window.clearTimeout(closeTimer);
       panels.forEach((panel) => {
         const show = panel.dataset.panel === id;
         panel.classList.toggle("hidden", !show);
@@ -242,31 +240,19 @@ const isActive = (href: string) => href === pathname;
         trigger.setAttribute("aria-expanded", String(trigger.dataset.panelTrigger === id)),
       );
     };
-    const scheduleClose = () => {
-      window.clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(() => open(null), 150);
-    };
 
     triggers.forEach((trigger) => {
       const id = trigger.dataset.panelTrigger ?? null;
-      trigger.addEventListener("mouseenter", () => open(id));
-      // Hover already opened it for pointer clicks; only keyboard toggles.
-      trigger.addEventListener("click", (event) => {
+      trigger.addEventListener("click", () => {
         const expanded = trigger.getAttribute("aria-expanded") === "true";
-        open(event.detail === 0 && expanded ? null : id);
+        open(expanded ? null : id);
       });
     });
-    root.querySelectorAll("a:not([data-panel] a)").forEach((link) =>
-      link.addEventListener("mouseenter", () => open(null)),
-    );
-    panels.forEach((panel) => {
-      panel.addEventListener("mouseenter", () => window.clearTimeout(closeTimer));
-      panel.addEventListener("mouseleave", scheduleClose);
+    panels.forEach((panel) =>
       panel.addEventListener("click", (event) => {
         if ((event.target as HTMLElement).closest("a")) open(null);
-      });
-    });
-    root.querySelector("aside")?.addEventListener("mouseleave", scheduleClose);
+      }),
+    );
     document.addEventListener("click", (event) => {
       if (!root.contains(event.target as Node)) open(null);
     });
