@@ -1,23 +1,22 @@
 ---
 /**
- * Docs pages in the sidebar shell and rule layout: the page title as the
- * heading, a hairline, then a split row with the docs navigation on the left
- * (sticky on lg) and the article on the right. Below lg the navigation
- * collapses into the page select.
+ * Docs pages in the rule layout like every other page, with the docs groups
+ * in the site sidebar: the doc title, a hairline, then the two-tone group
+ * sentence beside the article.
+ * Below it, the other docs in the same group as link rows; on /docs every
+ * group is listed instead.
  */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
-import DocsNav from "@/components/docs/DocsNav.astro";
+import DocsRows from "@/components/docs/DocsRows.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import {
-  DocsCommandSearch,
-  DocsCommandSearchTrigger,
-} from "@/components/docs/docs-command-search";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import { DocsCommandSearch } from "@/components/docs/docs-command-search";
 import { DocsPageActions } from "@/components/docs/docs-page-actions";
-import { DocsPageSelect } from "@/components/docs/docs-page-select";
 import type { JsonLdBreadcrumb } from "@/lib/seo/json-ld";
 import { buildDocsNavLinks, groupDocsNavLinks } from "@/lib/docs-navigation";
 import { buildSiteSearchItems } from "@/lib/site-search";
@@ -89,130 +88,76 @@ groupedNavLinks.sort((a, b) => {
 });
 const allDocs = await getCollection("docs");
 const siteSearchItems = buildSiteSearchItems(allDocs);
+const isIndex = currentPath === "/docs";
 const currentGroup = groupedNavLinks.find((group) =>
   group.items.some((item) => item.isActive),
-)?.category;
+);
+const groupSiblings =
+  currentGroup?.items.filter((item) => !item.isActive) ?? [];
 ---
 
 <BaseLayout
   title={title}
   description={description}
   jsonLdBreadcrumbs={jsonLdBreadcrumbs}
+  docsNav={groupedNavLinks}
 >
-  <Wrapper variant="grid" class="gap-y-8 pt-6 pb-24 lg:pt-8">
-    {
-      displayTitle && (
-        <Text
-          tag="h1"
-          variant="displayMD"
-          class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
-        >
-          {displayTitle}
-        </Text>
-      )
-    }
-    <div class="border-border grid gap-6 border-t pt-6 lg:grid-cols-2 lg:gap-10">
-      <aside class="flex flex-col gap-6 lg:sticky lg:top-8 lg:max-h-[calc(100svh-4rem)] lg:self-start">
-        <Text
-          tag="p"
-          variant="textSM"
-          class="text-muted-foreground max-w-xs leading-normal text-pretty"
-        >
-          <a href="/docs" class="text-foreground font-medium">Docs,</a>{" "}
-          {currentGroup ?? "guides and reference"}.
-        </Text>
-        <div class="flex items-center gap-2 lg:hidden">
-          <DocsPageSelect client:load groups={groupedNavLinks} className="min-w-0 flex-1" />
-          <DocsCommandSearchTrigger client:load iconOnly />
-        </div>
-        <nav
-          aria-label="Docs navigation"
-          data-docs-nav
-          class="hidden min-h-0 overflow-y-auto overscroll-contain lg:block lg:max-w-xs"
-        >
-          <button
-            type="button"
-            class="border-border text-muted-foreground hover:text-foreground flex w-full items-center border-t py-2.5 text-sm transition-colors"
-            data-docs-search-open
-          >
-            Search
-          </button>
-          <DocsNav groups={groupedNavLinks} />
-        </nav>
-      </aside>
-
-      <div class="flex min-w-0 flex-col gap-8">
-        {
-          (description || markdown) && (
-            <div class="flex flex-col gap-4">
-              {description && (
-                <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-                  {description}
-                </Text>
-              )}
-              {markdown && (
-                <DocsPageActions
-                  client:load
-                  markdown={markdown}
-                  markdownHref={markdownHref}
-                  className="hidden sm:flex"
-                />
-              )}
+  <article>
+    <RuleSection
+      lead="Docs,"
+      title={isIndex ? "guides and reference." : `${currentGroup?.category ?? "guides"}.`}
+      heading={displayTitle}
+      headingTag="h1"
+    >
+      {
+        (description || markdown) && (
+          <div class="flex flex-col gap-4">
+            {description && (
+              <Text
+                tag="p"
+                variant="textBase"
+                class="text-muted-foreground max-w-md leading-relaxed text-pretty"
+              >
+                {description}
+              </Text>
+            )}
+            {markdown && (
+              <DocsPageActions
+                client:load
+                markdown={markdown}
+                markdownHref={markdownHref}
+                className="hidden sm:flex"
+              />
+            )}
+          </div>
+        )
+      }
+      <Wrapper variant="prose" id="markdown-content">
+        <slot />
+      </Wrapper>
+      {
+        isIndex &&
+          groupedNavLinks.map((group) => (
+            <div slot="full" class="mt-16 text-sm">
+              <h2 class="text-muted-foreground pb-2.5">{group.category}</h2>
+              <DocsRows items={group.items} />
             </div>
-          )
-        }
-        <Wrapper variant="prose" id="markdown-content" class="prose-headings:scroll-mt-8">
-          <slot />
-        </Wrapper>
-      </div>
-    </div>
-  </Wrapper>
+          ))
+      }
+      {
+        !isIndex && groupSiblings.length > 0 && (
+          <div slot="full" class="mt-16 text-sm">
+            <div class="flex items-center justify-between gap-4 pb-2.5">
+              <span class="text-muted-foreground">
+                More in {currentGroup?.category}
+              </span>
+              <ArrowLink label="All docs" href="/docs" />
+            </div>
+            <DocsRows items={groupSiblings} />
+          </div>
+        )
+      }
+    </RuleSection>
+  </article>
   <DocsCommandSearch client:load hideTrigger items={siteSearchItems} />
 </BaseLayout>
-
-<script>
-  // Must match DOCS_SEARCH_OPEN_EVENT in docs-command-search.tsx.
-  const DOCS_SEARCH_OPEN_EVENT = "kobbe:docs-search-open";
-
-  // Keep the navigation's scroll position across page swaps, and make sure
-  // the current page is visible in it.
-  let navScrollTop: number | undefined;
-
-  function bindDocsNav() {
-    const nav = document.querySelector<HTMLElement>("[data-docs-nav]");
-    if (!nav) return;
-    nav
-      .querySelector("[data-docs-search-open]")
-      ?.addEventListener("click", () =>
-        window.dispatchEvent(new Event(DOCS_SEARCH_OPEN_EVENT)),
-      );
-    if (navScrollTop !== undefined) nav.scrollTop = navScrollTop;
-    const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!active) return;
-    const navRect = nav.getBoundingClientRect();
-    const itemRect = active.getBoundingClientRect();
-    if (itemRect.top < navRect.top || itemRect.bottom > navRect.bottom) {
-      nav.scrollTop +=
-        itemRect.top - navRect.top - (nav.clientHeight - itemRect.height) / 2;
-    }
-  }
-
-  // Groups opened or closed by hand stay that way on the next docs page;
-  // the group holding the new page is always open.
-  document.addEventListener("astro:before-swap", (event) => {
-    const nav = document.querySelector<HTMLElement>("[data-docs-nav]");
-    navScrollTop = nav?.scrollTop;
-    if (!nav) return;
-    const nextGroups = event.newDocument.querySelectorAll<HTMLDetailsElement>(
-      "[data-docs-nav-group]",
-    );
-    for (const group of nextGroups) {
-      if (group.hasAttribute("data-active-group")) continue;
-      const current = nav.querySelector<HTMLDetailsElement>(
-        `[data-docs-nav-group="${CSS.escape(group.dataset.docsNavGroup ?? "")}"]`,
-      );
-      if (current) group.open = current.open;
-    }
-  });
-  document.addEventListener("astro:page-load", bindDocsNav);
-</script>

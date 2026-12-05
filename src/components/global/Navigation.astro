@@ -15,14 +15,17 @@ import SiteMobileNav from "@/components/global/SiteMobileNav.astro";
 import Logo from "@/components/assets/Logo.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import type { DocsNavLink } from "@/lib/docs-navigation";
 import { siteMenuColumns } from "@/lib/site-menu-columns";
 
 interface Props {
   /** Render the desktop header. The docs shell has its own. */
   desktop?: boolean;
+  /** Docs groups that replace the site rows in the mobile menu. */
+  docsNav?: { category: string; items: DocsNavLink[] }[];
 }
 
-const { desktop = true } = Astro.props;
+const { desktop = true, docsNav } = Astro.props;
 
 const DEMO_URL = "https://app.kobbe.io/demo/kobbe-studio?range=30d";
 
@@ -153,7 +156,7 @@ const menuColumns = siteMenuColumns;
 </header>
 )}
 
-<SiteMobileNav />
+<SiteMobileNav docsNav={docsNav} />
 
 <script>
   // Mega menu behavior: toggle on click, close on outside click, Escape,

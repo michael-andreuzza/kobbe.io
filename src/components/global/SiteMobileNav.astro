@@ -8,6 +8,7 @@ import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import LogoK from "@/components/assets/LogoK.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +16,15 @@ import {
   APP_SIGNIN_URL,
   APP_SIGNUP_URL,
 } from "@/lib/site-mega-menu";
+import type { DocsNavLink } from "@/lib/docs-navigation";
 import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
+
+interface Props {
+  /** Docs groups that replace the site rows on docs pages. */
+  docsNav?: { category: string; items: DocsNavLink[] }[];
+}
+
+const { docsNav } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -82,6 +91,11 @@ const headClass =
     class="mx-auto hidden w-full max-w-320 flex-col gap-8 px-8 pt-4 pb-10"
     data-mobile-nav-menu
   >
+      {docsNav ? (
+      <nav aria-label="Docs">
+        <DocsNav groups={docsNav} />
+      </nav>
+      ) : (
       <nav aria-label="Primary">
         <ul class="border-border border-b">
           {
@@ -194,6 +208,7 @@ const headClass =
           }
         </ul>
       </nav>
+      )}
 
       <div class="flex flex-wrap gap-2">
         <Button

@@ -1,7 +1,8 @@
 ---
 /**
- * Docs navigation in the sidebar row style: each group a hairline row that
- * expands with +/−, its pages as compact rows below, and the current page
+ * Docs navigation that replaces the site rows in the sidebar and mobile menu
+ * on docs pages: Home back to the site, Search, then each group as a hairline
+ * row that expands with +/−, its pages as compact rows below, the current page
  * marked with the sidebar's dot. The group holding the current page opens.
  */
 import type { DocsNavLink } from "@/lib/docs-navigation";
@@ -14,6 +15,23 @@ const { groups } = Astro.props;
 ---
 
 <ul class="border-border border-b text-sm">
+  <li class="border-border border-t">
+    <a
+      href="/"
+      class="text-muted-foreground hover:text-foreground flex items-center py-2.5 pl-4 transition-colors"
+    >
+      Home
+    </a>
+  </li>
+  <li class="border-border border-t">
+    <button
+      type="button"
+      class="text-muted-foreground hover:text-foreground flex w-full items-center py-2.5 pl-4 transition-colors"
+      data-docs-search-open
+    >
+      Search docs
+    </button>
+  </li>
   {
     groups.map((group) => {
       const active = group.items.some((item) => item.isActive);
@@ -25,7 +43,7 @@ const { groups } = Astro.props;
             data-docs-nav-group={group.category}
             data-active-group={active ? "" : undefined}
           >
-            <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between py-2.5 transition-colors [&::-webkit-details-marker]:hidden">
+            <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between py-2.5 pl-4 transition-colors [&::-webkit-details-marker]:hidden">
               {group.category}
               <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
               <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
@@ -36,7 +54,7 @@ const { groups } = Astro.props;
                   <a
                     href={item.href}
                     aria-current={item.isActive ? "page" : undefined}
-                    class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center gap-2 py-1.5 pl-4 transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
+                    class="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground relative flex items-center gap-2 py-1.5 pl-8 transition-colors aria-[current=page]:before:absolute aria-[current=page]:before:left-4 aria-[current=page]:before:size-1 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-current"
                   >
                     {item.logo && (
                       <img
@@ -59,3 +77,33 @@ const { groups } = Astro.props;
     })
   }
 </ul>
+
+<script>
+  // Must match DOCS_SEARCH_OPEN_EVENT in docs-command-search.tsx.
+  const DOCS_SEARCH_OPEN_EVENT = "kobbe:docs-search-open";
+
+  document.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("[data-docs-search-open]")) {
+      window.dispatchEvent(new Event(DOCS_SEARCH_OPEN_EVENT));
+    }
+  });
+
+  // Groups opened or closed by hand stay that way on the next docs page; the
+  // group holding the new page is always open. The sidebar keeps its scroll.
+  let navScrollTop: number | undefined;
+  document.addEventListener("astro:before-swap", (event) => {
+    navScrollTop = document.querySelector("[data-sidebar] nav")?.scrollTop;
+    for (const group of event.newDocument.querySelectorAll<HTMLDetailsElement>(
+      "[data-docs-nav-group]:not([data-active-group])",
+    )) {
+      const current = document.querySelector<HTMLDetailsElement>(
+        `[data-docs-nav-group="${CSS.escape(group.dataset.docsNavGroup ?? "")}"]`,
+      );
+      if (current) group.open = current.open;
+    }
+  });
+  document.addEventListener("astro:after-swap", () => {
+    const nav = document.querySelector("[data-sidebar] nav");
+    if (nav && navScrollTop !== undefined) nav.scrollTop = navScrollTop;
+  });
+</script>

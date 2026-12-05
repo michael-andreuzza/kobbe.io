@@ -9,13 +9,22 @@ import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import LogoK from "@/components/assets/LogoK.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
 import { Button } from "@/components/ui/button";
 import {
   APP_DEMO_URL,
   APP_SIGNIN_URL,
   APP_SIGNUP_URL,
 } from "@/lib/site-mega-menu";
+import type { DocsNavLink } from "@/lib/docs-navigation";
 import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
+
+interface Props {
+  /** Docs groups that replace the site rows on docs pages. */
+  docsNav?: { category: string; items: DocsNavLink[] }[];
+}
+
+const { docsNav } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -64,6 +73,11 @@ const isActive = (href: string) =>
       <span>kobbe</span>
     </a>
 
+    {docsNav ? (
+      <nav class="my-6 min-h-0 grow overflow-y-auto overscroll-contain" aria-label="Docs">
+        <DocsNav groups={docsNav} />
+      </nav>
+    ) : (
     <nav class="my-auto" aria-label="Primary">
       <ul class="border-border border-b">
         {
@@ -97,6 +111,7 @@ const isActive = (href: string) =>
         }
       </ul>
     </nav>
+    )}
 
     <div class="flex flex-col gap-2">
       <Button

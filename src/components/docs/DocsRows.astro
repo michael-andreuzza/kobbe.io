@@ -1,0 +1,47 @@
+---
+/**
+ * Docs pages as link rows in the pricing table style: the logo when the doc
+ * has one, the label, and an arrow.
+ */
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import type { DocsNavLink } from "@/lib/docs-navigation";
+
+interface Props {
+  items: DocsNavLink[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul
+  class="border-border grid gap-x-8 border-b text-sm sm:grid-cols-2 lg:grid-cols-3"
+  role="list"
+>
+  {
+    items.map((item) => (
+      <li class="border-border border-t">
+        <a href={item.href} class="group flex items-center gap-3 py-3">
+          {item.logo && (
+            <img
+              src={item.logo.src}
+              alt=""
+              width={20}
+              height={20}
+              loading="lazy"
+              class="size-5 shrink-0 rounded-xs object-contain"
+            />
+          )}
+          <span class="text-foreground grow font-medium">{item.label}</span>
+          <HugeiconsIcon
+            icon={ArrowDownRight01Icon}
+            size={16}
+            strokeWidth={1.8}
+            className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
+            aria-hidden="true"
+          />
+        </a>
+      </li>
+    ))
+  }
+</ul>
