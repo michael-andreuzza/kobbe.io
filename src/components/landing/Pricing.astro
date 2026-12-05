@@ -48,10 +48,10 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 
     <div slot="full" class="text-sm">
       <div class="text-muted-foreground grid grid-cols-12 gap-4 pb-2.5">
-        <span class="col-span-3">Events per month</span>
-        <span class="col-span-3 text-right">Monthly</span>
-        <span class="col-span-3 text-right">Yearly, {yearlyBillingSavingsLabel}</span>
-        <span class="col-span-2 text-right">Billed yearly</span>
+        <span class="col-span-4 sm:col-span-3">Events<span class="hidden sm:inline"> per month</span></span>
+        <span class="col-span-4 text-right sm:col-span-3">Monthly</span>
+        <span class="col-span-3 text-right">Yearly<span class="hidden sm:inline">, {yearlyBillingSavingsLabel}</span></span>
+        <span class="hidden text-right sm:col-span-2 sm:block">Billed yearly</span>
       </div>
       <ul class="border-border border-b" role="list">
         {
@@ -64,14 +64,14 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
                 data-kobbe-event="Start trial"
                 data-kobbe-event-source="pricing-table"
               >
-                <span class="text-foreground col-span-3 font-medium">{tier.events}</span>
-                <span class="text-foreground col-span-3 text-right">
+                <span class="text-foreground col-span-4 font-medium sm:col-span-3">{tier.events}</span>
+                <span class="text-foreground col-span-4 text-right sm:col-span-3">
                   {usd(tier.monthly)}<span class="text-muted-foreground">/mo</span>
                 </span>
                 <span class="text-foreground col-span-3 text-right">
                   {usd(tier.yearlyMonthly)}<span class="text-muted-foreground">/mo</span>
                 </span>
-                <span class="text-muted-foreground col-span-2 text-right">
+                <span class="text-muted-foreground hidden text-right sm:col-span-2 sm:block">
                   {usd(tier.yearly)}/yr
                 </span>
                 <HugeiconsIcon
@@ -87,7 +87,7 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
         }
       </ul>
       <p class="text-muted-foreground mt-3 text-xs">
-        Prices in USD, plus local taxes. Change plans or cancel anytime.
+        Prices in USD, plus local taxes.<span class="sm:hidden"> Yearly is billed once a year, {yearlyBillingSavingsLabel}.</span> Change plans or cancel anytime.
       </p>
     </div>
 

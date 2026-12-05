@@ -1,7 +1,7 @@
 ---
 /**
  * FAQ in the rule layout: the text-first hero, then one split row per topic
- * with the questions as compact accordion rows in the landing FAQ style, and
+ * with the questions in the shared landing FAQ accordion, and
  * the other support pages as link rows at the end.
  */
 import { getCollection } from "astro:content";
@@ -9,6 +9,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -83,22 +84,7 @@ const jsonLdFaq = {
     faqGroups.map((group) => (
       <section>
         <RuleSection lead={group.lead} title={group.blurb} class="pt-0 pb-16">
-          <ul class="border-border border-t" role="list">
-            {group.items.map((item) => (
-              <li class="border-border border-b">
-                <details class="group">
-                  <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between gap-6 py-2.5 text-sm transition-colors [&::-webkit-details-marker]:hidden">
-                    <h3>{item.question}</h3>
-                    <span aria-hidden="true" class="text-xs group-open:hidden">+</span>
-                    <span aria-hidden="true" class="hidden text-xs group-open:inline">−</span>
-                  </summary>
-                  <p class="text-muted-foreground max-w-md pb-4 text-sm leading-relaxed text-pretty">
-                    {item.answer}
-                  </p>
-                </details>
-              </li>
-            ))}
-          </ul>
+          <LandingFaq items={group.items} client:visible />
         </RuleSection>
       </section>
     ))

@@ -1,0 +1,76 @@
+---
+/**
+ * The dashboard Pages card with revenue on: title and attributed total, the
+ * Top/Entered/Exited tabs, then each page with a wash bar sized by revenue,
+ * its visitors, and the revenue it brought in.
+ */
+const tabs = ["Top", "Entered", "Exited"];
+
+const pages = [
+  { path: "/blog/how-to-choose-running-shoes", visitors: 1284, revenue: 6120 },
+  { path: "/", visitors: 8912, revenue: 4380 },
+  { path: "/products/trail-runner", visitors: 2105, revenue: 3960 },
+  { path: "/blog/first-marathon-plan", visitors: 642, revenue: 1870 },
+  { path: "/collections/sale", visitors: 1530, revenue: 1240 },
+  { path: "/about", visitors: 3210, revenue: 670 },
+];
+const total = pages.reduce((sum, page) => sum + page.revenue, 0);
+const max = Math.max(...pages.map((page) => page.revenue));
+const usd = (value: number) => `$${value.toLocaleString("en-US")}`;
+---
+
+<div class="bg-background shadow-panel-lifted flex w-full flex-col rounded-lg text-xs">
+  <div class="border-border/60 flex flex-col gap-1 border-b px-5 pt-4 pb-3.5">
+    <span class="text-foreground text-sm font-medium">Pages</span>
+    <span class="text-muted-foreground">
+      {usd(total)} attributed in the last 30 days
+    </span>
+  </div>
+  <div class="flex flex-col gap-2 p-3">
+    <div class="flex items-center gap-1 px-1 font-medium">
+      {
+        tabs.map((tab, i) => (
+          <span
+            class:list={[
+              "inline-flex h-7 items-center rounded-md px-2.5",
+              i === 0 ? "bg-muted-surface text-foreground" : "text-muted-foreground",
+            ]}
+          >
+            {tab}
+          </span>
+        ))
+      }
+    </div>
+    <div class="text-muted-foreground flex justify-between gap-3 px-3 pt-1">
+      <span>Page</span>
+      <span class="flex gap-3">
+        <span class="w-14 text-right">Visitors</span>
+        <span class="w-14 text-right">Revenue</span>
+      </span>
+    </div>
+    <ul class="flex flex-col">
+      {
+        pages.map((page) => (
+          <li class="relative">
+            <span
+              class="bg-muted-surface absolute inset-y-1 left-0 rounded-sm"
+              style={`width: ${(page.revenue / max) * 100}%`}
+              aria-hidden="true"
+            />
+            <span class="relative flex items-center justify-between gap-3 px-3 py-2">
+              <span class="text-foreground min-w-0 truncate">{page.path}</span>
+              <span class="flex shrink-0 gap-3 tabular-nums">
+                <span class="text-muted-foreground w-14 text-right">
+                  {page.visitors.toLocaleString("en-US")}
+                </span>
+                <span class="text-foreground w-14 text-right font-medium">
+                  {usd(page.revenue)}
+                </span>
+              </span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+---
+/**
+ * Why use Kobbe: the heading, the two-tone sentence beside a short intro and
+ * link, then the reasons in a full width grid, each a hairline, a title, and a
+ * short description.
+ */
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+
+const reasons = [
+  {
+    title: "Bots never reach your stats",
+    description:
+      "Headless browsers, datacenter traffic, and referrer spam are filtered out before they count, or cost you anything.",
+  },
+  {
+    title: "Real people still count",
+    description:
+      "Filtering goes after bots, not privacy. Visitors on VPNs show up like everyone else.",
+  },
+  {
+    title: "No cookie banner",
+    description:
+      "Kobbe counts visits without cookies or personal data, so there is nothing to consent to.",
+  },
+  {
+    title: "Privacy rules, handled",
+    description:
+      "Global Privacy Control and Do Not Track are respected, and a DPA comes included.",
+  },
+  {
+    title: "Light on your pages",
+    description:
+      "About 2.5 KB, loaded with defer from Cloudflare's network, so your site stays fast.",
+  },
+  {
+    title: "Your data, never locked in",
+    description:
+      "Download every event as CSV whenever you like, all time included.",
+  },
+];
+---
+
+<section id="why">
+  <RuleSection
+    lead="Why Kobbe,"
+    title="the short version, before the long list."
+    heading="Why use Kobbe?"
+  >
+    <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+      Most analytics count bots, ask your visitors for consent, and slow your
+      pages down. Kobbe does none of that, and still tells you which pages
+      make money.
+    </Text>
+    <ArrowLink label="Kobbe vs Google Analytics" href="/compare/google-analytics" />
+    <ul slot="full" class="grid gap-x-8 gap-y-8 pt-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {
+        reasons.map((reason) => (
+          <li class="border-border flex flex-col gap-1 border-t pt-4">
+            <Text tag="h3" variant="textBase" class="text-foreground font-medium">
+              {reason.title}
+            </Text>
+            <Text tag="p" variant="textSM" class="text-muted-foreground max-w-xs text-pretty">
+              {reason.description}
+            </Text>
+          </li>
+        ))
+      }
+    </ul>
+  </RuleSection>
+</section>
