@@ -157,7 +157,27 @@
   --shadow-ink: oklch(0.12 0.01 0);
   --grain-filter: invert(1);
   --grain-blend: screen;
-  --grain-opacity: 0.12;
+  --grain-opacity: 0.3;
+}
+
+:root[data-theme="forest"] {
+  --grain-opacity: 0.2;
+}
+
+:root[data-theme="graphite"] {
+  --grain-opacity: 0.31;
+}
+
+:root[data-theme="harbor"] {
+  --grain-opacity: 0.33;
+}
+
+:root[data-theme="ink"] {
+  --grain-opacity: 0.32;
+}
+
+:root[data-theme="army"] {
+  --grain-opacity: 0.28;
 }
 
 [data-theme] body {
@@ -174,5 +194,5 @@
 .site-grain {
   filter: var(--grain-filter, none);
   mix-blend-mode: var(--grain-blend, multiply);
-  opacity: var(--grain-opacity, 0.25);
+  opacity: var(--grain-opacity, 0.3);
 }
