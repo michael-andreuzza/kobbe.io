@@ -27,7 +27,7 @@ const { items, class: className = "" } = Astro.props;
     items.map((item) => (
       <li class="border-border border-t">
         <a href={item.href} class="group flex items-center gap-3 py-3">
-          <BrandLogo src={item.src} class="size-5 rounded-xs object-contain" width={20} height={20} />
+          <BrandLogo src={item.src} class="size-5 rounded-[20%] object-contain" width={20} height={20} />
           <span class="text-foreground grow font-medium">{item.label}</span>
           <HugeiconsIcon
             icon={ArrowDownRight01Icon}

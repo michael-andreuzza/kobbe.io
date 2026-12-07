@@ -112,7 +112,7 @@ function ItemIcon({ item }: { item: DocsSearchItem }) {
   return (
     <BrandLogo
       src={item.logo.src}
-      className="size-4 shrink-0 rounded-sm object-contain"
+      className="size-4 shrink-0 rounded-[20%] object-contain"
       width={16}
       height={16}
     />

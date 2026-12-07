@@ -83,7 +83,7 @@ export function SidebarGroups({ groups }: SidebarGroupsProps) {
                     {item.logo ? (
                       <BrandLogo
                         src={item.logo.src}
-                        className="size-3.5 shrink-0 rounded-xs object-contain"
+                        className="size-3.5 shrink-0 rounded-[20%] object-contain"
                         width={14}
                         height={14}
                       />

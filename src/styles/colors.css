@@ -65,10 +65,10 @@
 
 [data-theme="basalt"] {
   color-scheme: dark;
-  --color-background: oklch(0.21 0.01 250);
-  --color-muted-surface: oklch(0.25 0.01 250);
-  --color-dark-surface: oklch(0.29 0.01 250);
-  --color-border: oklch(0.32 0.01 250);
+  --color-background: oklch(0.26 0.01 250);
+  --color-muted-surface: oklch(0.30 0.01 250);
+  --color-dark-surface: oklch(0.34 0.01 250);
+  --color-border: oklch(0.37 0.01 250);
   --color-foreground: oklch(0.94 0.006 250);
   --color-muted-foreground: oklch(0.7 0.01 250);
 }
