@@ -22,11 +22,22 @@
   --astro-code-token-underline: underline;
 }
 
-[data-theme="basalt"] {
+:root:is(
+    [data-theme="onyx"],
+    [data-theme="bark"],
+    [data-theme="basalt"],
+    [data-theme="mulberry"],
+    [data-theme="army"],
+    [data-theme="harbor"],
+    [data-theme="ink"],
+    [data-theme="forest"],
+    [data-theme="graphite"],
+    [data-theme="teal"]
+  ) {
   --astro-code-foreground: var(--color-muted-foreground);
   --astro-code-color-text: var(--color-foreground);
   --astro-code-token-comment: oklch(0.62 0.01 250);
-  --astro-code-token-function: oklch(0.74 0.09 241.534);
+  --astro-code-token-function: var(--color-brand);
   --astro-code-token-keyword: oklch(0.74 0.1 126.684);
   --astro-code-token-string-expression: oklch(0.72 0.1 12.263);
 }

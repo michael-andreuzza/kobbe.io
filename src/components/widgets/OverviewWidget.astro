@@ -185,14 +185,7 @@ const peeking = [
           >
             <span class="flex items-baseline justify-between gap-2">
               <span class="text-muted-foreground truncate">{kpi.label}</span>
-              <span
-                class:list={[
-                  "tabular-nums",
-                  kpi.delta.startsWith("+") && kpi.label === "Revenue"
-                    ? "text-success"
-                    : "text-destructive",
-                ]}
-              >
+              <span class="text-muted-foreground tabular-nums">
                 {kpi.delta}
               </span>
             </span>
@@ -243,7 +236,7 @@ const peeking = [
           <svg
             viewBox={`0 0 ${width} ${height}`}
             preserveAspectRatio="none"
-            class="text-brand motion-safe:animate-widget-wipe absolute inset-0 size-full overflow-visible"
+            class="text-foreground motion-safe:animate-widget-wipe absolute inset-0 size-full overflow-visible"
             style="animation-delay: 250ms"
             aria-hidden="true"
           >
@@ -259,7 +252,7 @@ const peeking = [
             <path
               d={revenuePath}
               fill="none"
-              stroke="var(--color-chart-revenue)"
+              stroke="var(--color-muted-foreground)"
               stroke-width="1.25"
               stroke-dasharray="2 3"
               vector-effect="non-scaling-stroke"></path>
@@ -303,11 +296,11 @@ const peeking = [
 
       <div class="text-muted-foreground flex items-center gap-4 pt-1">
         <span class="flex items-center gap-1.5">
-          <span class="bg-brand size-2 rounded-xs"></span>
+          <span class="bg-foreground size-2 rounded-xs"></span>
           Visitors
         </span>
         <span class="flex items-center gap-1.5">
-          <span class="bg-chart-revenue size-2 rounded-xs"></span>
+          <span class="bg-muted-foreground size-2 rounded-xs"></span>
           Revenue
         </span>
       </div>

@@ -8,7 +8,7 @@
  *
  * Light-only site. Pages can opt into a tinted theme with
  * `data-theme` on <html>: it swaps the neutral tokens for a hue (light:
- * stone, sand; dark: bark, basalt, mulberry, army), so components need
+ * stone, sand; dark: onyx, bark, basalt, mulberry, army, and more), so components need
  * no changes. Dark themes also flip
  * the grain so it reads on a dark page.
  * Code blocks read the palette from code.css.
@@ -58,6 +58,16 @@
   --color-muted-foreground: oklch(0.5 0.03 85);
 }
 
+[data-theme="onyx"] {
+  color-scheme: dark;
+  --color-background: oklch(0.17 0 0);
+  --color-muted-surface: oklch(0.205 0 0);
+  --color-dark-surface: oklch(0.245 0 0);
+  --color-border: oklch(0.28 0 0);
+  --color-foreground: oklch(0.95 0 0);
+  --color-muted-foreground: oklch(0.68 0 0);
+}
+
 [data-theme="bark"] {
   color-scheme: dark;
   --color-background: oklch(0.21 0.012 55);
@@ -90,10 +100,10 @@
 
 [data-theme="army"] {
   color-scheme: dark;
-  --color-background: oklch(0.32 0.032 118);
-  --color-muted-surface: oklch(0.36 0.034 118);
-  --color-dark-surface: oklch(0.4 0.036 118);
-  --color-border: oklch(0.43 0.034 118);
+  --color-background: oklch(0.25 0.03 118);
+  --color-muted-surface: oklch(0.29 0.032 118);
+  --color-dark-surface: oklch(0.33 0.034 118);
+  --color-border: oklch(0.36 0.032 118);
   --color-foreground: oklch(0.94 0.022 95);
   --color-muted-foreground: oklch(0.76 0.03 108);
 }
@@ -149,6 +159,7 @@
 }
 
 :root:is(
+    [data-theme="onyx"],
     [data-theme="bark"],
     [data-theme="basalt"],
     [data-theme="mulberry"],
@@ -164,6 +175,14 @@
   --grain-filter: invert(1);
   --grain-blend: screen;
   --grain-opacity: 0.3;
+  /* Lifted so lines and buttons keep their contrast on a dark page */
+  --color-brand: oklch(0.66 0.12 241.534);
+  --color-chart-revenue: oklch(0.72 0.08 108);
+  --color-chart-performance-strong: oklch(0.66 0.15 52);
+}
+
+:root[data-theme="onyx"] {
+  --grain-opacity: 0.22;
 }
 
 :root[data-theme="forest"] {

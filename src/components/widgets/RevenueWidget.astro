@@ -21,7 +21,7 @@ const { class: className = "" } = Astro.props;
 
 const kpis = [
   { label: "Gross", value: "$274,132.34", count: "6,993" },
-  { label: "Refunds", value: "$196.47", count: "6", negative: true },
+  { label: "Refunds", value: "$196.47", count: "6" },
   { label: "Net", value: "$273,935.87" },
   { label: "Attributed", value: "$273,622.42", count: "6,983" },
   { label: "Attribution rate", value: "99.9%" },
@@ -88,7 +88,7 @@ const coverage = [
                 <span class="text-muted-foreground truncate">{kpi.label}</span>
                 {kpi.count && <span class="text-muted-foreground tabular-nums">{kpi.count}</span>}
               </span>
-              <span class:list={["text-base font-medium tabular-nums", kpi.negative ? "text-destructive" : "text-foreground"]}>
+              <span class="text-foreground text-base font-medium tabular-nums">
                 {kpi.value}
               </span>
             </li>

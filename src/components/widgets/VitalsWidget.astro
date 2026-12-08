@@ -100,14 +100,14 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
           >
             <span class="flex items-baseline justify-between gap-2">
               <span class="text-muted-foreground">{metric.label}</span>
-              <span class:list={["tabular-nums", metric.delta === "0%" ? "text-muted-foreground" : "text-destructive"]}>
+              <span class="text-muted-foreground tabular-nums">
                 {metric.delta}
               </span>
             </span>
             <span class:list={["text-sm font-medium tabular-nums", i === 0 ? "text-foreground" : "text-muted-foreground"]}>
               {metric.value}
             </span>
-            <span class:list={[metric.status === "Watch" ? "text-chart-performance-strong" : "text-muted-foreground"]}>
+            <span class="text-muted-foreground">
               {metric.status}
             </span>
           </li>
@@ -144,27 +144,27 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
           >
             <defs>
               <linearGradient id="vitals-area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="var(--color-chart-performance)" stop-opacity="0.22" />
-                <stop offset="1" stop-color="var(--color-chart-performance)" stop-opacity="0.03" />
+                <stop offset="0" stop-color="var(--color-foreground)" stop-opacity="0.1" />
+                <stop offset="1" stop-color="var(--color-foreground)" stop-opacity="0.01" />
               </linearGradient>
             </defs>
             <path d={area} fill="url(#vitals-area)" />
             <path
               d={line(p95)}
               fill="none"
-              stroke="var(--color-chart-performance-soft)"
+              stroke="var(--color-muted-foreground)"
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-dasharray="0 7"
               vector-effect="non-scaling-stroke"
             />
-            <path d={line(p75)} fill="none" stroke="var(--color-chart-performance)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-            <path d={line(p50)} fill="none" stroke="var(--color-chart-performance-strong)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+            <path d={line(p75)} fill="none" stroke="var(--color-foreground)" stroke-opacity="0.5" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+            <path d={line(p50)} fill="none" stroke="var(--color-foreground)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
           </svg>
           {
             [
-              { values: p75, color: "bg-chart-performance" },
-              { values: p50, color: "bg-chart-performance-strong" },
+              { values: p75, color: "bg-foreground/50" },
+              { values: p50, color: "bg-foreground" },
             ].map(({ values, color }) =>
               values.map((v, i) => (
                 <span
@@ -194,15 +194,15 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
 
       <div class="text-muted-foreground flex items-center gap-4 pt-1">
         <span class="flex items-center gap-1.5">
-          <span class="bg-chart-performance-strong size-2 rounded-xs"></span>
+          <span class="bg-foreground size-2 rounded-xs"></span>
           p50
         </span>
         <span class="flex items-center gap-1.5">
-          <span class="bg-chart-performance size-2 rounded-xs"></span>
+          <span class="bg-foreground/50 size-2 rounded-xs"></span>
           p75
         </span>
         <span class="flex items-center gap-1.5">
-          <span class="bg-chart-performance-soft size-2 rounded-xs"></span>
+          <span class="bg-muted-foreground size-2 rounded-xs"></span>
           p95
         </span>
       </div>
