@@ -172,6 +172,13 @@
   ) {
   --ring-highlight: color-mix(in oklab, var(--color-foreground) 8%, transparent);
   --shadow-ink: oklch(0.12 0.01 0);
+  /* Light-theme alphas vanish on a dark page, so panels need real depth */
+  --theme-shadow-panel: 0 0 0 1px
+      color-mix(in oklab, var(--color-foreground) 8%, transparent),
+    0 2px 2px -1px color-mix(in oklab, var(--shadow-ink) 10%, transparent),
+    0 6px 6px -3px color-mix(in oklab, var(--shadow-ink) 10%, transparent),
+    0 12px 12px -6px color-mix(in oklab, var(--shadow-ink) 10%, transparent),
+    0 24px 24px -12px color-mix(in oklab, var(--shadow-ink) 12%, transparent);
   --grain-filter: invert(1);
   --grain-blend: screen;
   --grain-opacity: 0.3;

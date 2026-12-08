@@ -25,7 +25,7 @@ const columns = items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-
   {
     items.map((item) => (
       <li class="flex flex-col">
-        <div class="illustration border-border text-foreground flex aspect-3/2 items-center justify-center border">
+        <div class="illustration border-border text-foreground flex aspect-square items-center justify-center border">
           <item.illustration class="h-auto w-full" />
         </div>
         <Text tag="h3" variant="textBase" class="mt-5 font-medium">
