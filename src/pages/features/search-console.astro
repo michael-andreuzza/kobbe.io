@@ -1,0 +1,79 @@
+---
+/**
+ * Feature page for Google Search Console on the 12 column grid: the coded
+ * search keywords card over the heading, three line illustrations for the
+ * Opportunities labels, then what Kobbe imports. Every claim maps to
+ * /docs/search-console and /docs/dashboard-stats-search-console.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import ClicksLines from "@/components/illustrations/ClicksLines.astro";
+import CompeteLines from "@/components/illustrations/CompeteLines.astro";
+import RankLines from "@/components/illustrations/RankLines.astro";
+import SearchWidget from "@/components/widgets/SearchWidget.astro";
+
+const features = [
+  {
+    lead: "Almost page one",
+    body: "Queries ranking around positions 4 to 20. Strengthen the page and link to it from your others.",
+    illustration: RankLines,
+  },
+  {
+    lead: "Seen, but not clicked",
+    body: "Queries in the top five that get under half the usual click rate. Usually the title and description need work.",
+    illustration: ClicksLines,
+  },
+  {
+    lead: "Your pages compete",
+    body: "Two or more of your pages each take a real share of one query. Merge them, or link the weaker one to the other.",
+    illustration: CompeteLines,
+  },
+];
+
+const imported = [
+  { title: "Search queries", description: "The terms that surfaced your site in Google results." },
+  { title: "Landing pages", description: "The pages searchers landed on." },
+  { title: "Clicks and impressions", description: "How often you showed up, and how often people clicked." },
+  { title: "Average position", description: "Where your listings ranked, where Google reports it." },
+  { title: "Click-through rate", description: "Clicks divided by impressions, per query and page." },
+  { title: "Read-only access", description: "Kobbe never changes anything in Search Console. Google's numbers arrive 1 to 3 days late." },
+];
+---
+
+<BaseLayout
+  title="Google Search Console in your analytics: queries next to traffic"
+  description="Connect Google Search Console to see search queries, clicks, impressions, and positions beside your Kobbe traffic, plus the queries closest to page one."
+  jsonLdBreadcrumbs={[
+    { name: "Features", item: "/features" },
+    { name: "Search Console", item: "/features/search-console" },
+  ]}
+>
+  <section>
+    <RuleSection
+      heading="The searches that bring people in, next to what they do"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <SearchWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Connect Google Search Console, and your search queries, clicks, and positions sit beside your Kobbe traffic. No second tab, and a list of the queries worth working on next.
+      </Text>
+      <ArrowLink label="Connect Search Console" href="/docs/search-console" class="self-start" />
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="What comes in from Google">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Pick your verified property in Site settings → Integrations, and Kobbe
+        keeps it in sync.
+      </Text>
+      <TextGrid slot="full" items={imported} />
+    </RuleSection>
+  </section>
+</BaseLayout>

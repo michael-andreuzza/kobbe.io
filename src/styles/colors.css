@@ -33,6 +33,11 @@
   --color-success: oklch(0.565 0.11 164.584);
   /* Brand */
   --color-brand: oklch(0.49 0.091 241.534);
+  /* Charts, matching the app */
+  --color-chart-revenue: oklch(0.5 0.065 108);
+  --color-chart-performance: oklch(0.748 0.161 56.883);
+  --color-chart-performance-strong: oklch(0.56 0.14 52);
+  --color-chart-performance-soft: oklch(0.84 0.09 62);
 }
 
 [data-theme="stone"] {
@@ -133,6 +138,16 @@
   --color-muted-foreground: oklch(0.74 0.01 80);
 }
 
+[data-theme="teal"] {
+  color-scheme: dark;
+  --color-background: oklch(0.29 0.042 195);
+  --color-muted-surface: oklch(0.33 0.045 195);
+  --color-dark-surface: oklch(0.37 0.048 195);
+  --color-border: oklch(0.4 0.045 195);
+  --color-foreground: oklch(0.95 0.012 190);
+  --color-muted-foreground: oklch(0.77 0.032 193);
+}
+
 :root:is(
     [data-theme="bark"],
     [data-theme="basalt"],
@@ -141,7 +156,8 @@
     [data-theme="harbor"],
     [data-theme="ink"],
     [data-theme="forest"],
-    [data-theme="graphite"]
+    [data-theme="graphite"],
+    [data-theme="teal"]
   ) {
   --ring-highlight: color-mix(in oklab, var(--color-foreground) 8%, transparent);
   --shadow-ink: oklch(0.12 0.01 0);
@@ -167,6 +183,10 @@
 }
 
 :root[data-theme="army"] {
+  --grain-opacity: 0.28;
+}
+
+:root[data-theme="teal"] {
   --grain-opacity: 0.28;
 }
 

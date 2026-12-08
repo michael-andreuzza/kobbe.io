@@ -1,0 +1,77 @@
+---
+/**
+ * The dashboard JavaScript errors card, for the error tracking hero: how
+ * many visitors hit an error, then each grouped error with its file and
+ * line, page and browser, the visitors it reached, and its count, fading
+ * out at the foot.
+ */
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const errors = [
+  { message: "TypeError: Cannot read properties of undefined (reading 'price')", where: "pricing.js:118 on /pricing, mostly Chrome", visitors: 361, count: 361 },
+  { message: "ResizeObserver loop completed with undelivered notifications.", where: "app.js:42 on /, mostly Chrome", visitors: 324, count: 324 },
+  { message: "ResizeObserver loop completed with undelivered notifications.", where: "pricing.js:118 on /, mostly Chrome", visitors: 221, count: 221 },
+  { message: "TypeError: Cannot read properties of undefined (reading 'price')", where: "app.js:42 on /, mostly Chrome", visitors: 209, count: 210 },
+  { message: "ResizeObserver loop completed with undelivered notifications.", where: "chat-widget.js:7 on /, mostly Chrome", visitors: 91, count: 91 },
+  { message: "ReferenceError: Intercom is not defined", where: "app.js:42 on /pricing, mostly Chrome", visitors: 89, count: 89 },
+  { message: "TypeError: Cannot read properties of undefined (reading 'price')", where: "chat-widget.js:7 on /pricing, mostly Chrome", visitors: 80, count: 80 },
+  { message: "ReferenceError: Intercom is not defined", where: "pricing.js:118 on /, mostly Chrome", visitors: 66, count: 66 },
+  { message: "ReferenceError: Intercom is not defined", where: "chat-widget.js:7 on /docs, mostly Chrome", visitors: 61, count: 61 },
+  { message: "Failed to fetch dynamically imported module", where: "router.js:211 on /docs/api, mostly Chrome", visitors: 19, count: 19 },
+];
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe JavaScript errors card: 1,549 visitors hit an error in the last 30 days, with each error grouped by file, page, and browser"
+>
+  <div class="border-border/60 flex items-start justify-between gap-4 border-b px-5 pt-4 pb-3.5">
+    <div class="flex min-w-0 flex-col gap-1">
+      <span class="text-foreground text-sm font-medium">JavaScript errors</span>
+      <span class="text-muted-foreground">1,549 visitors hit an error, last 30 days</span>
+    </div>
+    <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground mt-0.5" aria-hidden="true" />
+  </div>
+
+  <div class="min-h-0 flex-1 overflow-hidden p-3 mask-b-from-70%">
+    <table class="w-full tabular-nums">
+      <thead class="text-muted-foreground">
+        <tr class="border-border/60 border-b">
+          <th class="px-3 py-2 text-left font-normal">Error</th>
+          <th class="hidden px-3 py-2 text-right font-normal sm:table-cell">Visitors</th>
+          <th class="px-3 py-2 text-right font-normal">Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          errors.map((error, i) => (
+            <tr
+              class:list={["motion-safe:animate-widget-rise", i % 2 === 1 ? "bg-muted-surface" : ""]}
+              style={`animation-delay: ${100 + i * 70}ms`}
+            >
+              <td class="rounded-l-md px-3 py-2.5">
+                <span class="text-foreground block font-medium">{error.message}</span>
+                <span class="text-muted-foreground mt-0.5 block">{error.where}</span>
+              </td>
+              <td class="text-muted-foreground hidden px-3 py-2.5 text-right align-middle sm:table-cell">{error.visitors}</td>
+              <td class="text-muted-foreground rounded-r-md px-3 py-2.5 text-right align-middle">{error.count}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

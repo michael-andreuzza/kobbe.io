@@ -1,0 +1,166 @@
+---
+/**
+ * The dashboard revenue page without its sidebar, for the revenue
+ * attribution hero: the breadcrumb and range, the revenue KPIs, revenue by
+ * product, and attribution coverage, fading out at the foot.
+ */
+import {
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  Calendar03Icon,
+  InformationCircleIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const kpis = [
+  { label: "Gross", value: "$274,132.34", count: "6,993" },
+  { label: "Refunds", value: "$196.47", count: "6", negative: true },
+  { label: "Net", value: "$273,935.87" },
+  { label: "Attributed", value: "$273,622.42", count: "6,983" },
+  { label: "Attribution rate", value: "99.9%" },
+  { label: "Time to buy", value: "1m" },
+];
+
+const products = [
+  { name: "Kobbe 1M events/mo", type: "Subscription", orders: "2,355", revenue: "$93,632.44", share: "34.2%", attributed: "99.9%" },
+  { name: "Kobbe 20k events/mo", type: "Subscription", orders: "2,314", revenue: "$90,945.67", share: "33.2%", attributed: "99.9%" },
+  { name: "Lifetime", type: "One-time", orders: "2,324", revenue: "$89,554.23", share: "32.7%", attributed: "99.9%" },
+];
+
+const coverage = [
+  { outcome: "Attributed to a visit", orders: "6,983", revenue: "$273,622.42", share: "99.9%" },
+  { outcome: "ID received, no visit found", orders: "1", revenue: "$19.99", share: "0%" },
+  { outcome: "No attribution ID", orders: "9", revenue: "$489.93", share: "0.1%" },
+];
+---
+
+<div
+  class:list={[
+    "bg-muted-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe revenue page: gross, refunds, net and attributed revenue, revenue by product, and attribution coverage"
+>
+  <div class="border-border/60 flex items-center justify-between gap-4 border-b px-5 py-3.5">
+    <div class="flex min-w-0 items-center gap-2">
+      <span class="text-muted-foreground hidden sm:inline">Kobbe</span>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground hidden sm:block" aria-hidden="true" />
+      <span class="text-muted-foreground truncate">studio.kobbe.demo</span>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      <span class="text-foreground font-medium">Revenue</span>
+      <span class="text-muted-foreground ml-1 flex items-center gap-1.5 whitespace-nowrap">
+        <span class="relative flex size-1.5">
+          <span class="bg-success absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping"></span>
+          <span class="bg-success relative size-1.5 rounded-full"></span>
+        </span>
+        2 Online
+      </span>
+    </div>
+    <span class="text-foreground hidden items-center gap-1.5 sm:flex">
+      <HugeiconsIcon icon={Calendar03Icon} size={13} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+      All time
+      <HugeiconsIcon icon={ArrowDown01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+    </span>
+  </div>
+
+  <div class="relative flex-1 overflow-hidden">
+    <div class="flex flex-col gap-2 p-3 mask-b-from-70%">
+      <ul class="grid grid-cols-2 gap-y-4 px-2 pt-3 pb-4 sm:grid-cols-3 lg:grid-cols-6" role="list">
+        {
+          kpis.map((kpi, i) => (
+            <li
+              class:list={[
+                "flex flex-col gap-1.5 px-3 motion-safe:animate-widget-rise",
+                i % 6 !== 0 ? "lg:border-border/60 lg:border-l" : "",
+              ]}
+              style={`animation-delay: ${i * 60}ms`}
+            >
+              <span class="flex items-baseline justify-between gap-2">
+                <span class="text-muted-foreground truncate">{kpi.label}</span>
+                {kpi.count && <span class="text-muted-foreground tabular-nums">{kpi.count}</span>}
+              </span>
+              <span class:list={["text-base font-medium tabular-nums", kpi.negative ? "text-destructive" : "text-foreground"]}>
+                {kpi.value}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <section class="bg-background border-border/60 flex flex-col rounded-lg border motion-safe:animate-widget-rise" style="animation-delay: 400ms">
+        <div class="border-border/60 flex items-center justify-between border-b px-4 py-3">
+          <span class="text-foreground text-sm font-medium">Revenue by product</span>
+          <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        </div>
+        <div class="p-2 pt-3">
+          <table class="w-full tabular-nums">
+            <thead class="text-muted-foreground">
+              <tr class="border-border/60 border-b">
+                <th class="px-3 py-2 text-left font-normal">Product</th>
+                <th class="hidden px-3 py-2 text-left font-normal sm:table-cell">Type</th>
+                <th class="hidden px-3 py-2 text-right font-normal md:table-cell">Orders</th>
+                <th class="px-3 py-2 text-right font-normal">Revenue</th>
+                <th class="hidden px-3 py-2 text-right font-normal md:table-cell">Share</th>
+                <th class="hidden px-3 py-2 text-right font-normal lg:table-cell">Attributed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                products.map((product, i) => (
+                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface" : ""]}>
+                    <td class="text-foreground rounded-l-md px-3 py-2 font-medium">{product.name}</td>
+                    <td class="text-muted-foreground hidden px-3 py-2 sm:table-cell">{product.type}</td>
+                    <td class="text-muted-foreground hidden px-3 py-2 text-right md:table-cell">{product.orders}</td>
+                    <td class="text-foreground px-3 py-2 text-right font-medium max-md:rounded-r-md">{product.revenue}</td>
+                    <td class="text-muted-foreground hidden px-3 py-2 text-right md:table-cell">{product.share}</td>
+                    <td class="text-muted-foreground hidden rounded-r-md px-3 py-2 text-right lg:table-cell">{product.attributed}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-background border-border/60 flex flex-col rounded-lg border motion-safe:animate-widget-rise" style="animation-delay: 550ms">
+        <div class="border-border/60 flex items-center justify-between border-b px-4 py-3">
+          <span class="text-foreground text-sm font-medium">Attribution coverage</span>
+          <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        </div>
+        <div class="p-2 pt-3">
+          <table class="w-full tabular-nums">
+            <thead class="text-muted-foreground">
+              <tr class="border-border/60 border-b">
+                <th class="px-3 py-2 text-left font-normal">Outcome</th>
+                <th class="hidden px-3 py-2 text-right font-normal sm:table-cell">Orders</th>
+                <th class="px-3 py-2 text-right font-normal">Revenue</th>
+                <th class="hidden px-3 py-2 text-right font-normal md:table-cell">Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                coverage.map((row, i) => (
+                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface" : ""]}>
+                    <td class="text-foreground rounded-l-md px-3 py-2">{row.outcome}</td>
+                    <td class="text-muted-foreground hidden px-3 py-2 text-right sm:table-cell">{row.orders}</td>
+                    <td class="text-foreground px-3 py-2 text-right font-medium max-md:rounded-r-md">{row.revenue}</td>
+                    <td class="text-muted-foreground hidden rounded-r-md px-3 py-2 text-right md:table-cell">{row.share}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

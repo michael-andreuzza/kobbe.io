@@ -1,12 +1,11 @@
 ---
 /**
  * Feature page for bot filtering on the 12 column grid: the hero with the
- * dashboard's Bots tab below it, three line illustrations for how the filtering
+ * coded Sources card on its Bots tab below it, three line illustrations for how the filtering
  * behaves, and every check a request has to pass. Every claim maps to /docs/bot-filtering.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
@@ -14,8 +13,8 @@ import TextGrid from "@/components/sections/TextGrid.astro";
 import AutomationLines from "@/components/illustrations/AutomationLines.astro";
 import PeopleLines from "@/components/illustrations/PeopleLines.astro";
 import SilentLines from "@/components/illustrations/SilentLines.astro";
+import BotsWidget from "@/components/widgets/BotsWidget.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import botFiltering from "@/images/features/bot-filtering.png";
 
 const features = [
   {
@@ -68,7 +67,6 @@ const checks = [
 ---
 
 <BaseLayout
-  theme="basalt"
   title="Bot filtering: keep bots out of your analytics"
   description="Kobbe checks every request for bot signals before anything is stored. Crawlers, scrapers, and headless browsers never reach your stats or your quota."
   jsonLdBreadcrumbs={[
@@ -82,11 +80,7 @@ const checks = [
       headingTag="h1"
       class="pt-6 lg:pt-8"
     >
-      <HeroScreenshot
-        slot="media"
-        src={botFiltering}
-        alt="The Kobbe overview with the Sources card on its Bots tab: 5,092 hits kept out of stats, 3.9% of requests, and the count for each of the seven filter reasons"
-      />
+      <BotsWidget slot="media" />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Most analytics would rather show you a big number. Kobbe checks every request for bot signals before anything is stored, so crawlers, scrapers, and headless browsers never count, and never eat your quota.
       </Text>

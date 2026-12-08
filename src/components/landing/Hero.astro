@@ -1,8 +1,7 @@
 ---
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
-import heroOverview from "@/images/assets/hero-overview.png";
+import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
@@ -11,10 +10,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 
 <section class="flex flex-col gap-8 pt-6 lg:pt-8">
   <Wrapper variant="grid">
-    <HeroScreenshot
-      src={heroOverview}
-      alt="The Kobbe overview dashboard: visitor KPIs, a traffic trend chart, top pages, and top sources"
-    />
+    <OverviewWidget />
   </Wrapper>
 
   <Wrapper variant="grid" class="gap-y-8">

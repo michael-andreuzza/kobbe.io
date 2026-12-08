@@ -1,0 +1,142 @@
+---
+/**
+ * Ask Kobbe mid-conversation, for the AI hero: a plain question, the tools
+ * it used, an answer with a small table from the site's own numbers, and
+ * the composer below.
+ */
+import {
+  ArrowDown01Icon,
+  ArrowUp02Icon,
+  CheckmarkCircle02Icon,
+  Copy01Icon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const rows = [
+  { page: "/", visitors: "34,817", revenue: "$15,520" },
+  { page: "/pricing", visitors: "25,978", revenue: "$24,275" },
+  { page: "/blog/product-update", visitors: "16,000", revenue: "$11,087" },
+  { page: "/docs", visitors: "15,985", revenue: "$11,025" },
+];
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="Ask Kobbe answering which pages get the most visitors, with a table of visitors and revenue for the top four pages"
+>
+  <div class="border-border/60 border-b px-5 py-3.5">
+    <span class="text-foreground font-medium">Ask Kobbe</span>
+  </div>
+
+  <div
+    class="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col gap-5 px-5 pt-6 pb-5"
+  >
+    <div
+      class="flex min-h-0 flex-1 flex-col justify-end gap-5 overflow-hidden mask-t-from-90%"
+    >
+      <div class="flex justify-end">
+        <p
+          class="bg-muted-surface text-foreground motion-safe:animate-widget-rise max-w-4/5 rounded-md px-3.5 py-2 text-sm"
+        >
+          Which pages get the most visitors?
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span
+          class="text-muted-foreground motion-safe:animate-widget-rise flex items-center gap-1.5"
+          style="animation-delay: 350ms"
+        >
+          <HugeiconsIcon
+            icon={CheckmarkCircle02Icon}
+            size={14}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          Used 2 tools
+          <HugeiconsIcon
+            icon={ArrowDown01Icon}
+            size={14}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </span>
+        <p
+          class="text-foreground motion-safe:animate-widget-rise text-sm leading-relaxed text-pretty"
+          style="animation-delay: 650ms"
+        >
+          Your homepage gets the most visitors in the last 30 days, but
+          <span class="font-medium">/pricing</span> brings in the most revenue.
+        </p>
+        <table class="w-full tabular-nums">
+          <thead
+            class="text-muted-foreground motion-safe:animate-widget-rise"
+            style="animation-delay: 850ms"
+          >
+            <tr class="border-border/60 border-b">
+              <th class="py-1.5 pr-3 text-left font-medium">Page</th>
+              <th class="px-3 py-1.5 text-right font-medium">Visitors</th>
+              <th class="py-1.5 pl-3 text-right font-medium">Revenue</th>
+            </tr>
+          </thead>
+          <tbody class="text-foreground">
+            {
+              rows.map((row, i) => (
+                <tr
+                  class="border-border/60 motion-safe:animate-widget-rise border-b last:border-0"
+                  style={`animation-delay: ${950 + i * 90}ms`}
+                >
+                  <td class="truncate py-1.5 pr-3">{row.page}</td>
+                  <td class="px-3 py-1.5 text-right">{row.visitors}</td>
+                  <td class="py-1.5 pl-3 text-right">{row.revenue}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <span
+          class="text-muted-foreground motion-safe:animate-widget-rise flex items-center gap-1"
+          style="animation-delay: 1400ms"
+        >
+          <HugeiconsIcon
+            icon={Copy01Icon}
+            size={14}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          Copy
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="border-border flex shrink-0 items-center gap-2 rounded-lg border py-1.5 pr-1.5 pl-3"
+    >
+      <span class="text-muted-foreground flex-1 truncate text-sm"
+        >Ask about your sites, type @ to pick one...</span
+      >
+      <span
+        class="bg-muted-foreground text-background flex size-7 items-center justify-center rounded-md"
+      >
+        <HugeiconsIcon
+          icon={ArrowUp02Icon}
+          size={14}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+      </span>
+    </div>
+  </div>
+</div>

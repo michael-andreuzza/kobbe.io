@@ -1,0 +1,89 @@
+---
+/**
+ * The dashboard Sources card on its Bots tab, for the bot filtering hero:
+ * how many hits were kept out of stats, and the count for each filter
+ * reason with a wash bar sized by hits.
+ */
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+import { FullscreenIcon } from "@/components/widgets/icons";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const reasons = [
+  { reason: "Browser automation", hits: 2003 },
+  { reason: "Verified crawler", hits: 1148 },
+  { reason: "Known bot signature", hits: 703 },
+  { reason: "Automated client", hits: 510 },
+  { reason: "Datacenter traffic", hits: 470 },
+  { reason: "Referrer spam", hits: 149 },
+  { reason: "Missing user agent", hits: 109 },
+  { reason: "Low bot score", hits: 64 },
+  { reason: "AI crawler", hits: 58 },
+  { reason: "SEO crawler", hits: 47 },
+  { reason: "Uptime monitor", hits: 39 },
+  { reason: "Link preview", hits: 31 },
+  { reason: "Headless browser", hits: 24 },
+  { reason: "Feed reader", hits: 18 },
+];
+const max = Math.max(...reasons.map((row) => row.hits));
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe Sources card on its Bots tab: 5,373 hits kept out of stats, 4.1% of requests, and the count for each filter reason"
+>
+  <div class="border-border/60 flex items-start justify-between gap-4 border-b px-5 pt-4 pb-3.5">
+    <div class="flex min-w-0 flex-col gap-1">
+      <span class="text-foreground text-sm font-medium">Sources</span>
+      <span class="text-muted-foreground">5,373 hits kept out of stats, 4.1% of requests</span>
+    </div>
+    <span class="text-muted-foreground flex items-center gap-3 pt-0.5">
+      <HugeiconsIcon icon={FullscreenIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
+      <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} aria-hidden="true" />
+    </span>
+  </div>
+  <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3 mask-b-from-80%">
+    <div class="flex items-center gap-1 overflow-hidden px-1 font-medium">
+      {
+        ["Referrers", "Channels", "AI", "Hostnames", "Bots"].map((tab) => (
+          <span
+            class:list={[
+              "inline-flex h-7 shrink-0 items-center rounded-md px-2.5",
+              tab === "Bots" ? "bg-muted-surface text-foreground" : "text-muted-foreground",
+            ]}
+          >
+            {tab}
+          </span>
+        ))
+      }
+    </div>
+    <ul class="flex flex-col pt-1">
+      {
+        reasons.map((row, i) => (
+          <li class="relative">
+            <span
+              class="bg-muted-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
+              style={`animation-delay: ${150 + i * 70}ms; width: ${Math.max((row.hits / max) * 60, 10)}%`}
+              aria-hidden="true"
+            />
+            <span class="relative flex items-center justify-between gap-3 px-3 py-2.5">
+              <span class="text-foreground min-w-0 truncate">{row.reason}</span>
+              <span class="text-muted-foreground shrink-0 tabular-nums">{row.hits.toLocaleString("en-US")}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

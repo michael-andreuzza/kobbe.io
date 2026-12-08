@@ -1,0 +1,89 @@
+---
+/**
+ * The dashboard Google search keywords card, for the Search Console hero:
+ * clicks across keywords, the Keywords and Opportunities tabs, and each
+ * query with a wash bar sized by clicks.
+ */
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+import { FullscreenIcon } from "@/components/widgets/icons";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const keywords = [
+  { query: "kobbe analytics", clicks: 312 },
+  { query: "privacy friendly analytics", clicks: 229 },
+  { query: "cookieless analytics", clicks: 134 },
+  { query: "google analytics alternative", clicks: 97 },
+  { query: "revenue attribution analytics", clicks: 84 },
+  { query: "which traffic source makes money", clicks: 63 },
+  { query: "pricing page examples", clicks: 58 },
+  { query: "plausible alternative", clicks: 49 },
+  { query: "website analytics without cookies", clicks: 41 },
+  { query: "stripe revenue analytics", clicks: 36 },
+  { query: "bot traffic analytics", clicks: 31 },
+  { query: "gdpr compliant analytics", clicks: 27 },
+  { query: "web analytics for saas", clicks: 22 },
+  { query: "astro analytics", clicks: 18 },
+];
+const max = Math.max(...keywords.map((keyword) => keyword.clicks));
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe Google search keywords card: 1,308 clicks across 20 keywords, with the clicks for each search query"
+>
+  <div class="border-border/60 flex items-start justify-between gap-4 border-b px-5 pt-4 pb-3.5">
+    <div class="flex min-w-0 flex-col gap-1">
+      <span class="text-foreground text-sm font-medium">Google search keywords</span>
+      <span class="text-muted-foreground">1,308 clicks across 20 keywords</span>
+    </div>
+    <span class="text-muted-foreground flex items-center gap-3 pt-0.5">
+      <HugeiconsIcon icon={FullscreenIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
+      <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} aria-hidden="true" />
+    </span>
+  </div>
+  <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3 mask-b-from-80%">
+    <div class="flex items-center gap-1 px-1 font-medium">
+      {
+        ["Keywords", "Opportunities"].map((tab, i) => (
+          <span
+            class:list={[
+              "inline-flex h-7 items-center rounded-md px-2.5",
+              i === 0 ? "bg-muted-surface text-foreground" : "text-muted-foreground",
+            ]}
+          >
+            {tab}
+          </span>
+        ))
+      }
+    </div>
+    <ul class="flex flex-col pt-1">
+      {
+        keywords.map((keyword, i) => (
+          <li class="relative">
+            <span
+              class="bg-muted-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
+              style={`animation-delay: ${150 + i * 70}ms; width: ${Math.max((keyword.clicks / max) * 50, 10)}%`}
+              aria-hidden="true"
+            />
+            <span class="relative flex items-center justify-between gap-3 px-3 py-2.5">
+              <span class="text-foreground min-w-0 truncate">{keyword.query}</span>
+              <span class="text-muted-foreground shrink-0 tabular-nums">{keyword.clicks}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

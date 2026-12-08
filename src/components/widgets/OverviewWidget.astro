@@ -1,0 +1,204 @@
+---
+/**
+ * The dashboard overview without its sidebar, for the homepage hero: the
+ * site breadcrumb and range controls, the KPI row with Visitors selected,
+ * and the visitors over time chart with revenue dotted behind it.
+ */
+import {
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  Calendar03Icon,
+  GitCompareIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const kpis = [
+  { label: "Visitors", value: "2,234", delta: "-7%" },
+  { label: "Visits", value: "2,234", delta: "-7%" },
+  { label: "Views", value: "4,429", delta: "-8.6%" },
+  { label: "Bounce rate", value: "28.8%", delta: "+8.9%" },
+  { label: "Session time", value: "10s", delta: "-3.4%" },
+  { label: "Revenue", value: "$2.7k", delta: "+12%" },
+];
+
+const visitors = [35, 32, 44, 30, 50, 42, 68, 80, 105, 105, 92, 150, 140, 128, 142, 138, 152, 148, 112, 108, 115, 85, 75, 42];
+const revenue = [25, 42, 8, 6, 3, 5, 28, 8, 60, 70, 3, 50, 140, 15, 30, 38, 10, 12, 65, 32, 38, 42, 2, 2];
+const max = 200;
+const width = 1000;
+const height = 300;
+
+const points = (values: number[]) =>
+  values.map((v, i) => [(i / (values.length - 1)) * width, height - (v / max) * height] as const);
+
+/* Catmull-Rom through every point, so the line is smooth like the app's. */
+const smooth = (values: number[]) => {
+  const p = points(values);
+  let d = `M${p[0]![0]} ${p[0]![1]}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const [x0, y0] = p[i - 1] ?? p[i]!;
+    const [x1, y1] = p[i]!;
+    const [x2, y2] = p[i + 1]!;
+    const [x3, y3] = p[i + 2] ?? p[i + 1]!;
+    d += ` C${x1 + (x2 - x0) / 6} ${y1 + (y2 - y0) / 6}, ${x2 - (x3 - x1) / 6} ${y2 - (y3 - y1) / 6}, ${x2} ${y2}`;
+  }
+  return d;
+};
+
+const visitorsPath = smooth(visitors);
+const revenuePath = smooth(revenue);
+const areaPath = `${visitorsPath} L${width} ${height} L0 ${height} Z`;
+
+const hours = ["12:00 AM", "2:00 AM", "4:00 AM", "6:00 AM", "8:00 AM", "10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM", "8:00 PM", "10:00 PM"];
+const ticks = [200, 100, 0];
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe overview dashboard: visitor KPIs and a visitors over time chart with revenue"
+>
+  <div class="border-border/60 flex items-center justify-between gap-4 border-b px-5 py-3.5">
+    <div class="flex min-w-0 items-center gap-2">
+      <span class="text-muted-foreground">Kobbe</span>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      <span class="text-foreground truncate font-medium">studio.kobbe.demo</span>
+      <span class="text-muted-foreground ml-1 flex items-center gap-1.5 whitespace-nowrap">
+        <span class="relative flex size-1.5">
+          <span class="bg-success absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping"></span>
+          <span class="bg-success relative size-1.5 rounded-full"></span>
+        </span>
+        1 Online
+      </span>
+    </div>
+    <div class="text-foreground hidden items-center gap-5 sm:flex">
+      <span class="flex items-center gap-1.5">
+        <HugeiconsIcon icon={Calendar03Icon} size={13} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        Yesterday
+        <HugeiconsIcon icon={ArrowDown01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      </span>
+      <span class="flex items-center gap-1.5">
+        <HugeiconsIcon icon={GitCompareIcon} size={13} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        No comparison
+        <HugeiconsIcon icon={ArrowDown01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      </span>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-6 p-5">
+    <ul class="grid grid-cols-3 gap-y-2 md:grid-cols-6" role="list">
+      {
+        kpis.map((kpi, i) => (
+          <li
+            class:list={[
+              "flex flex-col gap-1.5 rounded-md px-3 py-2.5 motion-safe:animate-widget-rise",
+              i === 0 ? "bg-muted-surface" : "",
+            ]}
+            style={`animation-delay: ${i * 60}ms`}
+          >
+            <span class="flex items-baseline justify-between gap-2">
+              <span class="text-muted-foreground truncate">{kpi.label}</span>
+              <span class:list={["tabular-nums", kpi.delta.startsWith("+") && kpi.label === "Revenue" ? "text-success" : "text-destructive"]}>
+                {kpi.delta}
+              </span>
+            </span>
+            <span class:list={["text-sm font-medium tabular-nums", i === 0 ? "text-foreground" : "text-muted-foreground"]}>
+              {kpi.value}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex flex-1 flex-col gap-3">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="text-foreground text-sm font-medium">Visitors over time</span>
+          <span class="text-muted-foreground">Yesterday</span>
+        </div>
+        <div class="hidden items-center gap-1 font-medium sm:flex">
+          <span class="bg-muted-surface text-foreground inline-flex h-7 items-center rounded-md px-2.5">Trend</span>
+          <span class="text-muted-foreground inline-flex h-7 items-center px-2.5">Conversion peak</span>
+        </div>
+      </div>
+
+      <div class="flex min-h-44 flex-1 gap-3 pt-2">
+        <div class="relative flex-1">
+          {
+            ticks.map((tick) => (
+              <span
+                class="border-border/70 absolute inset-x-0 border-t"
+                style={`top: ${(1 - tick / max) * 100}%`}
+                aria-hidden="true"
+              />
+            ))
+          }
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="none"
+            class="text-brand absolute inset-0 size-full overflow-visible motion-safe:animate-widget-wipe"
+            style="animation-delay: 250ms"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="overview-area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="currentColor" stop-opacity="0.12" />
+                <stop offset="1" stop-color="currentColor" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <path d={areaPath} fill="url(#overview-area)" />
+            <path
+              d={revenuePath}
+              fill="none"
+              stroke="var(--color-chart-revenue)"
+              stroke-width="1.25"
+              stroke-dasharray="2 3"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              d={visitorsPath}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+        <div class="text-muted-foreground relative w-6 tabular-nums" aria-hidden="true">
+          {
+            ticks.map((tick) => (
+              <span class="absolute right-0 -translate-y-1/2" style={`top: ${(1 - tick / max) * 100}%`}>
+                {tick}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="text-muted-foreground mr-9 flex justify-between tabular-nums" aria-hidden="true">
+        {hours.map((hour, i) => <span class:list={[i % 2 === 1 ? "hidden md:inline" : ""]}>{hour}</span>)}
+      </div>
+
+      <div class="text-muted-foreground flex items-center gap-4 pt-1">
+        <span class="flex items-center gap-1.5">
+          <span class="bg-brand size-2 rounded-xs"></span>
+          Visitors
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="bg-chart-revenue size-2 rounded-xs"></span>
+          Revenue
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

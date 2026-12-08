@@ -4,6 +4,7 @@
 @import "shadcn/tailwind.css";
 @import "./colors.css";
 @import "./shadows.css";
+@import "./widgets.css";
 @import "./code.css";
 @import "./fonts.css";
 @plugin "@tailwindcss/typography";

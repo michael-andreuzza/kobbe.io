@@ -1,0 +1,32 @@
+/*
+ * One-shot entrances for the hero widgets, played on load. Use them behind
+ * `motion-safe:` so reduced motion shows the finished state, and stagger
+ * with an inline animation-delay.
+ */
+@theme {
+  --animate-widget-rise: widget-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-widget-grow: widget-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-widget-wipe: widget-wipe 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+
+  @keyframes widget-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+  }
+
+  @keyframes widget-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes widget-wipe {
+    from {
+      clip-path: inset(-1rem 100% -1rem -1rem);
+    }
+    to {
+      clip-path: inset(-1rem -1rem -1rem -1rem);
+    }
+  }
+}

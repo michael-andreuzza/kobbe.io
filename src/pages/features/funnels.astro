@@ -1,12 +1,11 @@
 ---
 /**
- * Feature page for funnels and goals: a grid hero with a real funnel
+ * Feature page for funnels and goals: a grid hero with a coded funnel
  * attached, three line illustrations for building funnels and tracking goals, and
  * common flows in a grid. Every claim maps to
  * /docs/funnels and /docs/conversions.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
@@ -15,7 +14,7 @@ import TextGrid from "@/components/sections/TextGrid.astro";
 import FocusLines from "@/components/illustrations/FocusLines.astro";
 import PresetsLines from "@/components/illustrations/PresetsLines.astro";
 import StepsLines from "@/components/illustrations/StepsLines.astro";
-import funnels from "@/images/features/funnels.png";
+import FunnelWidget from "@/components/widgets/FunnelWidget.astro";
 
 const features = [
   {
@@ -46,7 +45,6 @@ const flows = [
 ---
 
 <BaseLayout
-  theme="harbor"
   title="Funnels and goals: see where visitors drop off"
   description="Build funnels from page paths and custom events, track goals like form submits and contact clicks without code, and see conversion and drop-off for every step."
   jsonLdBreadcrumbs={[
@@ -60,11 +58,7 @@ const flows = [
       headingTag="h1"
       class="pt-6 lg:pt-8"
     >
-      <HeroScreenshot
-        slot="media"
-        src={funnels}
-        alt="The Kobbe Funnels page: a three-step funnel from the homepage to pricing to signup, 28.1% total conversion, with a step breakdown of visitors, conversion, and drop-off"
-      />
+      <FunnelWidget slot="media" />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Build funnels from pages and events, track goals without code, and see how many visitors make it through every step. Fixing one step is often cheaper than buying more traffic.
       </Text>

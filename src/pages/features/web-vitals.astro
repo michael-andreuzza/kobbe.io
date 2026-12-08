@@ -1,0 +1,79 @@
+---
+/**
+ * Feature page for Core Web Vitals on the 12 column grid: the coded
+ * Performance page over the heading, three line illustrations for the
+ * slowest pages, the breakdowns, and p75, then the metrics Kobbe collects.
+ * Every claim maps to /docs/performance-web-vitals.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import PercentileLines from "@/components/illustrations/PercentileLines.astro";
+import SlowestLines from "@/components/illustrations/SlowestLines.astro";
+import SplitLines from "@/components/illustrations/SplitLines.astro";
+import VitalsWidget from "@/components/widgets/VitalsWidget.astro";
+
+const features = [
+  {
+    lead: "The slowest pages first",
+    body: "Pages are ranked by p75, with sample counts so you can tell how much data backs each one.",
+    illustration: SlowestLines,
+  },
+  {
+    lead: "Slow for whom",
+    body: "Break every metric down by device, browser, and country, and find out who is actually waiting.",
+    illustration: SplitLines,
+  },
+  {
+    lead: "p75, not an average",
+    body: "If a page has a p75 LCP of 2.5s, three in four samples were that fast or faster.",
+    illustration: PercentileLines,
+  },
+];
+
+const metrics = [
+  { title: "LCP", description: "Largest Contentful Paint: when the main content shows up." },
+  { title: "INP", description: "Interaction to Next Paint: how quickly the page responds to a tap or click." },
+  { title: "CLS", description: "Cumulative Layout Shift: how much the page jumps around while loading." },
+  { title: "FCP", description: "First Contentful Paint: when anything appears at all." },
+  { title: "TTFB", description: "Time to First Byte: how long the server takes to answer." },
+  { title: "Errors beside it", description: "With error tracking on, the same page shows the JavaScript errors visitors hit.", href: "/features/error-tracking" },
+];
+---
+
+<BaseLayout
+  title="Core Web Vitals monitoring: real-user speed for every page"
+  description="Kobbe measures LCP, INP, CLS, FCP, and TTFB on real visitors and ranks your slowest pages by p75, with breakdowns by device, browser, and country. No cookies, no extra tool."
+  jsonLdBreadcrumbs={[
+    { name: "Features", item: "/features" },
+    { name: "Core Web Vitals", item: "/features/web-vitals" },
+  ]}
+>
+  <section>
+    <RuleSection
+      heading="Find the slow pages before your visitors leave them"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <VitalsWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Lab scores test one fast machine. Kobbe measures Core Web Vitals on your real visitors, and shows which pages feel slow, on which devices, right beside your traffic.
+      </Text>
+      <ArrowLink label="Read the docs" href="/docs/performance-web-vitals" class="self-start" />
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="Five numbers that decide how fast a page feels">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Performance tracking is off until you add one attribute to the full
+        tracker, and each sample it sends counts toward your monthly usage.
+      </Text>
+      <TextGrid slot="full" items={metrics} />
+    </RuleSection>
+  </section>
+</BaseLayout>

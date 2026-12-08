@@ -1,0 +1,18 @@
+---
+/** One query splitting its impressions between two of your pages. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <circle cx="60" cy="80" r="5" fill="currentColor" />
+    <path d="M65 80 C 110 80, 120 52, 162 52" />
+    <path d="M65 80 C 110 80, 120 108, 162 108" />
+    <rect x="164" y="42" width="20" height="20" fill="var(--color-background)" />
+    <path d="M168 49 H180 M168 55 H176" stroke-opacity="0.6" />
+    <rect x="164" y="98" width="20" height="20" fill="var(--color-background)" />
+    <path d="M168 105 H180 M168 111 H176" stroke-opacity="0.6" />
+    <path d="M196 56 C 204 68, 204 92, 196 104" stroke-dasharray="2 3" stroke-opacity="0.6" />
+    <path d="M192 101 L196 104 L200 100" stroke-opacity="0.6" />
+  </g>
+</svg>

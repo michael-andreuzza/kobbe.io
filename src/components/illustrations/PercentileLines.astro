@@ -1,0 +1,34 @@
+---
+/** A spread of load times with the p75 line drawn through it. */
+const { class: className = "" } = Astro.props;
+const bars = [
+  { x: 52, h: 10 },
+  { x: 62, h: 22 },
+  { x: 72, h: 38 },
+  { x: 82, h: 52 },
+  { x: 92, h: 60 },
+  { x: 102, h: 56 },
+  { x: 112, h: 46 },
+  { x: 122, h: 36 },
+  { x: 132, h: 28 },
+  { x: 142, h: 20 },
+  { x: 152, h: 14 },
+  { x: 162, h: 10 },
+  { x: 172, h: 7 },
+  { x: 182, h: 5 },
+];
+const p75 = 136;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M44 116 H196" stroke-opacity="0.45" />
+    {
+      bars.map(({ x, h }) => (
+        <path d={`M${x} 116 V${116 - h}`} stroke-opacity={x < p75 ? 0.8 : 0.3} />
+      ))
+    }
+    <path d={`M${p75} 40 V124`} />
+    <circle cx={p75} cy="40" r="4" fill="currentColor" />
+  </g>
+</svg>

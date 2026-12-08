@@ -1,9 +1,10 @@
 ---
 /**
- * Feature page for JavaScript error tracking on the 12 column grid: the hero
- * with three line illustrations for the errors card, the conversion comparison,
- * and message cleaning, then what the tracker records and how volume is
- * capped. Every claim maps to /docs/error-tracking.
+ * Feature page for JavaScript error tracking on the 12 column grid: the
+ * coded JavaScript errors card over the heading, three line illustrations
+ * for grouping, the conversion comparison, and message cleaning, then what
+ * the tracker records and how volume is capped. Every claim maps to
+ * /docs/error-tracking.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -15,6 +16,7 @@ import TextGrid from "@/components/sections/TextGrid.astro";
 import CleaningLines from "@/components/illustrations/CleaningLines.astro";
 import CostLines from "@/components/illustrations/CostLines.astro";
 import GroupsLines from "@/components/illustrations/GroupsLines.astro";
+import ErrorsWidget from "@/components/widgets/ErrorsWidget.astro";
 
 const features = [
   {
@@ -45,7 +47,6 @@ const recorded = [
 ---
 
 <BaseLayout
-  theme="mulberry"
   title="JavaScript error tracking: find the errors that cost you sales"
   description="Kobbe records the JavaScript errors your visitors run into, groups them with the file, page, and browser, and shows whether they hurt conversions. No cookies, no extra tool."
   jsonLdBreadcrumbs={[
@@ -57,7 +58,9 @@ const recorded = [
     <RuleSection
       heading="The bug nobody reported"
       headingTag="h1"
+      class="pt-6 lg:pt-8"
     >
+      <ErrorsWidget slot="media" />
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Most people who hit a broken checkout never write in. Kobbe records the JavaScript errors on your site and shows them on the Performance page, beside your Web Vitals.
       </Text>

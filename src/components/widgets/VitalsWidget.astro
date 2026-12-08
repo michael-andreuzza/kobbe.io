@@ -1,0 +1,203 @@
+---
+/**
+ * The dashboard Performance page without its sidebar, for the Web Vitals
+ * hero: the breadcrumb and range controls, the metric cards with LCP
+ * selected, and LCP over time at p50, p75, and p95.
+ */
+import {
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  Calendar03Icon,
+  GitCompareIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const metrics = [
+  { label: "LCP", value: "3,100 ms", delta: "+0.4%", status: "Watch" },
+  { label: "INP", value: "301 ms", delta: "+0.7%", status: "Watch" },
+  { label: "CLS", value: "0.136", delta: "+1%", status: "Watch" },
+  { label: "FCP", value: "-", delta: "0%", status: "-" },
+  { label: "TTFB", value: "855 ms", delta: "+0.1%", status: "Watch" },
+];
+
+const p50 = [2480, 2470, 2540, 2530, 2490, 2510, 2560, 2500, 2520, 2470, 2510, 2490, 2450, 2500, 2560, 2530, 2490, 2560, 2430, 2510, 2520, 2550, 2500, 2580, 2620, 2540];
+const p75 = [3120, 3090, 3170, 3150, 3080, 3130, 3190, 3110, 3150, 3070, 3120, 3100, 3060, 3110, 3170, 3140, 3090, 3160, 3040, 3120, 3130, 3150, 3110, 3180, 3200, 3150];
+const p95 = [3610, 3590, 3640, 3600, 3570, 3600, 3650, 3590, 3610, 3580, 3600, 3610, 3560, 3600, 3640, 3610, 3590, 3620, 3550, 3600, 3610, 3620, 3600, 3630, 3640, 3610];
+const max = 5000;
+const width = 1000;
+const height = 300;
+
+const x = (i: number, n: number) => (i / (n - 1)) * 100;
+const y = (v: number) => (1 - v / max) * 100;
+const line = (values: number[]) =>
+  values.map((v, i) => `${i ? "L" : "M"}${(x(i, values.length) * width) / 100} ${(y(v) * height) / 100}`).join(" ");
+const area = `${line(p75)} L${width} ${height} L0 ${height} Z`;
+
+const ticks = [5000, 4000, 3000, 2000, 1000, 0];
+const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2", "Dec 6"];
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe Performance page: LCP, INP, CLS, FCP, and TTFB at p75, and LCP over the last 30 days at p50, p75, and p95"
+>
+  <div class="border-border/60 flex items-center justify-between gap-4 border-b px-5 py-3.5">
+    <div class="flex min-w-0 items-center gap-2">
+      <span class="text-muted-foreground hidden sm:inline">Kobbe</span>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground hidden sm:block" aria-hidden="true" />
+      <span class="text-muted-foreground truncate">studio.kobbe.demo</span>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      <span class="text-foreground font-medium">Performance</span>
+      <span class="text-muted-foreground ml-1 flex items-center gap-1.5 whitespace-nowrap">
+        <span class="relative flex size-1.5">
+          <span class="bg-success absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping"></span>
+          <span class="bg-success relative size-1.5 rounded-full"></span>
+        </span>
+        2 Online
+      </span>
+    </div>
+    <div class="text-foreground hidden items-center gap-5 md:flex">
+      <span class="flex items-center gap-1.5">
+        <HugeiconsIcon icon={Calendar03Icon} size={13} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        Last 30 days
+        <HugeiconsIcon icon={ArrowDown01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      </span>
+      <span class="flex items-center gap-1.5">
+        <HugeiconsIcon icon={GitCompareIcon} size={13} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
+        No comparison
+        <HugeiconsIcon icon={ArrowDown01Icon} size={12} strokeWidth={2} className="text-muted-foreground" aria-hidden="true" />
+      </span>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-6 p-5">
+    <ul class="grid grid-cols-3 gap-y-2 md:grid-cols-5" role="list">
+      {
+        metrics.map((metric, i) => (
+          <li
+            class:list={["flex flex-col gap-1 rounded-md px-3 py-2.5 motion-safe:animate-widget-rise", i === 0 ? "bg-muted-surface" : ""]}
+            style={`animation-delay: ${i * 60}ms`}
+          >
+            <span class="flex items-baseline justify-between gap-2">
+              <span class="text-muted-foreground">{metric.label}</span>
+              <span class:list={["tabular-nums", metric.delta === "0%" ? "text-muted-foreground" : "text-destructive"]}>
+                {metric.delta}
+              </span>
+            </span>
+            <span class:list={["text-sm font-medium tabular-nums", i === 0 ? "text-foreground" : "text-muted-foreground"]}>
+              {metric.value}
+            </span>
+            <span class:list={[metric.status === "Watch" ? "text-chart-performance-strong" : "text-muted-foreground"]}>
+              {metric.status}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex flex-1 flex-col gap-3">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-0.5">
+          <span class="text-foreground text-sm font-medium">LCP over time</span>
+          <span class="text-muted-foreground">Last 30 days</span>
+        </div>
+        <div class="flex items-center gap-1 font-medium">
+          {["p50", "p75", "p95"].map((p) => (
+            <span class="bg-muted-surface text-foreground inline-flex h-7 items-center rounded-md px-2.5">{p}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex min-h-44 flex-1 gap-3 pt-2">
+        <div class="relative flex-1">
+          {
+            ticks.map((tick) => (
+              <span class="border-border/70 absolute inset-x-0 border-t" style={`top: ${y(tick)}%`} aria-hidden="true" />
+            ))
+          }
+          <div class="absolute inset-0 motion-safe:animate-widget-wipe" style="animation-delay: 250ms">
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="none"
+            class="absolute inset-0 size-full overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="vitals-area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--color-chart-performance)" stop-opacity="0.22" />
+                <stop offset="1" stop-color="var(--color-chart-performance)" stop-opacity="0.03" />
+              </linearGradient>
+            </defs>
+            <path d={area} fill="url(#vitals-area)" />
+            <path
+              d={line(p95)}
+              fill="none"
+              stroke="var(--color-chart-performance-soft)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-dasharray="0 7"
+              vector-effect="non-scaling-stroke"
+            />
+            <path d={line(p75)} fill="none" stroke="var(--color-chart-performance)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+            <path d={line(p50)} fill="none" stroke="var(--color-chart-performance-strong)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          </svg>
+          {
+            [
+              { values: p75, color: "bg-chart-performance" },
+              { values: p50, color: "bg-chart-performance-strong" },
+            ].map(({ values, color }) =>
+              values.map((v, i) => (
+                <span
+                  class:list={["absolute size-1.5 -translate-1/2 rounded-full", color]}
+                  style={`left: ${x(i, values.length)}%; top: ${y(v)}%`}
+                  aria-hidden="true"
+                />
+              )),
+            )
+          }
+          </div>
+        </div>
+        <div class="text-muted-foreground relative w-8 tabular-nums" aria-hidden="true">
+          {
+            ticks.map((tick) => (
+              <span class="absolute right-0 -translate-y-1/2" style={`top: ${y(tick)}%`}>
+                {tick.toLocaleString("en-US")}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="text-muted-foreground mr-11 flex justify-between tabular-nums" aria-hidden="true">
+        {days.map((day, i) => <span class:list={[i % 2 === 1 ? "hidden md:inline" : ""]}>{day}</span>)}
+      </div>
+
+      <div class="text-muted-foreground flex items-center gap-4 pt-1">
+        <span class="flex items-center gap-1.5">
+          <span class="bg-chart-performance-strong size-2 rounded-xs"></span>
+          p50
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="bg-chart-performance size-2 rounded-xs"></span>
+          p75
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="bg-chart-performance-soft size-2 rounded-xs"></span>
+          p95
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

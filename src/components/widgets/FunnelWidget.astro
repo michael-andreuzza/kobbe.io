@@ -1,0 +1,127 @@
+---
+/**
+ * The dashboard funnel, for the funnels hero: the funnel name and total
+ * conversion, the three steps with their visitors, and the flow narrowing
+ * between them with each step's conversion and the drop-off at each edge.
+ */
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const steps = [
+  { name: "/", visitors: "113,189", conversion: "100%" },
+  { name: "/pricing", visitors: "41,566", conversion: "36.7%" },
+  { name: "signup", visitors: "31,821", conversion: "28.1%" },
+];
+const dropOffs = ["−63.3%", "−23.4%"];
+
+const width = 1000;
+const height = 224;
+const mid = height / 2;
+
+/* Half-heights at each step, innermost band first. */
+const bands = [
+  { halves: [90, 56, 42], opacity: 0.12 },
+  { halves: [72, 45, 34], opacity: 0.22 },
+  { halves: [53, 34, 25], opacity: 0.38 },
+  { halves: [31, 18, 13], opacity: 1 },
+];
+
+/* Each band holds its height inside a step and eases down across the edge. */
+const band = ([a, b, c]: number[]) => {
+  const top = [
+    `M0 ${mid - a!}`,
+    `H260`,
+    `C320 ${mid - a!}, 340 ${mid - b!}, 400 ${mid - b!}`,
+    `H600`,
+    `C660 ${mid - b!}, 680 ${mid - c!}, 740 ${mid - c!}`,
+    `H${width}`,
+  ].join(" ");
+  const bottom = [
+    `V${mid + c!}`,
+    `H740`,
+    `C680 ${mid + c!}, 660 ${mid + b!}, 600 ${mid + b!}`,
+    `H400`,
+    `C340 ${mid + b!}, 320 ${mid + a!}, 260 ${mid + a!}`,
+    `H0 Z`,
+  ].join(" ");
+  return `${top} ${bottom}`;
+};
+---
+
+<div
+  class:list={[
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe funnel Launch interest: 113,189 visitors on the homepage, 41,566 on pricing, and 31,821 signups, 28.1% total conversion"
+>
+  <div class="flex flex-col gap-1 px-5 pt-4 pb-4">
+    <span class="text-foreground text-sm font-medium">Launch interest</span>
+    <span class="text-muted-foreground">31,821 completed, 28.1% total conversion</span>
+  </div>
+
+  <div class="relative flex min-h-0 flex-1 flex-col">
+    <div class="pointer-events-none absolute inset-0 grid grid-cols-3" aria-hidden="true">
+      <span></span>
+      <span class="border-border/60 border-l"></span>
+      <span class="border-border/60 border-l"></span>
+    </div>
+
+    <ol class="relative grid grid-cols-3">
+      {
+        steps.map((step, i) => (
+          <li class="flex min-w-0 flex-col gap-1 px-5 pt-2 pb-5">
+            <span class="text-muted-foreground">Step {i + 1}</span>
+            <span class="text-foreground truncate font-medium">{step.name}</span>
+            <span class="text-muted-foreground mt-3 tabular-nums">{step.visitors} visitors</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="relative min-h-40 flex-1">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="none"
+        class="text-brand absolute inset-0 size-full motion-safe:animate-widget-wipe"
+        style="animation-delay: 150ms"
+        aria-hidden="true"
+      >
+        {bands.map(({ halves, opacity }) => <path d={band(halves)} fill="currentColor" fill-opacity={opacity} />)}
+      </svg>
+
+      {
+        steps.map((step, i) => (
+          <span
+            class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+            style={`left: ${(i + 0.5) * (100 / 3)}%`}
+          >
+            <span
+              class="bg-background text-foreground block rounded-full px-2.5 py-0.5 font-medium tabular-nums shadow-xs motion-safe:animate-widget-rise"
+              style={`animation-delay: ${500 + i * 350}ms`}
+            >
+              {step.conversion}
+            </span>
+          </span>
+        ))
+      }
+      {
+        dropOffs.map((drop, i) => (
+          <span
+            class="text-muted-foreground absolute -translate-x-1/2 tabular-nums motion-safe:animate-widget-rise"
+            style={`left: ${(i + 1) * (100 / 3)}%; top: ${i === 0 ? 84 : 73}%; animation-delay: ${700 + i * 350}ms`}
+          >
+            {drop}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</div>

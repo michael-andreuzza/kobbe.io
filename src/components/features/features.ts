@@ -177,7 +177,7 @@ export const featureGroups: FeatureGroup[] = [
         title: "Core Web Vitals",
         description:
           "LCP, CLS, and INP with percentile trends. See which pages feel slow before Google tells you.",
-        href: "/docs/performance-web-vitals",
+        href: "/features/web-vitals",
       },
       {
         title: "JavaScript error tracking",
@@ -189,7 +189,7 @@ export const featureGroups: FeatureGroup[] = [
         title: "Google Search Console",
         description:
           "Search queries, impressions, and positions beside your traffic, plus the queries closest to page one.",
-        href: "/docs/search-console",
+        href: "/features/search-console",
       },
       {
         title: "404 tracking",

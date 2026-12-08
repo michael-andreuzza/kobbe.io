@@ -65,13 +65,23 @@ export const siteFeaturePages = [
     description: "JavaScript errors that cost you conversions.",
   },
   {
+    href: "/features/web-vitals",
+    label: "Core Web Vitals",
+    description: "Real-user speed for every page.",
+  },
+  {
+    href: "/features/search-console",
+    label: "Search Console",
+    description: "Search queries beside your traffic.",
+  },
+  {
     href: "/features/import",
     label: "Data import",
     description: "Your history from Google Analytics and 12 more.",
   },
   {
     href: "/features/ai-agents",
-    label: "AI agents and CLI",
-    description: "Ask Cursor or Claude about your traffic.",
+    label: "Ask Kobbe and AI agents",
+    description: "Ask about your traffic in Kobbe or your own agent.",
   },
 ];
