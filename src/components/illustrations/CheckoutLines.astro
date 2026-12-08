@@ -1,0 +1,21 @@
+---
+/** Several payment providers converging on one webhook into Kobbe. */
+const { class: className = "" } = Astro.props;
+const rows = [44, 62, 80, 98, 116];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    {
+      rows.map((y) => (
+        <>
+          <rect x="52" y={y - 4} width="8" height="8" stroke-opacity="0.6" />
+          <path d={`M60 ${y} C 96 ${y}, 96 80, 124 80`} stroke-opacity="0.45" />
+        </>
+      ))
+    }
+    <circle cx="128" cy="80" r="4" fill="var(--color-background)" />
+    <path d="M132 80 H178" />
+    <rect x="180" y="74" width="12" height="12" fill="currentColor" />
+  </g>
+</svg>

@@ -1,36 +1,36 @@
 ---
 /**
  * Feature page for JavaScript error tracking on the 12 column grid: the hero
- * with three widget tiles for the errors card, the conversion comparison,
+ * with three line illustrations for the errors card, the conversion comparison,
  * and message cleaning, then what the tracker records and how volume is
  * capped. Every claim maps to /docs/error-tracking.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
-import ErrorCleaningWidget from "@/components/widgets/ErrorCleaningWidget.astro";
-import ErrorConversionWidget from "@/components/widgets/ErrorConversionWidget.astro";
-import ErrorGroupsWidget from "@/components/widgets/ErrorGroupsWidget.astro";
+import CleaningLines from "@/components/illustrations/CleaningLines.astro";
+import CostLines from "@/components/illustrations/CostLines.astro";
+import GroupsLines from "@/components/illustrations/GroupsLines.astro";
 
 const features = [
   {
     lead: "Grouped, with where they happen",
     body: "Identical errors are grouped, with the file and line, the page and browser where they happen most, and how many visitors hit them.",
-    widget: ErrorGroupsWidget,
+    illustration: GroupsLines,
   },
   {
     lead: "Know what an error costs",
     body: "With conversions set up, Kobbe compares the conversion rate of visitors who hit an error with those who did not.",
-    widget: ErrorConversionWidget,
+    illustration: CostLines,
   },
   {
     lead: "Cleaned before it is stored",
     body: "Emails, long numbers, and query strings are replaced in every message, and nothing is tied to a visitor.",
-    widget: ErrorCleaningWidget,
+    illustration: CleaningLines,
   },
 ];
 
@@ -62,7 +62,7 @@ const recorded = [
         Most people who hit a broken checkout never write in. Kobbe records the JavaScript errors on your site and shows them on the Performance page, beside your Web Vitals.
       </Text>
       <ArrowLink label="Read the docs" href="/docs/error-tracking" class="self-start" />
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 

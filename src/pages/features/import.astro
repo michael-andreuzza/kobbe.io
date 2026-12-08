@@ -1,7 +1,7 @@
 ---
 /**
  * Feature page for importing analytics history on the 12 column grid: the
- * hero with the sources linking to their guides and three widget tiles below
+ * hero with the sources linking to their guides and three line illustrations below
  * it, then what carries over and what starts fresh. Every claim maps to
  * /docs/import-analytics-data and the per-provider guides.
  */
@@ -9,14 +9,14 @@ import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LogoLinkList from "@/components/sections/LogoLinkList.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
-import ImportHistoryWidget from "@/components/widgets/ImportHistoryWidget.astro";
-import ImportMergeWidget from "@/components/widgets/ImportMergeWidget.astro";
-import ImportUploadWidget from "@/components/widgets/ImportUploadWidget.astro";
+import HistoryLines from "@/components/illustrations/HistoryLines.astro";
+import MergeLines from "@/components/illustrations/MergeLines.astro";
+import UploadLines from "@/components/illustrations/UploadLines.astro";
 
 const logos = import.meta.glob<{ default: ImageMetadata }>(
   "/src/images/brands/*.svg",
@@ -50,17 +50,17 @@ const features = [
   {
     lead: "Upload and done",
     body: "Upload a full export ZIP, connect Google Analytics, or paste an API key. Kobbe imports in the background.",
-    widget: ImportUploadWidget,
+    illustration: UploadLines,
   },
   {
     lead: "Live data stays safe",
     body: "Fill gaps only imports the days before your first Kobbe pageview, so nothing live is overwritten.",
-    widget: ImportMergeWidget,
+    illustration: MergeLines,
   },
   {
     lead: "One continuous history",
     body: "Old traffic shows in the same charts and breakdowns as everything Kobbe collects from now on.",
-    widget: ImportHistoryWidget,
+    illustration: HistoryLines,
   },
 ];
 
@@ -93,7 +93,7 @@ const lists = [
       </Text>
       <ArrowLink label="Read the docs" href="/docs/import-analytics-data" class="self-start" />
       <LogoLinkList slot="full" items={sourcesLinks} />
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 

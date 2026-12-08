@@ -1,0 +1,19 @@
+---
+/** The agent laying down funnel steps, the last one still being added. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M56 44 L64 52 L56 60 L48 52 Z" fill="currentColor" />
+    <path d="M56 60 C 56 80, 72 96, 92 96" stroke-dasharray="2 3" stroke-opacity="0.6" />
+    <path d="M64 52 C 100 52, 140 60, 164 88" stroke-dasharray="2 3" stroke-opacity="0.45" />
+
+    <rect x="92" y="92" width="8" height="8" fill="var(--color-background)" />
+    <path d="M100 96 H128" />
+    <rect x="128" y="92" width="8" height="8" fill="var(--color-background)" />
+    <path d="M136 96 H164" stroke-dasharray="2 3" />
+    <rect x="164" y="90" width="12" height="12" stroke-dasharray="2 2" fill="var(--color-background)" />
+    <path d="M170 93 V99 M167 96 H173" />
+  </g>
+</svg>

@@ -1,8 +1,9 @@
 ---
 /**
  * Feature page for cookieless analytics on the 12 column grid: the hero with
- * what Kobbe never collects in a grid below it, then a short FAQ. Text only,
- * since there is no screen in the product to show.
+ * line illustrations for how visitors are counted and what Kobbe never
+ * collects in a grid below them, then a short FAQ. There is no screen in the
+ * product to show.
  * Every claim maps to
  * /docs/privacy-and-cookieless-tracking and
  * /docs/first-party-collect.
@@ -13,16 +14,35 @@ import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import DomainLines from "@/components/illustrations/DomainLines.astro";
+import HashLines from "@/components/illustrations/HashLines.astro";
+import IpLines from "@/components/illustrations/IpLines.astro";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items";
 
+const highlights = [
+  {
+    lead: "Counted, never remembered",
+    body: "Same-day visitors get an anonymous hash whose secret rotates every day.",
+    illustration: HashLines,
+  },
+  {
+    lead: "No raw IP addresses",
+    body: "IPs are never stored in the database.",
+    illustration: IpLines,
+  },
+  {
+    lead: "On your domain, not ours",
+    body: "Serve the tracker from a subdomain you control. Included on every plan.",
+    illustration: DomainLines,
+  },
+];
+
 const features = [
   { title: "No cookies", description: "No analytics cookies, and no browser storage used to measure." },
-  { title: "Counted, never remembered", description: "Same-day visitors get an anonymous hash whose secret rotates every day." },
-  { title: "No raw IP addresses", description: "IPs are never stored in the database." },
   { title: "No fingerprints", description: "No canvas, WebGL, or font tricks to recognize a browser." },
   { title: "Opt-outs respected", description: "Nothing is sent when Global Privacy Control or Do Not Track is on." },
-  { title: "On your domain, not ours", description: "Serve the tracker from a subdomain you control. Included on every plan." },
 ];
 
 const shared = (id: string) => pricingFaqItems.find((item) => item.id === id)!;
@@ -69,6 +89,7 @@ const faq = [
         Kobbe counts visits, sources, and conversions without cookies, browser storage, or fingerprinting. You learn what works, and nobody gets followed around.
       </Text>
       <ArrowLink label="Read the docs" href="/docs/privacy-and-cookieless-tracking" class="self-start" />
+      <IllustrationCards slot="full" items={highlights} />
       <TextGrid slot="full" items={features} />
     </RuleSection>
   </section>

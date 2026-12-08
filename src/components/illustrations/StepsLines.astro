@@ -1,0 +1,26 @@
+---
+/** Funnel steps in order, mixing pages and events, with fewer visitors at each. */
+const { class: className = "" } = Astro.props;
+const steps = [
+  { x: 56, h: 48 },
+  { x: 104, h: 34 },
+  { x: 152, h: 22 },
+  { x: 200, h: 12 },
+];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    {
+      steps.map(({ x, h }) => (
+        <path d={`M${x} 118 V${118 - h}`} stroke-opacity="0.45" />
+      ))
+    }
+    <path d="M40 118 H216" stroke-dasharray="2 3" stroke-opacity="0.45" />
+    <path d="M60 48 H98 M110 48 H146 M156 48 H194" />
+    <rect x="52" y="44" width="8" height="8" fill="var(--color-background)" />
+    <circle cx="104" cy="48" r="4" fill="var(--color-background)" />
+    <rect x="148" y="44" width="8" height="8" fill="var(--color-background)" />
+    <rect x="194" y="42" width="12" height="12" fill="currentColor" />
+  </g>
+</svg>

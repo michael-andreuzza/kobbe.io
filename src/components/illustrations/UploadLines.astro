@@ -1,0 +1,20 @@
+---
+/** An export file moving into Kobbe, with the import running in the background. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M52 52 H72 L82 62 V100 H52 Z" fill="var(--color-background)" />
+    <path d="M72 52 V62 H82" />
+    <path d="M60 74 H74 M60 82 H74 M60 90 H68" stroke-opacity="0.6" />
+
+    <path d="M90 76 H160" stroke-dasharray="2 3" stroke-opacity="0.6" />
+    <path d="M156 72 L160 76 L156 80" stroke-opacity="0.6" />
+
+    <rect x="170" y="68" width="16" height="16" fill="currentColor" />
+
+    <path d="M52 120 H188" stroke-opacity="0.3" />
+    <path d="M52 120 H136" />
+  </g>
+</svg>

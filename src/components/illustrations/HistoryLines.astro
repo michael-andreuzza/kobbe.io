@@ -1,0 +1,14 @@
+---
+/** Imported traffic and live traffic as one unbroken line. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M44 116 H196" stroke-opacity="0.3" />
+    <path d="M44 100 C 60 96, 68 88, 80 92 S 100 104, 112 88 S 120 76, 128 78" stroke-dasharray="2 3" stroke-opacity="0.6" />
+    <path d="M128 78 C 140 80, 148 64, 160 66 S 176 56, 196 44" />
+    <circle cx="128" cy="78" r="4" fill="var(--color-background)" />
+    <path d="M128 86 V116" stroke-dasharray="1 3" stroke-opacity="0.45" />
+  </g>
+</svg>

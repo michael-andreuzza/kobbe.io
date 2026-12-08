@@ -1,0 +1,22 @@
+---
+/** Scattered identical errors gathered into one group. */
+const { class: className = "" } = Astro.props;
+const rows = [44, 62, 80, 98, 116];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    {
+      rows.map((y) => (
+        <>
+          <path d={`M50 ${y - 4} L58 ${y + 4} M58 ${y - 4} L50 ${y + 4}`} stroke-opacity="0.6" />
+          <path d={`M64 ${y} C 100 ${y}, 100 80, 136 80`} stroke-opacity="0.45" />
+        </>
+      ))
+    }
+    <rect x="152" y="66" width="36" height="24" stroke-opacity="0.35" fill="var(--color-background)" />
+    <rect x="146" y="70" width="36" height="24" stroke-opacity="0.6" fill="var(--color-background)" />
+    <rect x="140" y="74" width="36" height="24" fill="var(--color-background)" />
+    <path d="M148 82 H168 M148 90 H160" stroke-opacity="0.6" />
+  </g>
+</svg>

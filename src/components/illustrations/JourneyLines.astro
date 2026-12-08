@@ -1,0 +1,17 @@
+---
+/** A visit's path from source through pages to a payment, traced back. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M52 96 H180" stroke-opacity="0.45" />
+    <circle cx="48" cy="96" r="4" fill="var(--color-background)" />
+    <rect x="88" y="92" width="8" height="8" fill="var(--color-background)" />
+    <rect x="130" y="92" width="8" height="8" fill="var(--color-background)" />
+    <circle cx="188" cy="96" r="8" fill="var(--color-background)" />
+    <circle cx="188" cy="96" r="2.5" fill="currentColor" stroke="none" />
+    <path d="M186 80 C 152 44, 84 44, 50 82" stroke-dasharray="2 3" stroke-opacity="0.7" />
+    <polyline points="55.6,80.6 50,82 51.5,76.3" stroke-opacity="0.7" />
+  </g>
+</svg>

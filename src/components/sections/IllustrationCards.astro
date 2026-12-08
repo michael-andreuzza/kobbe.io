@@ -1,0 +1,40 @@
+---
+/**
+ * Feature points as a row of cards: a line illustration over the title and
+ * body. Used where a concept reads better as a drawing than as mock UI.
+ */
+import Text from "@/components/foundations/elements/Text.astro";
+
+interface Props {
+  items: ReadonlyArray<{
+    lead: string;
+    body: string;
+    illustration: any;
+  }>;
+  class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+const columns = items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+---
+
+<ul
+  class={`grid gap-x-6 gap-y-10 ${columns} ${className}`.trim()}
+  role="list"
+>
+  {
+    items.map((item) => (
+      <li class="flex flex-col">
+        <div class="border-border text-foreground flex aspect-3/2 items-center justify-center border">
+          <item.illustration class="h-auto w-full" />
+        </div>
+        <Text tag="h3" variant="textBase" class="mt-5 font-medium">
+          {item.lead}
+        </Text>
+        <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
+          {item.body}
+        </Text>
+      </li>
+    ))
+  }
+</ul>

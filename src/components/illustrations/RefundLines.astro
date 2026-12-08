@@ -1,0 +1,18 @@
+---
+/** Gross revenue above, net below with the refunded stretch cut away. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M48 60 H192" stroke-opacity="0.45" />
+    <path d="M48 55 V65 M192 55 V65" stroke-opacity="0.45" />
+    <path d="M48 88 H156" />
+    <path d="M48 83 V93" />
+    <path d="M156 88 H192" stroke-dasharray="2 3" stroke-opacity="0.45" />
+    <circle cx="156" cy="88" r="3" fill="var(--color-background)" />
+    <path d="M174 88 V108" stroke-dasharray="2 3" stroke-opacity="0.45" />
+    <circle cx="174" cy="116" r="8" fill="var(--color-background)" stroke-opacity="0.7" />
+    <path d="M170 116 H178" stroke-opacity="0.7" />
+  </g>
+</svg>

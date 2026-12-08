@@ -1,19 +1,19 @@
 ---
 /**
  * Feature page for bot filtering on the 12 column grid: the hero with the
- * dashboard's Bots tab below it, three widget tiles for how the filtering
+ * dashboard's Bots tab below it, three line illustrations for how the filtering
  * behaves, and every check a request has to pass. Every claim maps to /docs/bot-filtering.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
-import BotAutomationWidget from "@/components/widgets/BotAutomationWidget.astro";
-import BotPeopleWidget from "@/components/widgets/BotPeopleWidget.astro";
-import BotSilentWidget from "@/components/widgets/BotSilentWidget.astro";
+import AutomationLines from "@/components/illustrations/AutomationLines.astro";
+import PeopleLines from "@/components/illustrations/PeopleLines.astro";
+import SilentLines from "@/components/illustrations/SilentLines.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import botFiltering from "@/images/features/bot-filtering.png";
 
@@ -21,17 +21,17 @@ const features = [
   {
     lead: "Caught by how they behave",
     body: "Headless Chrome with a normal user agent still reports navigator.webdriver, and Kobbe drops it.",
-    widget: BotAutomationWidget,
+    illustration: AutomationLines,
   },
   {
     lead: "Real people always count",
     body: "VPN and iCloud Private Relay users count normally. Rented cloud servers don't.",
-    widget: BotPeopleWidget,
+    illustration: PeopleLines,
   },
   {
     lead: "Bots never learn they were caught",
     body: "Filtered requests still get a success response, so there is nothing to adapt to.",
-    widget: BotSilentWidget,
+    illustration: SilentLines,
   },
 ];
 
@@ -100,7 +100,7 @@ const checks = [
         Modern scrapers run real browsers and rotate IPs. Kobbe ignores what
         they claim to be and watches how and where they run.
       </Text>
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 

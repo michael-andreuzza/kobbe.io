@@ -1,0 +1,37 @@
+---
+/** Imported days fill the gap before the first live day and stop there. */
+const { class: className = "" } = Astro.props;
+const imported = [
+  { x: 52, h: 30 },
+  { x: 64, h: 38 },
+  { x: 76, h: 26 },
+  { x: 88, h: 42 },
+  { x: 100, h: 34 },
+  { x: 112, h: 46 },
+];
+const live = [
+  { x: 136, h: 40 },
+  { x: 148, h: 52 },
+  { x: 160, h: 44 },
+  { x: 172, h: 58 },
+  { x: 184, h: 50 },
+];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M44 116 H196" stroke-opacity="0.45" />
+    {
+      imported.map(({ x, h }) => (
+        <rect x={x - 3} y={116 - h} width="6" height={h} stroke-dasharray="2 2" stroke-opacity="0.6" />
+      ))
+    }
+    {
+      live.map(({ x, h }) => (
+        <rect x={x - 3} y={116 - h} width="6" height={h} fill="currentColor" stroke="none" />
+      ))
+    }
+    <path d="M124 44 V124" />
+    <circle cx="124" cy="44" r="3" fill="var(--color-background)" />
+  </g>
+</svg>

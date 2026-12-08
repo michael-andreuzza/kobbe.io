@@ -1,7 +1,7 @@
 ---
 /**
  * Feature page for the Kobbe MCP on the 12 column grid: the hero with the
- * agents it works with and three widget tiles below it, the full list of
+ * agents it works with and three line illustrations below it, the full list of
  * abilities, and the three setup steps. Every claim maps to a real MCP tool or token scope in
  * /docs/ai-agents.
  */
@@ -9,14 +9,14 @@ import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LogoStackRow from "@/components/sections/LogoStackRow.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
-import AgentAnswerWidget from "@/components/widgets/AgentAnswerWidget.astro";
-import AgentFunnelWidget from "@/components/widgets/AgentFunnelWidget.astro";
-import AgentScopesWidget from "@/components/widgets/AgentScopesWidget.astro";
+import AskLines from "@/components/illustrations/AskLines.astro";
+import BuildLines from "@/components/illustrations/BuildLines.astro";
+import ScopesLines from "@/components/illustrations/ScopesLines.astro";
 
 const logos = import.meta.glob<{ default: ImageMetadata }>(
   "/src/images/brands/*.svg",
@@ -39,17 +39,17 @@ const features = [
   {
     lead: "Ask in plain English",
     body: "Your agent reads your traffic, sources, pages, and revenue, and answers with your own numbers.",
-    widget: AgentAnswerWidget,
+    illustration: AskLines,
   },
   {
     lead: "It sets things up, too",
     body: "Ask for a goal or a funnel and it creates it. It can also add a site and check the install.",
-    widget: AgentFunnelWidget,
+    illustration: BuildLines,
   },
   {
     lead: "You decide what it can touch",
     body: "Tokens are scoped and revocable, and deleting anything always asks for typed confirmation.",
-    widget: AgentScopesWidget,
+    illustration: ScopesLines,
   },
 ];
 
@@ -100,7 +100,7 @@ const steps = [
         unit="agents"
       />
       <ArrowLink label="Connect your agent" href="/docs/ai-agents" class="self-start" />
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 

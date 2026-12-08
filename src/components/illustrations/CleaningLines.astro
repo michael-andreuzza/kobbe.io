@@ -1,0 +1,31 @@
+---
+/** An error message with private parts blanked out before it is stored. */
+const { class: className = "" } = Astro.props;
+const parts = [
+  { x: 48, w: 28, secret: false },
+  { x: 82, w: 34, secret: true },
+  { x: 122, w: 22, secret: false },
+  { x: 150, w: 42, secret: true },
+];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    {
+      parts.map(({ x, w, secret }) =>
+        secret ? (
+          <>
+            <rect x={x} y="50" width={w} height="8" fill="currentColor" fill-opacity="0.6" stroke="none" />
+            <rect x={x} y="102" width={w} height="8" stroke-dasharray="2 2" stroke-opacity="0.6" />
+          </>
+        ) : (
+          <>
+            <path d={`M${x} 54 H${x + w}`} stroke-opacity="0.6" />
+            <path d={`M${x} 106 H${x + w}`} />
+          </>
+        ),
+      )
+    }
+    <path d="M120 66 V92 M116 88 L120 92 L124 88" stroke-opacity="0.6" />
+  </g>
+</svg>

@@ -2,22 +2,21 @@
 /**
  * Feature page for revenue attribution in the army theme: the revenue page
  * screenshot over the heading, the payment providers linking to their setup
- * guides, three widget tiles for what a screenshot can't show, and the
- * dashboard ranked by revenue.
+ * guides, then line illustrations for what a screenshot can't show.
  */
 import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LogoLinkList from "@/components/sections/LogoLinkList.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
-import RevenueJourneyWidget from "@/components/widgets/RevenueJourneyWidget.astro";
-import RevenueProvidersWidget from "@/components/widgets/RevenueProvidersWidget.astro";
-import RevenueRefundsWidget from "@/components/widgets/RevenueRefundsWidget.astro";
-import SalePingWidget from "@/components/widgets/SalePingWidget.astro";
-import SourcesRevenueWidget from "@/components/widgets/SourcesRevenueWidget.astro";
+import CheckoutLines from "@/components/illustrations/CheckoutLines.astro";
+import JourneyLines from "@/components/illustrations/JourneyLines.astro";
+import PingLines from "@/components/illustrations/PingLines.astro";
+import RefundLines from "@/components/illustrations/RefundLines.astro";
+import SortLines from "@/components/illustrations/SortLines.astro";
 import revenuePage from "@/images/features/revenue-page.png";
 const logos = import.meta.glob<{ default: ImageMetadata }>(
   "/src/images/brands/*.svg",
@@ -52,17 +51,17 @@ const features = [
   {
     lead: "Connect your checkout",
     body: "Stripe, Polar, Paddle, Shopify, and ten more send each payment to Kobbe through a webhook.",
-    widget: RevenueProvidersWidget,
+    illustration: CheckoutLines,
   },
   {
     lead: "Follow a sale back to its start",
     body: "When a payment can be matched to a visit, you see where it came from and the pages on the way.",
-    widget: RevenueJourneyWidget,
+    illustration: JourneyLines,
   },
   {
     lead: "Refunds count too",
     body: "Refunds arrive through the same webhooks, so the number you celebrate is the number you keep.",
-    widget: RevenueRefundsWidget,
+    illustration: RefundLines,
   },
 ];
 
@@ -70,12 +69,12 @@ const dailyFeatures = [
   {
     lead: "Sort by money, not by noise",
     body: "Click the revenue tile, and every panel sorts by what it earned, with visitors and revenue per visitor on every row.",
-    widget: SourcesRevenueWidget,
+    illustration: SortLines,
   },
   {
     lead: "A small cheer every time someone pays",
     body: "Paste a Slack or Discord webhook, and each new sale posts to your channel, with its source and pages when Kobbe knows them.",
-    widget: SalePingWidget,
+    illustration: PingLines,
   },
 ];
 
@@ -116,7 +115,7 @@ const dailyFeatures = [
         Payments arrive through webhooks and land on the visit that led to
         them, whenever that visit can be found.
       </Text>
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 
@@ -126,7 +125,7 @@ const dailyFeatures = [
         Once sales flow in, the dashboard can rank everything by money, and
         your team can cheer each one as it lands.
       </Text>
-      <WidgetRows slot="full" items={dailyFeatures} />
+      <IllustrationCards slot="full" items={dailyFeatures} />
     </RuleSection>
   </section>
 </BaseLayout>

@@ -1,0 +1,30 @@
+---
+/** Goal presets as switches, most of them already on. */
+const { class: className = "" } = Astro.props;
+const rows = [
+  { y: 50, on: true, w: 64 },
+  { y: 74, on: true, w: 48 },
+  { y: 98, on: false, w: 56 },
+  { y: 122, on: true, w: 40 },
+];
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    {
+      rows.map(({ y, on, w }) => (
+        <>
+          <path d={`M64 ${y} H${64 + w}`} stroke-opacity={on ? 0.6 : 0.3} />
+          <rect x="152" y={y - 7} width="26" height="14" rx="7" stroke-opacity={on ? 1 : 0.45} />
+          <circle
+            cx={on ? 171 : 159}
+            cy={y}
+            r="4"
+            fill={on ? "currentColor" : "var(--color-background)"}
+            stroke-opacity={on ? 1 : 0.45}
+          />
+        </>
+      ))
+    }
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** One token opening some scopes and leaving another locked. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <circle cx="56" cy="80" r="8" fill="var(--color-background)" />
+    <path d="M64 80 H96 M84 80 V86 M90 80 V86" />
+
+    <path d="M96 80 C 112 80, 112 52, 128 52 H164" stroke-opacity="0.6" />
+    <path d="M96 80 H164" stroke-opacity="0.6" />
+    <path d="M96 80 C 112 80, 112 108, 128 108 H160" stroke-dasharray="2 3" stroke-opacity="0.35" />
+
+    <path d="M170 52 L174 56 L182 48" />
+    <path d="M170 80 L174 84 L182 76" />
+    <rect x="168" y="106" width="14" height="10" stroke-opacity="0.6" fill="var(--color-background)" />
+    <path d="M171 106 V102 A4 4 0 0 1 179 102 V106" stroke-opacity="0.6" />
+  </g>
+</svg>

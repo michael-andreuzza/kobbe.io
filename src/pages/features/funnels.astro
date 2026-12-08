@@ -1,37 +1,37 @@
 ---
 /**
  * Feature page for funnels and goals: a grid hero with a real funnel
- * attached, three widget tiles for building funnels and tracking goals, and
+ * attached, three line illustrations for building funnels and tracking goals, and
  * common flows in a grid. Every claim maps to
  * /docs/funnels and /docs/conversions.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
-import WidgetRows from "@/components/sections/WidgetRows.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
-import ConversionFilterWidget from "@/components/widgets/ConversionFilterWidget.astro";
-import ConversionPresetsWidget from "@/components/widgets/ConversionPresetsWidget.astro";
-import FunnelBuilderWidget from "@/components/widgets/FunnelBuilderWidget.astro";
+import FocusLines from "@/components/illustrations/FocusLines.astro";
+import PresetsLines from "@/components/illustrations/PresetsLines.astro";
+import StepsLines from "@/components/illustrations/StepsLines.astro";
 import funnels from "@/images/features/funnels.png";
 
 const features = [
   {
     lead: "Pages or events, in order",
     body: "Each step is a page path or a custom event, so a funnel can follow any flow on your site.",
-    widget: FunnelBuilderWidget,
+    illustration: StepsLines,
   },
   {
     lead: "Goals without code",
     body: "Turn on presets for contact links, messaging apps, outbound links, and form submits.",
-    widget: ConversionPresetsWidget,
+    illustration: PresetsLines,
   },
   {
     lead: "Focus on one goal",
     body: "Pick a conversion and every KPI, chart, and breakdown narrows to the visitors who hit it.",
-    widget: ConversionFilterWidget,
+    illustration: FocusLines,
   },
 ];
 
@@ -77,7 +77,7 @@ const flows = [
       <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
         Measure the flow, and the actions that matter inside it.
       </Text>
-      <WidgetRows slot="full" items={features} />
+      <IllustrationCards slot="full" items={features} />
     </RuleSection>
   </section>
 

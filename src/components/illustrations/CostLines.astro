@@ -1,0 +1,21 @@
+---
+/** Visitors without an error convert higher than visitors who hit one. */
+const { class: className = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+  <g stroke-width="1">
+    <path d="M44 120 H196" stroke-dasharray="2 3" stroke-opacity="0.45" />
+    <circle cx="52" cy="112" r="4" fill="var(--color-background)" />
+
+    <path d="M56 110 C 100 96, 140 60, 184 44" />
+    <circle cx="188" cy="43" r="4" fill="currentColor" />
+
+    <path d="M56 114 C 80 108, 96 104, 108 102" stroke-opacity="0.6" />
+    <path d="M104 96 L112 104 M112 96 L104 104" />
+    <path d="M114 101 C 140 98, 164 94, 184 90" stroke-dasharray="2 3" stroke-opacity="0.6" />
+    <circle cx="188" cy="89" r="4" fill="var(--color-background)" />
+
+    <path d="M206 47 V85 M202 47 H210 M202 85 H210" stroke-opacity="0.6" />
+  </g>
+</svg>
