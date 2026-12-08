@@ -2,7 +2,7 @@
 /**
  * Ask Kobbe mid-conversation, for the AI hero: a plain question, the tools
  * it used, an answer with a small table from the site's own numbers, and
- * the composer below.
+ * the composer below, with an earlier exchange dimmed and fading out above.
  */
 import {
   ArrowDown01Icon,
@@ -44,8 +44,24 @@ const rows = [
     class="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col gap-5 px-5 pt-6 pb-5"
   >
     <div
-      class="flex min-h-0 flex-1 flex-col justify-end gap-5 overflow-hidden mask-t-from-90%"
+      class="flex min-h-0 flex-1 flex-col justify-end gap-5 overflow-hidden mask-t-from-60%"
     >
+      <div class="flex flex-col gap-5 opacity-50" aria-hidden="true">
+        <div class="flex justify-end">
+          <p
+            class="bg-muted-surface text-foreground max-w-4/5 rounded-md px-3.5 py-2 text-sm"
+          >
+            How did last week compare to the week before?
+          </p>
+        </div>
+        <p class="text-foreground text-sm leading-relaxed text-pretty">
+          Visitors were up 12% week over week, mostly from google.com and a
+          spike on
+          <span class="font-medium">/blog/product-update</span> on Tuesday. Revenue
+          followed, up 9%.
+        </p>
+      </div>
+
       <div class="flex justify-end">
         <p
           class="bg-muted-surface text-foreground motion-safe:animate-widget-rise max-w-4/5 rounded-md px-3.5 py-2 text-sm"

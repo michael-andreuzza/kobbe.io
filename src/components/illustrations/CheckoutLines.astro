@@ -2,6 +2,8 @@
 /** Several payment providers converging on one webhook into Kobbe. */
 const { class: className = "" } = Astro.props;
 const rows = [44, 62, 80, 98, 116];
+/* Staggered out of order so payments look like they arrive at random. */
+const offsets = [0, 1.8, 0.6, 2.4, 1.2];
 ---
 
 <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
@@ -14,8 +16,30 @@ const rows = [44, 62, 80, 98, 116];
         </>
       ))
     }
-    <circle cx="128" cy="80" r="4" fill="var(--color-background)" />
     <path d="M132 80 H178" />
+  </g>
+  {
+    rows.map((y, i) => (
+      <circle class="flow-dot" r="1.75" fill="currentColor" stroke="none" opacity="0">
+        <animateMotion
+          path={`M61 ${y} C 96 ${y}, 96 80, 124 80 L178 80`}
+          dur="3s"
+          begin={`-${offsets[i]}s`}
+          repeatCount="indefinite"
+        />
+        <animate
+          attributeName="opacity"
+          values="0;1;1;0"
+          keyTimes="0;0.1;0.85;1"
+          dur="3s"
+          begin={`-${offsets[i]}s`}
+          repeatCount="indefinite"
+        />
+      </circle>
+    ))
+  }
+  <g stroke-width="1">
+    <circle cx="128" cy="80" r="4" fill="var(--color-background)" />
     <rect x="180" y="74" width="12" height="12" fill="currentColor" />
   </g>
 </svg>

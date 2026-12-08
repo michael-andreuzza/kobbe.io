@@ -2,13 +2,15 @@
 /**
  * The dashboard Performance page without its sidebar, for the Web Vitals
  * hero: the breadcrumb and range controls, the metric cards with LCP
- * selected, and LCP over time at p50, p75, and p95.
+ * selected, and LCP over time at p50, p75, and p95, with the dimmed Needs
+ * attention card peeking in below and fading out.
  */
 import {
   ArrowDown01Icon,
   ArrowRight01Icon,
   Calendar03Icon,
   GitCompareIcon,
+  InformationCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { heroWidgetHeight } from "@/components/widgets/hero";
@@ -41,12 +43,18 @@ const line = (values: number[]) =>
 const area = `${line(p75)} L${width} ${height} L0 ${height} Z`;
 
 const ticks = [5000, 4000, 3000, 2000, 1000, 0];
+const pages = [
+  { path: "/", p75: "3,118 ms", samples: "9,263" },
+  { path: "/docs", p75: "3,102 ms", samples: "3,040" },
+  { path: "/blog/product-update", p75: "3,083 ms", samples: "3,154" },
+  { path: "/pricing", p75: "3,061 ms", samples: "3,108" },
+];
 const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2", "Dec 6"];
 ---
 
 <div
   class:list={[
-    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    "bg-muted-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
     heroWidgetHeight,
     className,
   ]}
@@ -82,12 +90,12 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
     </div>
   </div>
 
-  <div class="flex flex-1 flex-col gap-6 p-5">
+  <div class="flex min-h-0 flex-1 flex-col gap-5 px-5 pt-5">
     <ul class="grid grid-cols-3 gap-y-2 md:grid-cols-5" role="list">
       {
         metrics.map((metric, i) => (
           <li
-            class:list={["flex flex-col gap-1 rounded-md px-3 py-2.5 motion-safe:animate-widget-rise", i === 0 ? "bg-muted-surface" : ""]}
+            class:list={["flex flex-col gap-1 rounded-md border px-3 py-2.5 motion-safe:animate-widget-rise", i === 0 ? "bg-background border-border/60" : "border-transparent"]}
             style={`animation-delay: ${i * 60}ms`}
           >
             <span class="flex items-baseline justify-between gap-2">
@@ -115,12 +123,12 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
         </div>
         <div class="flex items-center gap-1 font-medium">
           {["p50", "p75", "p95"].map((p) => (
-            <span class="bg-muted-surface text-foreground inline-flex h-7 items-center rounded-md px-2.5">{p}</span>
+            <span class="bg-dark-surface text-foreground inline-flex h-7 items-center rounded-md px-2.5">{p}</span>
           ))}
         </div>
       </div>
 
-      <div class="flex min-h-44 flex-1 gap-3 pt-2">
+      <div class="flex min-h-32 flex-1 gap-3 pt-2">
         <div class="relative flex-1">
           {
             ticks.map((tick) => (
@@ -198,6 +206,34 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
           p95
         </span>
       </div>
+    </div>
+
+    <div class="h-32 shrink-0 overflow-hidden mask-b-from-40%" aria-hidden="true">
+      <section class="bg-background border-border/60 rounded-lg border opacity-50">
+        <div class="border-border/60 flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
+          <div class="flex min-w-0 flex-col gap-1">
+            <span class="text-foreground text-sm font-medium">Needs attention</span>
+            <span class="text-muted-foreground truncate">Pages with the highest p75 for LCP (min. 3 samples per path)</span>
+          </div>
+          <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground mt-0.5 shrink-0" />
+        </div>
+        <div class="flex flex-col p-3 tabular-nums">
+          <div class="border-border/60 text-muted-foreground grid grid-cols-3 border-b px-2 py-2">
+            <span>Page</span>
+            <span class="text-right">p75</span>
+            <span class="text-right">Samples</span>
+          </div>
+          {
+            pages.map((row, i) => (
+              <div class:list={["grid grid-cols-3 rounded-sm px-2 py-2", i % 2 === 1 && "bg-muted-surface"]}>
+                <span class="text-foreground truncate">{row.path}</span>
+                <span class="text-muted-foreground text-right">{row.p75}</span>
+                <span class="text-muted-foreground text-right">{row.samples}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
     </div>
   </div>
 </div>

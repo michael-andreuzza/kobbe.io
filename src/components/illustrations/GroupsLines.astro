@@ -2,21 +2,74 @@
 /** Scattered identical errors gathered into one group. */
 const { class: className = "" } = Astro.props;
 const rows = [44, 62, 80, 98, 116];
+/* Staggered out of order so errors look like they arrive at random. */
+const offsets = [0, 1.8, 0.6, 2.4, 1.2];
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
     {
       rows.map((y) => (
         <>
-          <path d={`M50 ${y - 4} L58 ${y + 4} M58 ${y - 4} L50 ${y + 4}`} stroke-opacity="0.6" />
-          <path d={`M64 ${y} C 100 ${y}, 100 80, 136 80`} stroke-opacity="0.45" />
+          <path
+            d={`M50 ${y - 4} L58 ${y + 4} M58 ${y - 4} L50 ${y + 4}`}
+            stroke-opacity="0.6"
+          />
+          <path
+            d={`M64 ${y} C 100 ${y}, 100 80, 136 80`}
+            stroke-opacity="0.45"
+          />
         </>
       ))
     }
-    <rect x="152" y="66" width="36" height="24" stroke-opacity="0.35" fill="var(--color-background)" />
-    <rect x="146" y="70" width="36" height="24" stroke-opacity="0.6" fill="var(--color-background)" />
-    <rect x="140" y="74" width="36" height="24" fill="var(--color-background)" />
-    <path d="M148 82 H168 M148 90 H160" stroke-opacity="0.6" />
+    {
+      rows.map((y, i) => (
+        <circle
+          class="flow-dot"
+          r="1.75"
+          fill="currentColor"
+          stroke="none"
+          opacity="0"
+        >
+          <animateMotion
+            path={`M64 ${y} C 100 ${y}, 100 80, 136 80`}
+            dur="3s"
+            begin={`-${offsets[i]}s`}
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0;1;1;0"
+            keyTimes="0;0.1;0.85;1"
+            dur="3s"
+            begin={`-${offsets[i]}s`}
+            repeatCount="indefinite"
+          />
+        </circle>
+      ))
+    }
+    <rect
+      x="152"
+      y="66"
+      width="36"
+      height="24"
+      stroke-opacity="0.35"
+      fill="var(--color-background)"></rect>
+    <rect
+      x="146"
+      y="70"
+      width="36"
+      height="24"
+      stroke-opacity="0.6"
+      fill="var(--color-background)"></rect>
+    <rect x="140" y="74" width="36" height="24" fill="var(--color-background)"
+    ></rect>
+    <path d="M148 82 H168 M148 90 H160" stroke-opacity="0.6"></path>
   </g>
 </svg>

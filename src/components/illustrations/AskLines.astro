@@ -9,17 +9,28 @@ const bars = [
 ];
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
-    <path d="M44 48 H112 V76 H60 L52 84 V76 H44 Z" stroke-opacity="0.6" />
-    <path d="M54 58 H100 M54 66 H84" stroke-opacity="0.45" />
+    <path d="M44 48 H112 V76 H60 L52 84 V76 H44 Z" stroke-opacity="0.6"></path>
+    <path d="M54 58 H100 M54 66 H84" stroke-opacity="0.45"></path>
 
-    <path d="M196 76 H128 V120 H188 L196 128 Z" fill="var(--color-background)" />
+    <path d="M196 76 H128 V120 H188 L196 128 Z" fill="var(--color-background)"
+    ></path>
     {
-      bars.map(({ x, h }) => (
-        <path d={`M${x} 112 V${112 - h}`} />
+      bars.map(({ x, h }, i) => (
+        <path
+          d={`M${x} 112 V${112 - h}`}
+          class="illo-rise"
+          style={`animation-delay: ${i * -0.4}s`}
+        />
       ))
     }
-    <path d="M140 112 H190" stroke-opacity="0.45" />
+    <path d="M140 112 H190" stroke-opacity="0.45"></path>
   </g>
 </svg>

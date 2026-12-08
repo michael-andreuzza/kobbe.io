@@ -10,8 +10,11 @@ const { class: className = "" } = Astro.props;
     <path d="M184 44 L192 52 L184 60 L176 52 Z" fill="var(--color-background)" />
 
     <path d="M44 80 H196" stroke-dasharray="2 3" stroke-opacity="0.35" />
-    <path d="M116 80 A6 6 0 1 1 122 86" fill="var(--color-background)" stroke-opacity="0.6" />
-    <path d="M119 89 L122 86 L119 83" stroke-opacity="0.6" />
+    <g class="illo-spin" stroke-opacity="0.8">
+      <circle cx="120" cy="80" r="11" fill="var(--color-background)" stroke="none" />
+      <path d="M120 72 A8 8 0 1 1 113.07 76" />
+      <polyline points="109.3,77.4 113.07,76 113.77,79.94" />
+    </g>
 
     <circle cx="56" cy="108" r="4" fill="currentColor" />
     <path d="M60 108 H174" stroke-opacity="0.45" />

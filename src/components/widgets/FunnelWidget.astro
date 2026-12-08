@@ -2,8 +2,11 @@
 /**
  * The dashboard funnel, for the funnels hero: the funnel name and total
  * conversion, the three steps with their visitors, and the flow narrowing
- * between them with each step's conversion and the drop-off at each edge.
+ * between them with each step's conversion and the drop-off at each edge,
+ * with the dimmed Step breakdown card peeking in below and fading out.
  */
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { heroWidgetHeight } from "@/components/widgets/hero";
 
 interface Props {
@@ -18,6 +21,11 @@ const steps = [
   { name: "signup", visitors: "31,821", conversion: "28.1%" },
 ];
 const dropOffs = ["−63.3%", "−23.4%"];
+const breakdown = [
+  { step: "1. /", conversion: "100%", dropOff: "-" },
+  { step: "2. /pricing", conversion: "36.7%", dropOff: "63.3%" },
+  { step: "3. signup", conversion: "76.6%", dropOff: "23.4%" },
+];
 
 const width = 1000;
 const height = 224;
@@ -55,20 +63,20 @@ const band = ([a, b, c]: number[]) => {
 
 <div
   class:list={[
-    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    "bg-muted-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
     heroWidgetHeight,
     className,
   ]}
   role="img"
   aria-label="The Kobbe funnel Launch interest: 113,189 visitors on the homepage, 41,566 on pricing, and 31,821 signups, 28.1% total conversion"
 >
-  <div class="flex flex-col gap-1 px-5 pt-4 pb-4">
+  <div class="flex flex-col gap-1 px-4 pt-4 pb-4">
     <span class="text-foreground text-sm font-medium">Launch interest</span>
     <span class="text-muted-foreground">31,821 completed, 28.1% total conversion</span>
   </div>
 
-  <div class="relative flex min-h-0 flex-1 flex-col">
-    <div class="pointer-events-none absolute inset-0 grid grid-cols-3" aria-hidden="true">
+  <div class="relative mx-4 flex min-h-0 flex-1 flex-col">
+    <div class="border-border/60 pointer-events-none absolute inset-0 grid grid-cols-3 border-x" aria-hidden="true">
       <span></span>
       <span class="border-border/60 border-l"></span>
       <span class="border-border/60 border-l"></span>
@@ -77,7 +85,7 @@ const band = ([a, b, c]: number[]) => {
     <ol class="relative grid grid-cols-3">
       {
         steps.map((step, i) => (
-          <li class="flex min-w-0 flex-col gap-1 px-5 pt-2 pb-5">
+          <li class="flex min-w-0 flex-col gap-1 px-2.5 pt-2 pb-5">
             <span class="text-muted-foreground">Step {i + 1}</span>
             <span class="text-foreground truncate font-medium">{step.name}</span>
             <span class="text-muted-foreground mt-3 tabular-nums">{step.visitors} visitors</span>
@@ -123,5 +131,35 @@ const band = ([a, b, c]: number[]) => {
         ))
       }
     </div>
+  </div>
+
+  <div class="h-36 shrink-0 overflow-hidden px-4 pt-4 mask-b-from-40%" aria-hidden="true">
+    <section class="bg-background border-border/60 rounded-lg border opacity-50">
+      <div class="border-border/60 flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
+        <div class="flex flex-col gap-1">
+          <span class="text-foreground text-sm font-medium">Step breakdown</span>
+          <span class="text-muted-foreground">Last 30 days</span>
+        </div>
+        <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} class="text-muted-foreground mt-0.5" />
+      </div>
+      <div class="flex flex-col p-3 tabular-nums">
+        <div class="border-border/60 text-muted-foreground grid grid-cols-4 border-b px-2 py-2">
+          <span>Step</span>
+          <span class="text-right">Visitors</span>
+          <span class="text-right">Conv.</span>
+          <span class="text-right">Drop-off</span>
+        </div>
+        {
+          breakdown.map((row, i) => (
+            <div class:list={["grid grid-cols-4 rounded-sm px-2 py-2", i % 2 === 1 && "bg-muted-surface"]}>
+              <span class="text-foreground">{row.step}</span>
+              <span class="text-muted-foreground text-right">{steps[i]!.visitors}</span>
+              <span class="text-muted-foreground text-right">{row.conversion}</span>
+              <span class="text-muted-foreground text-right">{row.dropOff}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
   </div>
 </div>

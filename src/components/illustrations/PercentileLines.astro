@@ -20,15 +20,26 @@ const bars = [
 const p75 = 136;
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
-    <path d="M44 116 H196" stroke-opacity="0.45" />
+    <path d="M44 116 H196" stroke-opacity="0.45"></path>
     {
-      bars.map(({ x, h }) => (
-        <path d={`M${x} 116 V${116 - h}`} stroke-opacity={x < p75 ? 0.8 : 0.3} />
+      bars.map(({ x, h }, i) => (
+        <path
+          d={`M${x} 116 V${116 - h}`}
+          stroke-opacity={x < p75 ? 0.8 : 0.3}
+          class="illo-rise"
+          style={`animation-delay: ${i * -0.2}s`}
+        />
       ))
     }
-    <path d={`M${p75} 40 V124`} />
-    <circle cx={p75} cy="40" r="4" fill="currentColor" />
+    <path d={`M${p75} 40 V124`}></path>
+    <circle cx={p75} cy="40" r="4" fill="currentColor"></circle>
   </g>
 </svg>

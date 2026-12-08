@@ -1,8 +1,8 @@
 ---
 /**
- * The dashboard Google search keywords card, for the Search Console hero:
- * clicks across keywords, the Keywords and Opportunities tabs, and each
- * query with a wash bar sized by clicks.
+ * The bottom of the dashboard grid for the Search Console hero: the dimmed
+ * Locations and Devices cards cut off at the top, then the dimmed Events card
+ * beside the Google search keywords card, with each query sized by clicks.
  */
 import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -15,75 +15,189 @@ interface Props {
 
 const { class: className = "" } = Astro.props;
 
-const keywords = [
-  { query: "kobbe analytics", clicks: 312 },
-  { query: "privacy friendly analytics", clicks: 229 },
-  { query: "cookieless analytics", clicks: 134 },
-  { query: "google analytics alternative", clicks: 97 },
-  { query: "revenue attribution analytics", clicks: 84 },
-  { query: "which traffic source makes money", clicks: 63 },
-  { query: "pricing page examples", clicks: 58 },
-  { query: "plausible alternative", clicks: 49 },
-  { query: "website analytics without cookies", clicks: 41 },
-  { query: "stripe revenue analytics", clicks: 36 },
-  { query: "bot traffic analytics", clicks: 31 },
-  { query: "gdpr compliant analytics", clicks: 27 },
-  { query: "web analytics for saas", clicks: 22 },
-  { query: "astro analytics", clicks: 18 },
+interface Row {
+  label: string;
+  value: number;
+  revenue?: string;
+}
+
+interface Card {
+  title: string;
+  subtitle: string;
+  tabs: string[];
+  active: string;
+  rows: Row[];
+  expand?: boolean;
+  class?: string;
+  delay: number;
+}
+
+const peeking: Card[] = [
+  {
+    title: "Locations",
+    subtitle: "Visitors from 48 countries",
+    tabs: ["Countries", "Regions", "Cities"],
+    active: "Countries",
+    rows: [
+      { label: "United States", value: 8280, revenue: "$10,944" },
+      { label: "United Kingdom", value: 2864, revenue: "$3,766" },
+      { label: "Japan", value: 2825, revenue: "$5,193" },
+      { label: "Spain", value: 2822, revenue: "$4,199" },
+      { label: "Poland", value: 2820, revenue: "$2,916" },
+      { label: "Singapore", value: 2819, revenue: "$4,160" },
+    ],
+    expand: true,
+    delay: 0,
+  },
+  {
+    title: "Devices",
+    subtitle: "Visitors across 6 browsers",
+    tabs: ["Browsers", "OS", "Devices"],
+    active: "Browsers",
+    rows: [
+      { label: "Chrome", value: 33128, revenue: "$48,240" },
+      { label: "Safari", value: 19340, revenue: "$24,225" },
+      { label: "Firefox", value: 5721, revenue: "$7,478" },
+      { label: "Edge", value: 2820, revenue: "$2,916" },
+    ],
+    delay: 0,
+  },
 ];
-const max = Math.max(...keywords.map((keyword) => keyword.clicks));
+
+const cards: Card[] = [
+  {
+    title: "Events",
+    subtitle: "20,946 events across 7 types",
+    tabs: ["Count", "Share", "Properties", "Activity log"],
+    active: "Count",
+    rows: [
+      { label: "signup", value: 9680 },
+      { label: "cta_click", value: 4157 },
+      { label: "Newsletter signup", value: 1939 },
+      { label: "download", value: 1766 },
+      { label: "video_play", value: 1380 },
+      { label: "login", value: 1149 },
+      { label: "share", value: 875 },
+    ],
+    class: "hidden opacity-50 sm:flex",
+    delay: 150,
+  },
+  {
+    title: "Google search keywords",
+    subtitle: "1,308 clicks across 20 keywords",
+    tabs: ["Keywords", "Opportunities"],
+    active: "Keywords",
+    rows: [
+      { label: "kobbe analytics", value: 312 },
+      { label: "privacy friendly analytics", value: 229 },
+      { label: "cookieless analytics", value: 134 },
+      { label: "google analytics alternative", value: 97 },
+      { label: "revenue attribution analytics", value: 84 },
+      { label: "which traffic source makes money", value: 63 },
+      { label: "pricing page examples", value: 58 },
+      { label: "website analytics without cookies", value: 41 },
+      { label: "stripe revenue analytics", value: 36 },
+    ],
+    expand: true,
+    delay: 300,
+  },
+];
 ---
 
 <div
   class:list={[
-    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    "bg-muted-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
     heroWidgetHeight,
     className,
   ]}
   role="img"
   aria-label="The Kobbe Google search keywords card: 1,308 clicks across 20 keywords, with the clicks for each search query"
 >
-  <div class="border-border/60 flex items-start justify-between gap-4 border-b px-5 pt-4 pb-3.5">
-    <div class="flex min-w-0 flex-col gap-1">
-      <span class="text-foreground text-sm font-medium">Google search keywords</span>
-      <span class="text-muted-foreground">1,308 clicks across 20 keywords</span>
-    </div>
-    <span class="text-muted-foreground flex items-center gap-3 pt-0.5">
-      <HugeiconsIcon icon={FullscreenIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
-      <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} aria-hidden="true" />
-    </span>
+  <div class="hidden h-24 shrink-0 items-end gap-2 overflow-hidden px-2 mask-t-from-30% sm:flex">
+    {
+      peeking.map((card) => (
+        <section
+          class:list={[
+            "bg-background border-border/60 flex min-w-0 flex-1 flex-col rounded-b-lg border border-t-0 opacity-50",
+            card.class,
+          ]}
+        >
+          <ul class="flex flex-col p-3">
+            {card.rows.map((row) => (
+              <li class="relative">
+                <span
+                  class="bg-muted-surface absolute inset-y-0.5 left-0 rounded-sm"
+                  style={`width: ${Math.max((row.value / card.rows[0]!.value) * 60, 14)}%`}
+                />
+                <span class="relative flex items-center justify-between gap-3 px-2 py-2">
+                  <span class="text-foreground min-w-0 truncate">{row.label}</span>
+                  <span class="flex shrink-0 gap-4 tabular-nums">
+                    {row.revenue && <span class="text-muted-foreground hidden lg:inline">{row.revenue}</span>}
+                    <span class="text-muted-foreground">{row.value.toLocaleString("en-US")}</span>
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
-  <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3 mask-b-from-80%">
-    <div class="flex items-center gap-1 px-1 font-medium">
-      {
-        ["Keywords", "Opportunities"].map((tab, i) => (
-          <span
-            class:list={[
-              "inline-flex h-7 items-center rounded-md px-2.5",
-              i === 0 ? "bg-muted-surface text-foreground" : "text-muted-foreground",
-            ]}
+
+  <div class="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-hidden p-2 mask-b-from-85% sm:grid-cols-2">
+    {
+      cards.map((card) => {
+        const max = Math.max(...card.rows.map((row) => row.value));
+        return (
+          <section
+            class:list={["bg-background border-border/60 min-w-0 flex-col rounded-lg border", card.class ?? "flex"]}
           >
-            {tab}
-          </span>
-        ))
-      }
-    </div>
-    <ul class="flex flex-col pt-1">
-      {
-        keywords.map((keyword, i) => (
-          <li class="relative">
-            <span
-              class="bg-muted-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
-              style={`animation-delay: ${150 + i * 70}ms; width: ${Math.max((keyword.clicks / max) * 50, 10)}%`}
-              aria-hidden="true"
-            />
-            <span class="relative flex items-center justify-between gap-3 px-3 py-2.5">
-              <span class="text-foreground min-w-0 truncate">{keyword.query}</span>
-              <span class="text-muted-foreground shrink-0 tabular-nums">{keyword.clicks}</span>
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+            <div class="border-border/60 flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
+              <div class="flex min-w-0 flex-col gap-1">
+                <span class="text-foreground text-sm font-medium">{card.title}</span>
+                <span class="text-muted-foreground truncate">{card.subtitle}</span>
+              </div>
+              <span class="text-muted-foreground flex shrink-0 items-center gap-3 pt-0.5">
+                {card.expand && (
+                  <HugeiconsIcon icon={FullscreenIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
+                )}
+                <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+            </div>
+            <div class="flex flex-col gap-2 p-3">
+              <div class="flex items-center gap-1 overflow-hidden font-medium">
+                {card.tabs.map((tab) => (
+                  <span
+                    class:list={[
+                      "inline-flex h-7 shrink-0 items-center rounded-md px-2.5",
+                      tab === card.active ? "bg-muted-surface text-foreground" : "text-muted-foreground",
+                    ]}
+                  >
+                    {tab}
+                  </span>
+                ))}
+              </div>
+              <ul class="flex flex-col pt-1">
+                {card.rows.map((row, i) => (
+                  <li class="relative">
+                    <span
+                      class="bg-muted-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
+                      style={`animation-delay: ${card.delay + 150 + i * 70}ms; width: ${Math.max((row.value / max) * 60, 14)}%`}
+                      aria-hidden="true"
+                    />
+                    <span class="relative flex items-center justify-between gap-3 px-2 py-2">
+                      <span class="text-foreground min-w-0 truncate">{row.label}</span>
+                      <span class="text-muted-foreground shrink-0 tabular-nums">
+                        {row.value.toLocaleString("en-US")}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })
+    }
   </div>
 </div>

@@ -1,24 +1,68 @@
 ---
 /** One metric split by device, browser, and country. */
 const { class: className = "" } = Astro.props;
+const branches = [
+  "M62 80 C 100 80, 100 44, 140 44",
+  "M62 80 H140",
+  "M62 80 C 100 80, 100 116, 140 116",
+];
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
-    <circle cx="56" cy="80" r="6" fill="var(--color-background)" />
-    <circle cx="56" cy="80" r="2" fill="currentColor" />
-    <path d="M62 80 C 100 80, 100 44, 140 44" stroke-opacity="0.45" />
-    <path d="M62 80 H140" stroke-opacity="0.45" />
-    <path d="M62 80 C 100 80, 100 116, 140 116" stroke-opacity="0.45" />
+    <circle cx="56" cy="80" r="6" fill="var(--color-background)"></circle>
+    <circle cx="56" cy="80" r="2" fill="currentColor"></circle>
+    <path d="M62 80 C 100 80, 100 44, 140 44" stroke-opacity="0.45"></path>
+    <path d="M62 80 H140" stroke-opacity="0.45"></path>
+    <path d="M62 80 C 100 80, 100 116, 140 116" stroke-opacity="0.45"></path>
+    {
+      branches.map((d, i) => (
+        <circle
+          class="flow-dot"
+          r="1.75"
+          fill="currentColor"
+          stroke="none"
+          opacity="0"
+        >
+          <animateMotion
+            path={d}
+            dur="2.4s"
+            begin={`-${i * 0.8}s`}
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0;1;1;0"
+            keyTimes="0;0.1;0.85;1"
+            dur="2.4s"
+            begin={`-${i * 0.8}s`}
+            repeatCount="indefinite"
+          />
+        </circle>
+      ))
+    }
 
-    <rect x="150" y="32" width="14" height="24" rx="2" fill="var(--color-background)" />
-    <path d="M155 51 H159" stroke-opacity="0.6" />
+    <rect
+      x="150"
+      y="32"
+      width="14"
+      height="24"
+      rx="2"
+      fill="var(--color-background)"></rect>
+    <path d="M155 51 H159" stroke-opacity="0.6"></path>
 
-    <rect x="146" y="70" width="40" height="22" fill="var(--color-background)" />
-    <path d="M146 76 H186" stroke-opacity="0.6" />
+    <rect x="146" y="70" width="40" height="22" fill="var(--color-background)"
+    ></rect>
+    <path d="M146 76 H186" stroke-opacity="0.6"></path>
 
-    <circle cx="158" cy="116" r="11" fill="var(--color-background)" />
-    <ellipse cx="158" cy="116" rx="4.5" ry="11" stroke-opacity="0.6" />
-    <path d="M147 116 H169" stroke-opacity="0.6" />
+    <circle cx="158" cy="116" r="11" fill="var(--color-background)"></circle>
+    <ellipse cx="158" cy="116" rx="4.5" ry="11" stroke-opacity="0.6"></ellipse>
+    <path d="M147 116 H169" stroke-opacity="0.6"></path>
   </g>
 </svg>

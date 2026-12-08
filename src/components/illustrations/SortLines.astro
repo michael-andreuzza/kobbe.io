@@ -10,17 +10,38 @@ const rows = [
 ];
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
     {
       rows.map(({ y, end }, i) => (
         <>
-          <circle cx="52" cy={y} r="1.5" fill="currentColor" stroke="none" fill-opacity={i === 0 ? 1 : 0.45} />
-          <path d={`M60 ${y} H${end}`} stroke-opacity={i === 0 ? 1 : 0.45} />
+          <circle
+            cx="52"
+            cy={y}
+            r="1.5"
+            fill="currentColor"
+            stroke="none"
+            fill-opacity={i === 0 ? 1 : 0.45}
+          />
+          <path
+            d={`M60 ${y} H${end}`}
+            stroke-opacity={i === 0 ? 1 : 0.45}
+            class="illo-stretch"
+            style={`animation-delay: ${i * -0.6}s`}
+          />
         </>
       ))
     }
-    <path d="M196 110 V52" stroke-opacity="0.7" />
-    <polyline points="191.5,57 196,51 200.5,57" stroke-opacity="0.7" />
+    <g class="illo-float">
+      <path d="M196 110 V52" stroke-opacity="0.7"></path>
+      <polyline points="191.5,57 196,51 200.5,57" stroke-opacity="0.7"
+      ></polyline>
+    </g>
   </g>
 </svg>

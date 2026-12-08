@@ -8,14 +8,25 @@ const rings = [
 ];
 ---
 
-<svg viewBox="0 0 240 160" fill="none" stroke="currentColor" class={className} aria-hidden="true">
+<svg
+  viewBox="0 0 240 160"
+  fill="none"
+  stroke="currentColor"
+  class={className}
+  aria-hidden="true"
+>
   <g stroke-width="1">
-    <path d="M56 108 H184" stroke-dasharray="2 3" stroke-opacity="0.45" />
+    <path d="M56 108 H184" stroke-dasharray="2 3" stroke-opacity="0.45"></path>
     {
-      rings.map(({ r, opacity }) => (
-        <path d={`M${120 - r} 108 A ${r} ${r} 0 0 1 ${120 + r} 108`} stroke-opacity={opacity} />
+      rings.map(({ r, opacity }, i) => (
+        <path
+          d={`M${120 - r} 108 A ${r} ${r} 0 0 1 ${120 + r} 108`}
+          stroke-opacity={opacity}
+          class="illo-ripple"
+          style={`animation-delay: ${i * 0.35}s`}
+        />
       ))
     }
-    <circle cx="120" cy="108" r="4" fill="currentColor" stroke="none" />
+    <circle cx="120" cy="108" r="4" fill="currentColor" stroke="none"></circle>
   </g>
 </svg>
