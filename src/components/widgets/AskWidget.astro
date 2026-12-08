@@ -36,7 +36,7 @@ const rows = [
   role="img"
   aria-label="Ask Kobbe answering which pages get the most visitors, with a table of visitors and revenue for the top four pages"
 >
-  <div class="border-border/60 border-b px-5 py-3.5">
+  <div class="border-border border-b px-5 py-3.5">
     <span class="text-foreground font-medium">Ask Kobbe</span>
   </div>
 
@@ -49,7 +49,7 @@ const rows = [
       <div class="flex flex-col gap-5 opacity-50" aria-hidden="true">
         <div class="flex justify-end">
           <p
-            class="bg-muted-surface text-foreground max-w-4/5 rounded-md px-3.5 py-2 text-sm"
+            class="bg-dark-surface text-foreground max-w-4/5 rounded-md px-3.5 py-2 text-sm"
           >
             How did last week compare to the week before?
           </p>
@@ -64,7 +64,7 @@ const rows = [
 
       <div class="flex justify-end">
         <p
-          class="bg-muted-surface text-foreground motion-safe:animate-widget-rise max-w-4/5 rounded-md px-3.5 py-2 text-sm"
+          class="bg-dark-surface text-foreground motion-safe:animate-widget-rise max-w-4/5 rounded-md px-3.5 py-2 text-sm"
         >
           Which pages get the most visitors?
         </p>
@@ -101,7 +101,7 @@ const rows = [
             class="text-muted-foreground motion-safe:animate-widget-rise"
             style="animation-delay: 850ms"
           >
-            <tr class="border-border/60 border-b">
+            <tr class="border-border border-b">
               <th class="py-1.5 pr-3 text-left font-medium">Page</th>
               <th class="px-3 py-1.5 text-right font-medium">Visitors</th>
               <th class="py-1.5 pl-3 text-right font-medium">Revenue</th>
@@ -111,7 +111,7 @@ const rows = [
             {
               rows.map((row, i) => (
                 <tr
-                  class="border-border/60 motion-safe:animate-widget-rise border-b last:border-0"
+                  class="border-border motion-safe:animate-widget-rise border-b last:border-0"
                   style={`animation-delay: ${950 + i * 90}ms`}
                 >
                   <td class="truncate py-1.5 pr-3">{row.page}</td>

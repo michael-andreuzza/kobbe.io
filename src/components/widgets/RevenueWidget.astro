@@ -43,14 +43,14 @@ const coverage = [
 
 <div
   class:list={[
-    "bg-muted-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    "bg-dark-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
     heroWidgetHeight,
     className,
   ]}
   role="img"
   aria-label="The Kobbe revenue page: gross, refunds, net and attributed revenue, revenue by product, and attribution coverage"
 >
-  <div class="border-border/60 flex items-center justify-between gap-4 border-b px-5 py-3.5">
+  <div class="border-border flex items-center justify-between gap-4 border-b px-5 py-3.5">
     <div class="flex min-w-0 items-center gap-2">
       <span class="text-muted-foreground hidden sm:inline">Kobbe</span>
       <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={2} className="text-muted-foreground hidden sm:block" aria-hidden="true" />
@@ -80,7 +80,7 @@ const coverage = [
             <li
               class:list={[
                 "flex flex-col gap-1.5 px-3 motion-safe:animate-widget-rise",
-                i % 6 !== 0 ? "lg:border-border/60 lg:border-l" : "",
+                i % 6 !== 0 ? "lg:border-border lg:border-l" : "",
               ]}
               style={`animation-delay: ${i * 60}ms`}
             >
@@ -96,15 +96,15 @@ const coverage = [
         }
       </ul>
 
-      <section class="bg-background border-border/60 flex flex-col rounded-lg border motion-safe:animate-widget-rise" style="animation-delay: 400ms">
-        <div class="border-border/60 flex items-center justify-between border-b px-4 py-3">
+      <section class="bg-background border-border flex flex-col rounded-lg border motion-safe:animate-widget-rise" style="animation-delay: 400ms">
+        <div class="border-border flex items-center justify-between border-b px-4 py-3">
           <span class="text-foreground text-sm font-medium">Revenue by product</span>
           <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
         </div>
         <div class="p-2 pt-3">
           <table class="w-full tabular-nums">
             <thead class="text-muted-foreground">
-              <tr class="border-border/60 border-b">
+              <tr class="border-border border-b">
                 <th class="px-3 py-2 text-left font-normal">Product</th>
                 <th class="hidden px-3 py-2 text-left font-normal sm:table-cell">Type</th>
                 <th class="hidden px-3 py-2 text-right font-normal md:table-cell">Orders</th>
@@ -116,7 +116,7 @@ const coverage = [
             <tbody>
               {
                 products.map((product, i) => (
-                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface" : ""]}>
+                  <tr class:list={[i % 2 === 1 ? "bg-dark-surface" : ""]}>
                     <td class="text-foreground rounded-l-md px-3 py-2 font-medium">{product.name}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 sm:table-cell">{product.type}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 text-right md:table-cell">{product.orders}</td>
@@ -131,15 +131,15 @@ const coverage = [
         </div>
       </section>
 
-      <section class="bg-background border-border/60 hidden flex-col rounded-lg border opacity-50 sm:flex">
-        <div class="border-border/60 flex items-center justify-between border-b px-4 py-3">
+      <section class="bg-background border-border hidden flex-col rounded-lg border opacity-50 sm:flex">
+        <div class="border-border flex items-center justify-between border-b px-4 py-3">
           <span class="text-foreground text-sm font-medium">Attribution coverage</span>
           <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
         </div>
         <div class="p-2 pt-3">
           <table class="w-full tabular-nums">
             <thead class="text-muted-foreground">
-              <tr class="border-border/60 border-b">
+              <tr class="border-border border-b">
                 <th class="px-3 py-2 text-left font-normal">Outcome</th>
                 <th class="hidden px-3 py-2 text-right font-normal sm:table-cell">Orders</th>
                 <th class="px-3 py-2 text-right font-normal">Revenue</th>
@@ -149,7 +149,7 @@ const coverage = [
             <tbody>
               {
                 coverage.map((row, i) => (
-                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface" : ""]}>
+                  <tr class:list={[i % 2 === 1 ? "bg-dark-surface" : ""]}>
                     <td class="text-foreground rounded-l-md px-3 py-2">{row.outcome}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 text-right sm:table-cell">{row.orders}</td>
                     <td class="text-foreground px-3 py-2 text-right font-medium max-md:rounded-r-md">{row.revenue}</td>
