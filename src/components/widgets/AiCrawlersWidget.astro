@@ -14,9 +14,9 @@ interface Props {
 const { class: className = "" } = Astro.props;
 
 const totals = [
-  { label: "Crawler visits", value: "4,812", hint: "All AI tools" },
-  { label: "User requests", value: "1,306", hint: "Someone asked an AI about your page" },
-  { label: "AI tools", value: "9", hint: "Different crawlers seen" },
+  { label: "Crawler visits", value: "4,817", hint: "All AI tools" },
+  { label: "User requests", value: "1,402", hint: "Someone asked an AI about your page" },
+  { label: "AI tools", value: "11", hint: "Different crawlers seen" },
   { label: "Pages", value: "64", hint: "Pages read by AI tools" },
 ];
 
@@ -28,6 +28,10 @@ const crawlers = [
   { name: "OAI-SearchBot", purpose: "AI search", value: 402 },
   { name: "Claude-User", purpose: "User request", value: 311 },
   { name: "Perplexity-User", purpose: "User request", value: 183 },
+  { name: "Amazonbot", purpose: "AI search", value: 142 },
+  { name: "Meta-ExternalAgent", purpose: "Model training", value: 128 },
+  { name: "Gemini Deep Research", purpose: "User request", value: 96 },
+  { name: "DuckAssistBot", purpose: "AI search", value: 61 },
 ];
 
 const pages = [
@@ -38,6 +42,10 @@ const pages = [
   { label: "/compare", value: 352 },
   { label: "/changelog", value: 248 },
   { label: "/integrations", value: 190 },
+  { label: "/features", value: 164 },
+  { label: "/docs/install", value: 133 },
+  { label: "/about", value: 97 },
+  { label: "/blog/privacy-analytics", value: 72 },
 ];
 
 const pageMax = Math.max(...pages.map((row) => row.value));
@@ -50,7 +58,7 @@ const pageMax = Math.max(...pages.map((row) => row.value));
     className,
   ]}
   role="img"
-  aria-label="The Kobbe AI crawlers page: 4,812 crawler visits, 1,306 of them user requests, with each AI tool, its purpose, and the pages they read most"
+  aria-label="The Kobbe AI crawlers page: 4,817 crawler visits, 1,402 of them user requests, with each AI tool, its purpose, and the pages they read most"
 >
   <div class="grid shrink-0 grid-cols-2 gap-2 p-2 pb-0 lg:grid-cols-4">
     {

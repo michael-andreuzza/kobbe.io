@@ -8,7 +8,7 @@
  *
  * Light-only site. Pages can opt into a tinted theme with
  * `data-theme` on <html>: it swaps the neutral tokens for a hue (light:
- * stone, sand; dark: onyx, bark, basalt, mulberry, army, and more), so components need
+ * white, stone, sand; dark: onyx, bark, basalt, mulberry, army, and more), so components need
  * no changes. Dark themes also flip
  * the grain so it reads on a dark page.
  * Code blocks read the palette from code.css.
@@ -38,6 +38,15 @@
   --color-chart-performance: oklch(0.748 0.161 56.883);
   --color-chart-performance-strong: oklch(0.56 0.14 52);
   --color-chart-performance-soft: oklch(0.84 0.09 62);
+}
+
+[data-theme="white"] {
+  --color-background: oklch(1 0 0);
+  --color-muted-surface: oklch(0.97 0 0);
+  --color-dark-surface: oklch(0.945 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
 }
 
 [data-theme="stone"] {
