@@ -61,7 +61,8 @@ export function OpenSourceApplyForm() {
     try {
       const response = await fetch(APPLY_URL, {
         method: "POST",
-        body: new FormData(event.currentTarget),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))),
       });
       const body = (await response.json().catch(() => null)) as {
         error?: string;
