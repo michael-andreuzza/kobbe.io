@@ -1,8 +1,8 @@
 ---
 /**
- * Pricing breakdown, shown under the plan cards: a hairline table with every tier, monthly and yearly
- * prices side by side (each row starts the trial on that tier), and the
- * features every plan includes.
+ * Pricing breakdown, shown under the plan cards: the features every plan
+ * includes, then a hairline table with every tier, monthly and yearly
+ * prices side by side (each row starts the trial on that tier).
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -21,7 +21,26 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 ---
 
 <div class="space-y-8">
-    <div class="text-sm">
+    <div>
+      <Text tag="h3" variant="textBase" class="font-medium">
+        What every plan includes
+      </Text>
+      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
+        No add-ons, and nothing held back to tempt you upward.
+      </Text>
+      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" role="list">
+        {
+          simplifiedPricingFeatures.map((feature) => (
+            <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+              {feature}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+
+    <div class="border-border border-t pt-6 text-sm">
       <div class="text-muted-foreground grid grid-cols-12 gap-4 pb-2.5">
         <span class="col-span-4 sm:col-span-3">Events<span class="hidden sm:inline"> per month</span></span>
         <span class="col-span-4 text-right sm:col-span-3">Monthly</span>
@@ -64,23 +83,5 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
       <p class="text-muted-foreground mt-3 text-xs">
         Prices in USD, plus local taxes.<span class="sm:hidden"> Yearly is billed once a year, {yearlyBillingSavingsLabel}.</span> Change plans or cancel anytime.
       </p>
-    </div>
-
-    <div class="border-border border-t pt-6">
-      <Text tag="h3" variant="textBase" class="font-medium">
-        What every plan includes
-      </Text>
-      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-        No add-ons, and nothing held back to tempt you upward.
-      </Text>
-      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" role="list">
-        {
-          simplifiedPricingFeatures.map((feature) => (
-            <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
-              {feature}
-            </li>
-          ))
-        }
-      </ul>
     </div>
 </div>
