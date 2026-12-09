@@ -36,12 +36,12 @@ data-token="YOUR_SITE_TOKEN"
 
 ### Custom collect endpoint
 
-Override the full collect API URL. By default, the tracker posts to `/api/collect` on the same origin as `tracker.js`.
+Override the full collect API URL. By default, the tracker posts to `/api/e` on the same origin as `tracker.js`. `/api/collect` still works, but common ad blocker lists block it, so point proxies at `/api/e`.
 
 For a managed first-party hostname from Kobbe (`yoursite-collect.kobbe.io` or your own CNAME), enable **First-party collect** in site settings instead of hand-writing `data-endpoint`. See [First-party collect](/docs/first-party-collect).
 
 ```html
-data-endpoint="https://my-worker.example.com/api/collect"
+data-endpoint="https://my-worker.example.com/api/e"
 ```
 
 ### Hash-based routes
@@ -113,7 +113,7 @@ data-analytics-debug="true"
 <script
   defer
   data-token="YOUR_SITE_TOKEN"
-  data-endpoint="https://my-worker.example.com/api/collect"
+  data-endpoint="https://my-worker.example.com/api/e"
   data-allowed-hostnames="app.example.com,shop.example.net"
   src="https://app.kobbe.io/tracker.full.js"
 ></script>

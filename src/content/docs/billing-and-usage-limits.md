@@ -57,4 +57,4 @@ If numbers look lower than expected, check:
 2. Visit filters.
 3. Browser opt-out via `localStorage.kobbe_ignore`.
 4. Token validity in the install snippet.
-5. Network responses from `/api/collect`.
+5. Network responses from `/api/e` (or `/api/collect` on older custom setups).
