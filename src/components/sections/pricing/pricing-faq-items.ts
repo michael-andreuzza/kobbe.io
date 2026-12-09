@@ -26,8 +26,8 @@ export const pricingFaqItems = [
       "When a workspace reaches its monthly cap, Kobbe stops ingesting new analytics events until the next monthly reset or you move to a higher tier.",
   },
   {
-    id: "over-25m",
-    question: "What happens if I need more than 25 million monthly events?",
+    id: "over-10m",
+    question: "What happens if I need more than 10 million monthly events?",
     answer:
       "Contact support@kobbe.io. Billing stays in Polar. We can help you choose the right published tier or discuss options if you are above the listed volumes.",
   },
