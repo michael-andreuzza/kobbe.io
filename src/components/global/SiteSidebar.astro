@@ -66,7 +66,7 @@ const isActive = (href: string) =>
 
 <div class="hidden lg:block" data-sidebar>
   <aside
-    class="border-border fixed inset-y-0 left-0 z-50 flex w-80 flex-col border-r px-6 py-6"
+    class="fixed inset-y-0 left-0 z-50 flex w-56 flex-col px-6 py-6"
   >
     <a
       href="/"
@@ -130,7 +130,7 @@ const isActive = (href: string) =>
       />
       <Button
         href={APP_SIGNUP_URL}
-        label="Start free for 30 days"
+        label="Start for free"
         variant="solid"
         block
         arrow
@@ -143,7 +143,7 @@ const isActive = (href: string) =>
 
   <div
     id="sidebar-panel-features"
-    class="bg-background border-border fixed inset-y-0 left-80 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
+    class="bg-background border-border fixed inset-y-0 left-56 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
     data-panel="features"
   >
     <a
@@ -179,7 +179,7 @@ const isActive = (href: string) =>
 
   <div
     id="sidebar-panel-use-cases"
-    class="bg-background border-border fixed inset-y-0 left-80 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
+    class="bg-background border-border fixed inset-y-0 left-56 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
     data-panel="use-cases"
   >
     <p class="text-foreground border-border border-b pb-2.5 text-sm font-medium">
@@ -207,7 +207,7 @@ const isActive = (href: string) =>
     panels.map((panel) => (
       <div
         id={`sidebar-panel-${panel.id}`}
-        class="bg-background border-border fixed inset-y-0 left-80 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
+        class="bg-background border-border fixed inset-y-0 left-56 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
         data-panel={panel.id}
       >
         <div
