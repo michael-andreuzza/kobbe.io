@@ -38,21 +38,6 @@ interface Props {
   shell?: "header" | "sidebar";
   /** Docs groups that replace the site rows in the sidebar and mobile menu. */
   docsNav?: { category: string; items: DocsNavLink[] }[];
-  /** Page tint from colors.css. White when unset. */
-  theme?:
-    | "white"
-    | "stone"
-    | "sand"
-    | "onyx"
-    | "bark"
-    | "basalt"
-    | "mulberry"
-    | "army"
-    | "harbor"
-    | "ink"
-    | "forest"
-    | "graphite"
-    | "teal";
 }
 
 const {
@@ -73,7 +58,6 @@ const {
   nav = true,
   footer = true,
   shell = "sidebar",
-  theme = "white",
   docsNav,
 } = Astro.props;
 
@@ -81,7 +65,7 @@ const sidebar = shell === "sidebar" && nav === true;
 const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 ---
 
-<html lang="en" data-theme={theme}>
+<html lang="en">
   <head>
     <SiteSeo
       title={title}
@@ -197,16 +181,6 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
         Inline scripts re-initialize on the astro:page-load event. */
     }
     <ClientRouter />
-    {
-      import.meta.env.DEV && (
-        <script is:inline>
-          (function () {
-            var theme = new URLSearchParams(location.search).get("theme");
-            if (theme) document.documentElement.dataset.theme = theme;
-          })();
-        </script>
-      )
-    }
     <script>
       import Lenis from "lenis";
       import "lenis/dist/lenis.css";

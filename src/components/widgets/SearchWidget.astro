@@ -79,7 +79,7 @@ const cards: Card[] = [
       { label: "login", value: 1149 },
       { label: "share", value: 875 },
     ],
-    class: "hidden opacity-50 sm:flex",
+    class: "hidden sm:flex",
     delay: 150,
   },
   {
@@ -106,7 +106,7 @@ const cards: Card[] = [
 
 <div
   class:list={[
-    "bg-dark-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
     heroWidgetHeight,
     className,
   ]}
@@ -118,7 +118,7 @@ const cards: Card[] = [
       peeking.map((card) => (
         <section
           class:list={[
-            "bg-background border-border flex min-w-0 flex-1 flex-col rounded-b-lg border border-t-0 opacity-50",
+            "bg-card border-border flex min-w-0 flex-1 flex-col rounded-b-lg border border-t-0",
             card.class,
           ]}
         >
@@ -150,7 +150,7 @@ const cards: Card[] = [
         const max = Math.max(...card.rows.map((row) => row.value));
         return (
           <section
-            class:list={["bg-background border-border min-w-0 flex-col rounded-lg border", card.class ?? "flex"]}
+            class:list={["bg-card border-border min-w-0 flex-col rounded-lg border", card.class ?? "flex"]}
           >
             <div class="border-border flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
               <div class="flex min-w-0 flex-col gap-1">

@@ -1,5 +1,4 @@
-/* Elevation tokens + Tailwind shadow-* theme bridge. Dark page themes in
-   colors.css override --ring-highlight and --shadow-ink. */
+/* Elevation tokens + Tailwind shadow-* theme bridge. */
 
 @theme inline {
   --shadow-2xs: var(--shadow-elevation-2xs);
