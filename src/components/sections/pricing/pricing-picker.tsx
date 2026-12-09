@@ -27,7 +27,7 @@ export function PricingPicker() {
   const tier = pricingTiers[index];
 
   return (
-    <div className="bg-background shadow-panel-lifted grid overflow-hidden rounded-lg md:grid-cols-5">
+    <div className="bg-background shadow-panel-lifted col-span-full grid overflow-hidden rounded-lg md:grid-cols-5">
       <div className="p-5 sm:p-6 md:col-span-3">
         <label htmlFor="pricing-events" className="text-muted-foreground text-sm">
           How many events do you track a month?
