@@ -8,6 +8,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { LandingFaq } from "@/components/landing/landing-faq";
+import { LinkBackSnippet } from "@/components/sections/link-back-snippet";
 import { OpenSourceApplyForm } from "@/components/sections/open-source-apply-form";
 
 const groups = [
@@ -22,6 +23,21 @@ const groups = [
       "A public, maintained repository",
       "A link to kobbe.io in your README, footer, or docs",
     ],
+  },
+];
+
+const steps = [
+  {
+    title: "Apply",
+    description: "Sign up with your project's site, then send the form above.",
+  },
+  {
+    title: "We check the repo",
+    description: "We look at the license and recent activity by hand, and reply within a few days.",
+  },
+  {
+    title: "The free plan switches on",
+    description: "Your workspace moves to the open source plan. Paste this line in your README, docs, or footer and you're done.",
   },
 ];
 
@@ -108,6 +124,35 @@ const faq = [
         }
       </div>
       <OpenSourceApplyForm client:visible />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection
+      heading="How it works"
+      lead="Three steps, a few days."
+      title="We review every project by hand and reply either way."
+    >
+      <ol class="space-y-6" role="list">
+        {
+          steps.map((step, index) => (
+            <li class="space-y-1">
+              <Text tag="h3" variant="textBase" class="text-foreground font-medium">
+                <span class="text-muted-foreground tabular-nums">{index + 1}. </span>
+                {step.title}
+              </Text>
+              <Text tag="p" variant="textSM" class="text-muted-foreground text-pretty">
+                {step.description}
+              </Text>
+              {index === steps.length - 1 && (
+                <div class="pt-3">
+                  <LinkBackSnippet client:visible />
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
     </RuleSection>
   </section>
 
