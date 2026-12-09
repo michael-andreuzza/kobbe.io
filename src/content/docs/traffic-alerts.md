@@ -40,7 +40,7 @@ When traffic looks normal but signups or orders stop, the cause is usually a bro
 
 ## Availability
 
-Traffic alerts are included on Starter plans and higher on the [pricing section](/#pricing). They are opt-in per site. You can disable them any time from site settings.
+Traffic alerts are included on Starter plans and higher on the [pricing page](/pricing). They are opt-in per site. You can disable them any time from site settings.
 
 ## Related docs
 

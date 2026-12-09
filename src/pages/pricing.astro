@@ -1,0 +1,25 @@
+---
+/**
+ * Pricing page: the tier table with what every plan includes, then the
+ * billing questions.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Pricing from "@/components/landing/Pricing.astro";
+import { LandingFaq } from "@/components/landing/landing-faq";
+import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items";
+---
+
+<BaseLayout
+  title="Pricing: Kobbe"
+  description="Every Kobbe plan has every feature. Pick a monthly event volume from 100K to 10M, start free with no credit card, and change or cancel anytime."
+  jsonLdBreadcrumbs={[{ name: "Pricing", item: "/pricing" }]}
+>
+  <Pricing headingTag="h1" />
+
+  <section>
+    <RuleSection heading="Billing questions">
+      <LandingFaq slot="full" items={pricingFaqItems} className="border-border col-span-full border-t" client:visible />
+    </RuleSection>
+  </section>
+</BaseLayout>

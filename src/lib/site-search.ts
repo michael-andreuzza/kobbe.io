@@ -23,7 +23,7 @@ const SITE_MARKETING_ITEMS: DocsSearchItem[] = [
     title: "Pricing",
     description: "Compare plans, trials, and billing options for Kobbe.",
     category: "Site",
-    href: "/#pricing",
+    href: "/pricing",
   },
   {
     id: "faq",

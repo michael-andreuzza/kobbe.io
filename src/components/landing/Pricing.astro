@@ -20,12 +20,18 @@ import {
   yearlyBillingSavingsLabel,
 } from "@/components/sections/pricing/pricing-tiers";
 
+interface Props {
+  /** "h1" when pricing is the page, not a homepage section. */
+  headingTag?: "h1" | "h2";
+}
+
+const { headingTag = "h2" } = Astro.props;
 const appBaseUrl = "https://app.kobbe.io";
 const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 ---
 
 <section id="pricing">
-  <RuleSection heading="Pay more only when you are doing well">
+  <RuleSection heading="Pay more only when you are doing well" headingTag={headingTag}>
     <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
       Every plan has the same features. Move up a plan when your traffic
       grows, and back down any time it doesn't.
