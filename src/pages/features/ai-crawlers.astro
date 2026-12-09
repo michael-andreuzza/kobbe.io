@@ -1,0 +1,107 @@
+---
+/**
+ * Feature page for AI crawler visits on the 12 column grid: the coded AI
+ * crawlers page below the hero, three line illustrations for what it shows,
+ * then the supported crawlers and setup options. Every claim maps to
+ * /docs/ai-crawlers.
+ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import AskLines from "@/components/illustrations/AskLines.astro";
+import AutomationLines from "@/components/illustrations/AutomationLines.astro";
+import SplitLines from "@/components/illustrations/SplitLines.astro";
+import AiCrawlersWidget from "@/components/widgets/AiCrawlersWidget.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+
+const features = [
+  {
+    lead: "Training, search, or a question",
+    body: "Each crawler is labeled with what it's for: training models, building AI search results, or answering someone right now.",
+    illustration: SplitLines,
+  },
+  {
+    lead: "Someone asked about you",
+    body: "User requests count the times an AI opened your page to answer a question. The closest thing to a recommendation.",
+    illustration: AskLines,
+  },
+  {
+    lead: "Only crawlers are sent",
+    body: "The snippet checks each request on your server and reports AI crawlers only, in the background. Your pages never wait.",
+    illustration: AutomationLines,
+  },
+];
+
+const supported = [
+  {
+    title: "OpenAI",
+    description: "GPTBot, OAI-SearchBot, and ChatGPT-User.",
+  },
+  {
+    title: "Anthropic",
+    description: "ClaudeBot, Claude-SearchBot, and Claude-User.",
+  },
+  {
+    title: "Perplexity",
+    description: "PerplexityBot and Perplexity-User.",
+  },
+  {
+    title: "Google, Meta, and Mistral",
+    description: "Gemini Deep Research, Meta's crawlers, and MistralAI-User.",
+  },
+  {
+    title: "And more",
+    description: "Amazonbot, DuckAssistBot, Bytespider, CCBot, Cohere, You.com, and others.",
+  },
+  {
+    title: "Free of quota",
+    description: "Crawler visits never count toward your monthly events.",
+  },
+];
+---
+
+<BaseLayout
+  title="AI crawler analytics: see how ChatGPT, Claude, and Perplexity read your site"
+  description="See how often ChatGPT, Claude, Perplexity, and other AI tools read your pages, why they visit, and which pages they read most. Crawler visits don't count toward your usage."
+  jsonLdBreadcrumbs={[
+    { name: "Features", item: "/features" },
+    { name: "AI crawlers", item: "/features/ai-crawlers" },
+  ]}
+>
+  <section>
+    <RuleSection
+      heading="See how AI tools read your site"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <AiCrawlersWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        More people find products by asking an AI. AI tools never run tracking scripts, so most analytics can't see them. Add a small snippet to your server, and Kobbe shows which AI tools read your pages, why, and which pages they read most.
+      </Text>
+      <ArrowLink label="Set up AI crawlers" href="/docs/ai-crawlers" class="self-start" />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="More than a bot count">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Visitors who click through from ChatGPT or Perplexity already show up
+        in Sources. This shows what happens before that: the AI reading you.
+      </Text>
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="The crawlers Kobbe recognizes">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Copy-paste snippets for Next.js, Cloudflare Workers, and Express, with
+        your token filled in, in Site settings → Integrations → AI crawlers.
+      </Text>
+      <TextGrid slot="full" items={supported} />
+    </RuleSection>
+  </section>
+</BaseLayout>

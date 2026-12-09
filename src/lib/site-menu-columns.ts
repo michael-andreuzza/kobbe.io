@@ -75,6 +75,11 @@ export const siteFeaturePages = [
     description: "Search queries beside your traffic.",
   },
   {
+    href: "/features/ai-crawlers",
+    label: "AI crawlers",
+    description: "How ChatGPT, Claude, and Perplexity read your site.",
+  },
+  {
     href: "/features/import",
     label: "Data import",
     description: "Your history from Google Analytics and 12 more.",

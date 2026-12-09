@@ -26,13 +26,13 @@ Optional [first-party collect](/docs/first-party-collect) serves the tracker and
 
 ### Connected insights
 
-Optional Web Vitals and Search Console data help you review slow pages, browsers, devices, organic queries, landing pages, clicks, impressions, and rankings next to your analytics. AI traffic referrals are shown alongside other sources.
+Optional Web Vitals and Search Console data help you review slow pages, browsers, devices, organic queries, landing pages, clicks, impressions, and rankings next to your analytics. AI traffic referrals are shown alongside other sources, and [AI crawler visits](/docs/ai-crawlers) show how ChatGPT, Claude, Perplexity, and other AI tools read your pages.
 
 ### Sharing and exports
 
 Create read-only dashboards for clients or teammates, invite team viewers without giving them workspace settings access, and export site analytics as CSV when you need reports or backups.
 
-[Monthly reports](/docs/monthly-reports) and [traffic alerts](/docs/traffic-alerts) can be enabled per site when you want opt-in email summaries, or a heads-up when traffic spikes or drops, the tracker goes quiet, or conversions and sales stop.
+[Monthly reports](/docs/monthly-reports) and [traffic alerts](/docs/traffic-alerts) can be enabled per site when you want opt-in email summaries, or a heads-up when traffic spikes or drops, the tracker goes quiet, or conversions and sales stop. Connect [GitHub deploy notes](/docs/deploy-notes) to mark every release on your traffic chart.
 
 ### CLI, Raycast, and AI agents
 

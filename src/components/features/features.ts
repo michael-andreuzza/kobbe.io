@@ -192,6 +192,12 @@ export const featureGroups: FeatureGroup[] = [
         href: "/features/search-console",
       },
       {
+        title: "AI crawler visits",
+        description:
+          "See how often ChatGPT, Claude, and Perplexity read your pages, why they visit, and which pages they read most.",
+        href: "/features/ai-crawlers",
+      },
+      {
         title: "404 tracking",
         description:
           "Broken links surface in your dashboard with the page that sent people there.",
@@ -259,6 +265,12 @@ export const featureGroups: FeatureGroup[] = [
         description:
           "An email when traffic spikes or drops, your tracker goes quiet, or sales stop, with the sources behind the change.",
         href: "/docs/traffic-alerts",
+      },
+      {
+        title: "GitHub deploy notes",
+        description:
+          "Every push to your main branch adds a note to your traffic chart, so you can see what shipped when numbers move.",
+        href: "/docs/deploy-notes",
       },
       {
         title: "Monthly reports",

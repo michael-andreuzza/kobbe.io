@@ -205,6 +205,12 @@ export const siteNavLinks: MegaMenuLink[] = [
     description: "Real-user performance by page, device, and country.",
   },
   {
+    id: "ai-crawlers",
+    href: "/docs/ai-crawlers",
+    label: "AI crawlers",
+    description: "See how AI tools read your pages.",
+  },
+  {
     id: "traffic-alerts",
     href: "/docs/traffic-alerts",
     label: "Traffic alerts",

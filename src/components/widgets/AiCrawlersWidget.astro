@@ -1,0 +1,128 @@
+---
+/**
+ * The AI crawlers page for the feature hero: the four totals on top, then the
+ * AI tools table with each crawler's purpose beside the pages they read most.
+ */
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { heroWidgetHeight } from "@/components/widgets/hero";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const totals = [
+  { label: "Crawler visits", value: "4,812", hint: "All AI tools" },
+  { label: "User requests", value: "1,306", hint: "Someone asked an AI about your page" },
+  { label: "AI tools", value: "9", hint: "Different crawlers seen" },
+  { label: "Pages", value: "64", hint: "Pages read by AI tools" },
+];
+
+const crawlers = [
+  { name: "GPTBot", purpose: "Model training", value: 1420 },
+  { name: "ChatGPT-User", purpose: "User request", value: 812 },
+  { name: "ClaudeBot", purpose: "Model training", value: 744 },
+  { name: "PerplexityBot", purpose: "AI search", value: 518 },
+  { name: "OAI-SearchBot", purpose: "AI search", value: 402 },
+  { name: "Claude-User", purpose: "User request", value: 311 },
+  { name: "Perplexity-User", purpose: "User request", value: 183 },
+];
+
+const pages = [
+  { label: "/pricing", value: 1184 },
+  { label: "/", value: 902 },
+  { label: "/docs/getting-started", value: 611 },
+  { label: "/blog/launch-week", value: 437 },
+  { label: "/compare", value: 352 },
+  { label: "/changelog", value: 248 },
+  { label: "/integrations", value: 190 },
+];
+
+const pageMax = Math.max(...pages.map((row) => row.value));
+---
+
+<div
+  class:list={[
+    "bg-dark-surface shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
+    heroWidgetHeight,
+    className,
+  ]}
+  role="img"
+  aria-label="The Kobbe AI crawlers page: 4,812 crawler visits, 1,306 of them user requests, with each AI tool, its purpose, and the pages they read most"
+>
+  <div class="grid shrink-0 grid-cols-2 gap-2 p-2 pb-0 lg:grid-cols-4">
+    {
+      totals.map((tile) => (
+        <div class="flex min-w-0 flex-col gap-1 px-3 py-2.5">
+          <span class="text-muted-foreground truncate font-medium">{tile.label}</span>
+          <span class="text-foreground text-base font-medium tabular-nums">{tile.value}</span>
+          <span class="text-muted-foreground hidden truncate sm:block">{tile.hint}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="grid min-h-0 flex-1 grid-cols-1 content-start gap-2 overflow-hidden p-2 mask-b-from-80% sm:grid-cols-2">
+    <section class="bg-background border-border flex min-w-0 flex-col rounded-lg border">
+      <div class="border-border flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <span class="text-foreground text-sm font-medium">AI tools</span>
+          <span class="text-muted-foreground truncate">Last 30 days</span>
+        </div>
+        <span class="text-muted-foreground shrink-0 pt-0.5">
+          <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} aria-hidden="true" />
+        </span>
+      </div>
+      <table class="w-full table-fixed">
+        <thead>
+          <tr class="text-muted-foreground border-border border-b text-left">
+            <th class="px-4 py-2 font-medium">Crawler</th>
+            <th class="hidden px-2 py-2 font-medium lg:table-cell">Purpose</th>
+            <th class="w-16 px-4 py-2 text-right font-medium">Visits</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            crawlers.map((row) => (
+              <tr>
+                <td class="text-foreground truncate px-4 py-2">{row.name}</td>
+                <td class="text-muted-foreground hidden truncate px-2 py-2 lg:table-cell">{row.purpose}</td>
+                <td class="text-muted-foreground px-4 py-2 text-right tabular-nums">
+                  {row.value.toLocaleString("en-US")}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bg-background border-border hidden min-w-0 flex-col rounded-lg border sm:flex">
+      <div class="border-border flex items-start justify-between gap-4 border-b px-4 pt-3.5 pb-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <span class="text-foreground text-sm font-medium">Pages</span>
+          <span class="text-muted-foreground truncate">Most read by AI tools</span>
+        </div>
+      </div>
+      <ul class="flex flex-col p-3">
+        {
+          pages.map((row, i) => (
+            <li class="relative">
+              <span
+                class="bg-dark-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
+                style={`animation-delay: ${300 + i * 70}ms; width: ${Math.max((row.value / pageMax) * 60, 14)}%`}
+                aria-hidden="true"
+              />
+              <span class="relative flex items-center justify-between gap-3 px-2 py-2">
+                <span class="text-foreground min-w-0 truncate">{row.label}</span>
+                <span class="text-muted-foreground shrink-0 tabular-nums">{row.value.toLocaleString("en-US")}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</div>
