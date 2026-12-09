@@ -22,6 +22,8 @@ Kobbe checks every hour and compares what is happening now with the same time in
 | **Conversions stopped** | No events for an enabled [conversion](/docs/conversions) for at least 3 hours, when the same hours usually bring at least 8, while traffic is at least 60% of normal. |
 | **Sales stopped** | The same check as conversions, for paid orders from your connected [payment provider](/docs/revenue-attribution). |
 
+Alerts also appear in the **Alerts** tab of the **News** menu on Your sites, so you can catch up without checking your inbox.
+
 Low-volume changes are ignored to reduce noise. Spike and drop alerts are sent at most once a day each. Tracker, conversion, and sales alerts are sent once per outage and reset when events arrive again.
 
 ## Where the change came from

@@ -18,6 +18,8 @@ For framework and builder-specific steps, see [Installation guides](/docs/instal
 
 The token stays visible there, so you can come back for it any time. Rotate it from the same tab only if you want a new one; the old snippet stops working until you update it.
 
+Already have a site set up the way you like? Pick it under **Copy settings from** when you create the new one, then tick what to bring over: tracking options, exclusions, goals, funnels, page groups, saved views, email reports and alerts, and revenue attribution. Only ticked settings are copied. Allowed hostnames, the sale ping URL, your data, and the token are never copied.
+
 ## 2. Add the tracker script
 
 The Install section gives you a Minimal snippet (token only) or an Explicit snippet with `data-*` attributes. Use [Tracking options](/docs/tracking-options) when you prefer dashboard On / Off toggles instead of editing HTML.
