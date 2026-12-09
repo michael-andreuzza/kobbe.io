@@ -1,47 +1,26 @@
 ---
 /**
- * Free plan for open source projects: what they get, who qualifies, and the
- * application form, which the app emails to Kobbe for a manual review.
+ * Free plan for open source projects: the heading, then one split row with
+ * what you get and who qualifies on the left and the application form on the
+ * right. The app emails each application to Kobbe for a manual review.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import TextGrid from "@/components/sections/TextGrid.astro";
 import { OpenSourceApplyForm } from "@/components/sections/open-source-apply-form";
 
-const perks = [
+const groups = [
   {
-    title: "Up to 1M events a month",
-    description:
-      "Enough for docs sites, demos, and project homepages with real traffic.",
+    title: "What you get",
+    items: ["Up to 1M events a month", "Every feature, no trial", "No cookies or consent banner"],
   },
   {
-    title: "Every feature",
-    description:
-      "The same product paying teams get: funnels, revenue, error tracking, AI agents, and more.",
-  },
-  {
-    title: "No cookies",
-    description:
-      "No consent banner on your docs, and nothing to explain to privacy-minded contributors.",
-  },
-];
-
-const rules = [
-  {
-    title: "An open source license",
-    description:
-      "The project uses an OSI-approved license, like MIT, Apache 2.0, or GPL.",
-  },
-  {
-    title: "A public repository",
-    description:
-      "Anyone can read the code, and the project is actively maintained.",
-  },
-  {
-    title: "A link back",
-    description:
-      "A visible link to kobbe.io in your README, website footer, or docs.",
+    title: "Who can apply",
+    items: [
+      "An OSI-approved license, like MIT or Apache 2.0",
+      "A public, maintained repository",
+      "A link to kobbe.io in your README, footer, or docs",
+    ],
   },
 ];
 ---
@@ -52,47 +31,31 @@ const rules = [
   jsonLdBreadcrumbs={[{ name: "Open source", item: "/open-source" }]}
 >
   <section>
-    <RuleSection heading="Free analytics for open source" headingTag="h1">
-      <Text
-        tag="p"
-        variant="textBase"
-        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-      >
-        Building something open source? Kobbe hosts your analytics for free, in
-        exchange for a link back.
-      </Text>
-      <TextGrid slot="full" items={perks} />
-    </RuleSection>
-  </section>
-
-  <section>
-    <RuleSection heading="Who can apply">
-      <Text
-        tag="p"
-        variant="textBase"
-        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-      >
-        Projects of any size are welcome, from a small library to a large
-        framework. Commercial products with an open core usually belong on a
-        regular plan.
-      </Text>
-      <TextGrid slot="full" items={rules} />
-    </RuleSection>
-  </section>
-
-  <section id="apply">
-    <RuleSection heading="Apply">
-      <Text
-        tag="p"
-        variant="textBase"
-        class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-      >
-        Sign up for Kobbe with the email you use below, then send this form. We
-        review every project by hand and switch your workspace to the free plan.
-      </Text>
-      <div slot="full" class="max-w-2xl">
-        <OpenSourceApplyForm client:visible />
+    <RuleSection
+      heading="Free analytics for open source"
+      headingTag="h1"
+      lead="Building something open source?"
+      title="Kobbe hosts your analytics for free, in exchange for a link back."
+    >
+      <div slot="side" class="space-y-6">
+        {
+          groups.map((group) => (
+            <div>
+              <Text tag="h2" variant="textSM" class="text-foreground font-medium">
+                {group.title}
+              </Text>
+              <ul class="mt-2 space-y-1.5" role="list">
+                {group.items.map((item) => (
+                  <li class="text-muted-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </div>
+      <OpenSourceApplyForm client:visible />
     </RuleSection>
   </section>
 </BaseLayout>

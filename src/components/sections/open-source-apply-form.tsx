@@ -43,7 +43,7 @@ const fields = [
   },
   {
     name: "email",
-    label: "Your email",
+    label: "Email on your Kobbe account",
     placeholder: "you@acme-ui.dev",
     type: "email",
     autoComplete: "email",
@@ -87,7 +87,7 @@ export function OpenSourceApplyForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="border-border border-t pt-6" role="status">
+      <div role="status">
         <p className="text-foreground text-sm font-medium">Application sent</p>
         <p className="text-muted-foreground mt-1 max-w-md text-sm text-pretty">
           Thanks. We reply to every application within a few days, from
@@ -100,7 +100,7 @@ export function OpenSourceApplyForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="border-border grid gap-4 border-t pt-6 sm:grid-cols-2"
+      className="grid gap-4 sm:grid-cols-2"
     >
       {fields.map((field) => (
         <div
