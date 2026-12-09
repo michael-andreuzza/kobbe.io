@@ -26,7 +26,7 @@ Checkout, subscriptions, receipts, and billing management run through Polar from
 
 ## Open source projects
 
-Open source projects can use Kobbe for free, with every feature and up to 1M events a month, in exchange for a link back. [Apply on the open source page](/open-source). Once approved, your workspace's billing page shows **Open source plan**.
+Open source projects can use Kobbe for free, with every feature and up to 1M events a month for the project's site, in exchange for a link back. [Apply on the open source page](/open-source). Once approved, your workspace's billing page shows **Open source plan**.
 
 ## Monthly event caps
 
