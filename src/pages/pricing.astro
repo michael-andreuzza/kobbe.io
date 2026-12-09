@@ -1,13 +1,66 @@
 ---
-/**
- * Pricing page: the tier table with what every plan includes, then the
- * billing questions.
- */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 import Pricing from "@/components/landing/Pricing.astro";
 import { LandingFaq } from "@/components/landing/landing-faq";
+import { Button } from "@/components/ui/button";
+import { PricingPicker } from "@/components/sections/pricing/pricing-picker";
 import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items";
+import {
+  PRICING_DATA_RETENTION_YEARS,
+  PRICING_MAX_SITES_PER_WORKSPACE,
+  formatPricingCurrency,
+  pricingTiers,
+  pricingTrialDays,
+} from "@/components/sections/pricing/pricing-tiers";
+import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const fromPrice = `$${formatPricingCurrency(pricingTiers[0].monthly)}`;
+
+const ways = [
+  {
+    eyebrow: "Paid plans",
+    title: "Sized to your traffic",
+    price: `From ${fromPrice}`,
+    unit: "a month",
+    body: `Pick a monthly event volume from ${pricingTiers[0].events} to ${pricingTiers.at(-1)!.events}. Start with ${pricingTrialDays} days free, no credit card.`,
+    points: [
+      "Every feature on every plan",
+      `Up to ${PRICING_MAX_SITES_PER_WORKSPACE} websites`,
+      `${PRICING_DATA_RETENTION_YEARS} years of data`,
+    ],
+    cta: { label: `Start free for ${pricingTrialDays} days`, href: APP_SIGNUP_URL, event: "Start trial" },
+  },
+  {
+    eyebrow: "Open source",
+    title: "Free for your project",
+    price: "Free",
+    unit: "up to 1M events",
+    body: "Building something open source? Kobbe is free for the project in exchange for a link back.",
+    points: ["Every feature, nothing held back", "One site per project", "Apply with a short form"],
+    cta: { label: "See the open source plan", href: "/open-source", event: undefined },
+  },
+];
+
+const promises = [
+  {
+    title: "No feature tiers",
+    body: "Revenue attribution, funnels, Ask Kobbe and the API are on every plan.",
+  },
+  {
+    title: "No overage bills",
+    body: "At your monthly cap, new events pause until the next month or until you move up. We never charge extra.",
+  },
+  {
+    title: "No card to start",
+    body: `Try any plan free for ${pricingTrialDays} days. Add billing details only when you want to keep going.`,
+  },
+  {
+    title: "No lock-in",
+    body: "Change plans or cancel anytime, and export your data whenever you like.",
+  },
+];
 ---
 
 <BaseLayout
@@ -15,7 +68,76 @@ import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items
   description="Every Kobbe plan has every feature. Pick a monthly event volume from 100K to 10M, start free with no credit card, and change or cancel anytime."
   jsonLdBreadcrumbs={[{ name: "Pricing", item: "/pricing" }]}
 >
-  <Pricing headingTag="h1" />
+  <section id="pricing">
+    <RuleSection heading="Pay more only when you are doing well" headingTag="h1">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Pick how many events you track each month. Every feature is on every
+        plan, and you can move up or down any time.
+      </Text>
+      <PricingPicker slot="full" client:load />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="Two ways to use Kobbe">
+      <div slot="full" class="grid gap-4 md:grid-cols-2">
+        {
+          ways.map((way) => (
+            <div class="bg-background shadow-panel-lifted flex flex-col rounded-lg p-5 sm:p-6">
+              <p class="text-muted-foreground text-xs">{way.eyebrow}</p>
+              <p class="text-foreground mt-1 text-base font-medium">{way.title}</p>
+              <p class="mt-5 flex items-baseline gap-2">
+                <span class="text-foreground font-display text-3xl font-medium tracking-tight">{way.price}</span>
+                <span class="text-muted-foreground text-sm">{way.unit}</span>
+              </p>
+              <p class="text-muted-foreground mt-4 max-w-sm text-sm leading-relaxed text-pretty">{way.body}</p>
+              <ul class="mt-5 space-y-2.5" role="list">
+                {way.points.map((point) => (
+                  <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-auto pt-8">
+                <Button
+                  label={way.cta.label}
+                  href={way.cta.href}
+                  variant={way.cta.event ? "solid" : "muted"}
+                  size="sm"
+                  arrow
+                  data-kobbe-event={way.cta.event}
+                  data-kobbe-event-source={way.cta.event ? "pricing-ways" : undefined}
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection
+      heading="No surprises"
+      lead="One number on the bill."
+      title="You pick the event volume, and that is the whole price."
+    >
+      <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {
+          promises.map((promise) => (
+            <div>
+              <Text tag="h3" variant="textSM" class="text-foreground font-medium">{promise.title}</Text>
+              <Text tag="p" variant="textSM" class="text-muted-foreground mt-1.5 leading-relaxed text-pretty">
+                {promise.body}
+              </Text>
+            </div>
+          ))
+        }
+      </div>
+    </RuleSection>
+  </section>
+
+  <Pricing />
 
   <section>
     <RuleSection heading="Billing questions">
