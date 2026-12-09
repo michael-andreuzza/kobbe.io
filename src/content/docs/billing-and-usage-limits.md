@@ -24,6 +24,10 @@ Yearly billing saves 2 months compared to paying monthly at every tier. Need mor
 
 Checkout, subscriptions, receipts, and billing management run through Polar from the app's billing settings. The app billing page is the source of truth for your workspace's active tier.
 
+## Open source projects
+
+Open source projects can use Kobbe for free, with every feature and up to 1M events a month, in exchange for a link back. [Apply on the open source page](/open-source). Once approved, your workspace's billing page shows **Open source plan**.
+
 ## Monthly event caps
 
 Event caps are enforced per workspace and reset monthly in UTC. When a workspace reaches its monthly cap, we email you and keep ingesting through a small grace buffer (about 10% over your quota) so a spike day is not cut off mid-flight. Past the grace buffer, Kobbe stops ingesting additional analytics events for that workspace until the next reset or plan change.
