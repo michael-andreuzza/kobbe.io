@@ -33,6 +33,8 @@ Use **Consent** or “Consent Initialization” triggers if your site requires C
 
 Use GTM preview mode, load a page, then confirm the request and Kobbe traffic.
 
+**Check my install** in Kobbe reads your page's HTML, so it can't see tags that Google Tag Manager adds later. If it reports Google Tag Manager but no Kobbe snippet, that's expected: make sure the container is published, then open your site once.
+
 ## Next steps
 
 - [Script options](/docs/script-options)

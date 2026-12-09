@@ -48,11 +48,16 @@ The default `tracker.js` is enough for pageviews and custom events. For optional
 - Return to Kobbe and check the dashboard
 - The visit should appear in real time
 
-If you do not see traffic after a minute:
+If you do not see traffic after a minute, click **Check my install**. It is on the setup screen while Kobbe waits for your first visit, and in **Site settings → Installation → Scripts**. Kobbe opens your homepage and tells you what it found:
 
-- Confirm the script is present in the page source.
-- Confirm the token matches the site you created.
-- Make sure the script is not blocked by a strict Content Security Policy.
+- **Found the Kobbe script**: the snippet is in place. Open your site in a new tab, and check that a privacy extension in your own browser is not blocking it.
+- **Different token**: the script belongs to another site. Copy this site's snippet again and replace the old one.
+- **Without its token**: the script has no `data-token`. Copy the snippet again.
+- **Not on the page**: the snippet is missing from your homepage. If you added it through Google Tag Manager or a plugin, Kobbe can't see it from outside: publish your changes, open your site once, and wait a minute.
+- **Blocked our check**: your site's bot protection turned the check away. Tracking still works, so open your site yourself.
+- **Couldn't reach** or **answered with an error**: check that the domain in **Site settings** is the one where the snippet lives.
+
+If the check finds the script and visits still don't show up, make sure a strict [Content Security Policy](/docs/content-security-policy) is not blocking it.
 
 ## 4. Track important actions
 
