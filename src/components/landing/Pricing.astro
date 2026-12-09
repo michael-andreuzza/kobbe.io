@@ -1,13 +1,12 @@
 ---
 /**
- * Pricing breakdown: a hairline table with every tier, monthly and yearly
+ * Pricing breakdown, shown under the plan cards: a hairline table with every tier, monthly and yearly
  * prices side by side (each row starts the trial on that tier), and the
  * features every plan includes.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import {
   buildSignupHref,
@@ -21,14 +20,8 @@ const appBaseUrl = "https://app.kobbe.io";
 const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
 ---
 
-<section id="plans">
-  <RuleSection heading="All event volumes">
-    <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-      Monthly and yearly prices for every volume. Pick a row to start your
-      trial on it.
-    </Text>
-
-    <div slot="full" class="text-sm">
+<div class="space-y-8">
+    <div class="text-sm">
       <div class="text-muted-foreground grid grid-cols-12 gap-4 pb-2.5">
         <span class="col-span-4 sm:col-span-3">Events<span class="hidden sm:inline"> per month</span></span>
         <span class="col-span-4 text-right sm:col-span-3">Monthly</span>
@@ -73,7 +66,7 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
       </p>
     </div>
 
-    <div slot="full" class="border-border border-t pt-6">
+    <div class="border-border border-t pt-6">
       <Text tag="h3" variant="textBase" class="font-medium">
         What every plan includes
       </Text>
@@ -90,5 +83,4 @@ const usd = (amount: number) => `$${formatPricingCurrency(amount)}`;
         }
       </ul>
     </div>
-  </RuleSection>
-</section>
+</div>
