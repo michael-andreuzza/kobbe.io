@@ -257,7 +257,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         title: "Traffic alerts",
         description:
-          "An email when traffic spikes or dips beyond your usual range.",
+          "An email when traffic spikes or drops, your tracker goes quiet, or sales stop, with the sources behind the change.",
         href: "/docs/traffic-alerts",
       },
       {

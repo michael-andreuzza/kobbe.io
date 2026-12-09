@@ -208,7 +208,7 @@ export const siteNavLinks: MegaMenuLink[] = [
     id: "traffic-alerts",
     href: "/docs/traffic-alerts",
     label: "Traffic alerts",
-    description: "Email alerts when traffic spikes or drops.",
+    description: "Email alerts for spikes, drops, and stopped sales.",
   },
   {
     id: "ask-kobbe",
