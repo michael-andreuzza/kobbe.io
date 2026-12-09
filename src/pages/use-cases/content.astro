@@ -1,0 +1,118 @@
+---
+/**
+ * Use case page for blogs and content sites: the coded Search Console card
+ * over the heading, three line illustrations for the long-tail story, then
+ * the features that matter most, each linking to its page or guide.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import SortLines from "@/components/illustrations/SortLines.astro";
+import RankLines from "@/components/illustrations/RankLines.astro";
+import AskLines from "@/components/illustrations/AskLines.astro";
+import SearchWidget from "@/components/widgets/SearchWidget.astro";
+import { Button } from "@/components/ui/button";
+import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const features = [
+  {
+    lead: "The old post that keeps selling",
+    body: "Connect your payment provider, and every post shows what it earned, not just how many people read it.",
+    illustration: SortLines,
+  },
+  {
+    lead: "Posts close to page one",
+    body: "Search Console queries sit next to your traffic, so you can spot the posts ranking just short of the first page.",
+    illustration: RankLines,
+  },
+  {
+    lead: "See what AI tools read",
+    body: "Find out which posts ChatGPT, Claude, and Perplexity read, and how often an AI opened one to answer someone.",
+    illustration: AskLines,
+  },
+];
+
+const tools = [
+  {
+    title: "Search Console",
+    description: "Queries, clicks, and rankings beside your traffic.",
+    href: "/features/search-console",
+  },
+  {
+    title: "AI crawlers",
+    description: "Which AI tools read your posts, and why.",
+    href: "/features/ai-crawlers",
+  },
+  {
+    title: "Revenue attribution",
+    description: "Sales traced back to the post that started them.",
+    href: "/features/revenue-attribution",
+  },
+  {
+    title: "Scroll tracking",
+    description: "See how many readers reach the sections that matter.",
+    href: "/docs/scroll-tracking",
+  },
+  {
+    title: "Traffic alerts",
+    description: "An email when traffic spikes or drops, or sales stop.",
+    href: "/docs/traffic-alerts",
+  },
+  {
+    title: "Data import",
+    description: "Bring your history from Google Analytics and 12 more.",
+    href: "/features/import",
+  },
+];
+---
+
+<BaseLayout
+  title="Analytics for blogs and content sites: find the posts that pay off"
+  description="See which posts bring readers, signups, and sales long after they were published, with Search Console queries and AI crawler visits beside your traffic. No cookies."
+  jsonLdBreadcrumbs={[{ name: "Content and blogs", item: "/use-cases/content" }]}
+>
+  <section>
+    <RuleSection
+      heading="Find the posts that still pay off"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <SearchWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Some posts keep bringing readers, signups, and sales years after you
+        stopped promoting them. Kobbe shows which ones, with the searches and
+        AI tools that send people their way.
+      </Text>
+      <Button
+        label="Start free for 30 days"
+        href={APP_SIGNUP_URL}
+        arrow
+        className="self-start"
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="use-case-content"
+      />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="More than pageviews">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        A popular post and a valuable post are not always the same one.
+        Kobbe helps you tell them apart.
+      </Text>
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="What writers and publishers use most">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        No cookies and no consent banner, so readers get straight to the
+        post.
+      </Text>
+      <TextGrid slot="full" items={tools} />
+    </RuleSection>
+  </section>
+</BaseLayout>

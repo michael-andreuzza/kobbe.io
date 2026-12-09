@@ -2,7 +2,7 @@
 /**
  * Mobile navigation in the sidebar language: a fixed bar with the wordmark
  * and a Menu toggle that opens the sidebar's links below it, over the page. Features,
- * Product, and Guides expand to the same rows as their desktop panels.
+ * Use cases, Product, and Guides expand to the same rows as their desktop panels.
  */
 import { Add01Icon, ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -17,7 +17,11 @@ import {
   APP_SIGNUP_URL,
 } from "@/lib/site-mega-menu";
 import type { DocsNavLink } from "@/lib/docs-navigation";
-import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
+import {
+  siteFeaturePages,
+  siteMenuColumns,
+  siteUseCasePages,
+} from "@/lib/site-menu-columns";
 
 interface Props {
   /** Docs groups that replace the site rows on docs pages. */
@@ -30,12 +34,13 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 type NavRow =
   | { label: string; href: string }
-  | { label: string; panel: "features" | "product" | "guides" };
+  | { label: string; panel: "features" | "use-cases" | "product" | "guides" };
 
 const rows: NavRow[] = [
   { label: "Home", href: "/" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Features", panel: "features" },
+  { label: "Use cases", panel: "use-cases" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
   { label: "Docs", href: "/docs" },
@@ -125,6 +130,26 @@ const headClass =
                           </a>
                           <ul>
                             {siteFeaturePages.map((page) => (
+                              <li class="border-border border-b">
+                                <a
+                                  href={page.href}
+                                  aria-current={isActive(page.href) ? "page" : undefined}
+                                  class="flex flex-col gap-0.5 py-2.5 text-sm transition-opacity hover:opacity-70"
+                                >
+                                  <span class="text-foreground font-medium">{page.label}</span>
+                                  <span class="text-muted-foreground">{page.description}</span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : row.panel === "use-cases" ? (
+                        <div>
+                          <p class="text-foreground border-border border-b pb-2.5 text-sm font-medium">
+                            Use cases
+                          </p>
+                          <ul>
+                            {siteUseCasePages.map((page) => (
                               <li class="border-border border-b">
                                 <a
                                   href={page.href}

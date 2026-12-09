@@ -1,0 +1,118 @@
+---
+/**
+ * Use case page for online stores: the coded revenue page over the heading,
+ * three line illustrations for the order-to-visit story, then the features
+ * that matter most, each linking to its page or guide.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import CheckoutLines from "@/components/illustrations/CheckoutLines.astro";
+import StepsLines from "@/components/illustrations/StepsLines.astro";
+import PingLines from "@/components/illustrations/PingLines.astro";
+import RevenueWidget from "@/components/widgets/RevenueWidget.astro";
+import { Button } from "@/components/ui/button";
+import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const features = [
+  {
+    lead: "Every order traced to its visit",
+    body: "Shopify, WooCommerce, Stripe, and more send each paid order to Kobbe, matched to the source and pages that led to it.",
+    illustration: CheckoutLines,
+  },
+  {
+    lead: "Find the leak before checkout",
+    body: "Build a funnel from product page to cart to checkout, and see the step where shoppers give up.",
+    illustration: StepsLines,
+  },
+  {
+    lead: "Hear every sale",
+    body: "Paste a Slack or Discord webhook, and each new order posts to your channel with its source when Kobbe knows it.",
+    illustration: PingLines,
+  },
+];
+
+const tools = [
+  {
+    title: "Shopify",
+    description: "Paid orders matched to visits, with the cart attribute set for you.",
+    href: "/docs/revenue-attribution-shopify",
+  },
+  {
+    title: "WooCommerce",
+    description: "WooCommerce orders tied to the visit that led to them.",
+    href: "/docs/revenue-attribution-woocommerce",
+  },
+  {
+    title: "Cookieless analytics",
+    description: "No cookies, so no consent banner between a shopper and the cart.",
+    href: "/features/cookieless-analytics",
+  },
+  {
+    title: "Funnels and goals",
+    description: "Product page, cart, checkout: see who continues and who drops off.",
+    href: "/features/funnels",
+  },
+  {
+    title: "Site search",
+    description: "What shoppers type into your store's search box.",
+    href: "/docs/site-search",
+  },
+  {
+    title: "Error tracking",
+    description: "JavaScript errors on the pages where people pay.",
+    href: "/features/error-tracking",
+  },
+];
+---
+
+<BaseLayout
+  title="E-commerce analytics: see which pages and campaigns sell"
+  description="Connect Shopify, WooCommerce, or Stripe, and Kobbe ties each order to the page, source, and campaign that brought the shopper in. No cookies, no consent banner."
+  jsonLdBreadcrumbs={[{ name: "E-commerce", item: "/use-cases/ecommerce" }]}
+>
+  <section>
+    <RuleSection
+      heading="Store analytics that count orders, not just visits"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <RevenueWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Connect your store, and Kobbe shows which pages, sources, and
+        campaigns bring in orders. No cookies, so there's no banner between
+        a shopper and the cart.
+      </Text>
+      <Button
+        label="Start free for 30 days"
+        href={APP_SIGNUP_URL}
+        arrow
+        className="self-start"
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="use-case-ecommerce"
+      />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="Know what sells, and where shoppers stop">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Traffic is easy to buy. Kobbe shows which of it turns into orders,
+        and where the rest gives up.
+      </Text>
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="What stores use most">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Setup guides for each platform, with the tracker snippet ready to
+        paste.
+      </Text>
+      <TextGrid slot="full" items={tools} />
+    </RuleSection>
+  </section>
+</BaseLayout>

@@ -1,0 +1,118 @@
+---
+/**
+ * Use case page for SaaS and indie makers: the coded funnel over the
+ * heading, three line illustrations for the signup-to-payment story, then
+ * the features that matter most, each linking to its page or guide.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import JourneyLines from "@/components/illustrations/JourneyLines.astro";
+import StepsLines from "@/components/illustrations/StepsLines.astro";
+import SortLines from "@/components/illustrations/SortLines.astro";
+import FunnelWidget from "@/components/widgets/FunnelWidget.astro";
+import { Button } from "@/components/ui/button";
+import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const features = [
+  {
+    lead: "Trials still get credit",
+    body: "Save the attribution ID at signup, and payments after a free trial or on another device trace back to the visit that started it.",
+    illustration: JourneyLines,
+  },
+  {
+    lead: "See where signups drop off",
+    body: "Build funnels from pages and your own events, like pricing, signup, and onboarding, and see how many make it to each step.",
+    illustration: StepsLines,
+  },
+  {
+    lead: "Rank channels by revenue",
+    body: "Click the revenue tile, and every source, campaign, and page sorts by what it earned, not by how many visits it sent.",
+    illustration: SortLines,
+  },
+];
+
+const tools = [
+  {
+    title: "Revenue attribution",
+    description: "Stripe, Polar, Paddle, Creem, Chargebee, and more, tied to the visit that led to the sale.",
+    href: "/features/revenue-attribution",
+  },
+  {
+    title: "Sales after signup",
+    description: "Keep credit for payments that land days or weeks after the first visit.",
+    href: "/docs/revenue-attribution-later-purchases",
+  },
+  {
+    title: "Funnels and goals",
+    description: "Pages and custom events in one funnel, from landing page to paid.",
+    href: "/features/funnels",
+  },
+  {
+    title: "GitHub deploy notes",
+    description: "Every push to your main branch lands on the traffic chart.",
+    href: "/docs/deploy-notes",
+  },
+  {
+    title: "Error tracking",
+    description: "JavaScript errors on the pages where people sign up and pay.",
+    href: "/features/error-tracking",
+  },
+  {
+    title: "Ask Kobbe and AI agents",
+    description: "Ask about signups and revenue in plain words, in Kobbe or your own agent.",
+    href: "/features/ai-agents",
+  },
+];
+---
+
+<BaseLayout
+  title="Analytics for SaaS: see which visits turn into paying customers"
+  description="Kobbe ties Stripe, Polar, Paddle, and other payments to the pages and sources that brought each customer, even after a free trial. Funnels, deploy notes, and no cookies."
+  jsonLdBreadcrumbs={[{ name: "SaaS", item: "/use-cases/saas" }]}
+>
+  <section>
+    <RuleSection
+      heading="Analytics for SaaS that follows the money"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <FunnelWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Visits and signups only tell half the story. Kobbe connects your
+        payment provider to the visit that started it, so you see which pages
+        and channels bring customers who actually pay.
+      </Text>
+      <Button
+        label="Start free for 30 days"
+        href={APP_SIGNUP_URL}
+        arrow
+        className="self-start"
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="use-case-saas"
+      />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="From first visit to first invoice">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        The path to a paying customer is long. Kobbe keeps track of it, from
+        the page they landed on to the payment after their trial.
+      </Text>
+      <IllustrationCards slot="full" items={features} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="What SaaS teams use most">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        No cookies, so there's no consent banner standing between a visitor
+        and your signup form.
+      </Text>
+      <TextGrid slot="full" items={tools} />
+    </RuleSection>
+  </section>
+</BaseLayout>

@@ -1,7 +1,7 @@
 ---
 /**
  * Desktop sidebar shell: logo on top, plain nav links right under it, the
- * trial CTA at the bottom. "Features", "Product", and "Guides" open a panel that
+ * trial CTA at the bottom. "Features", "Use cases", "Product", and "Guides" open a panel that
  * slides out beside the sidebar, over the content. Mobile keeps the header
  * menu from Navigation.
  */
@@ -17,7 +17,11 @@ import {
   APP_SIGNUP_URL,
 } from "@/lib/site-mega-menu";
 import type { DocsNavLink } from "@/lib/docs-navigation";
-import { siteFeaturePages, siteMenuColumns } from "@/lib/site-menu-columns";
+import {
+  siteFeaturePages,
+  siteMenuColumns,
+  siteUseCasePages,
+} from "@/lib/site-menu-columns";
 
 interface Props {
   /** Docs groups that replace the site rows on docs pages. */
@@ -36,6 +40,7 @@ const rows: NavRow[] = [
   { label: "Home", href: "/" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Features", panel: "features" },
+  { label: "Use cases", panel: "use-cases" },
   { label: "Product", panel: "product" },
   { label: "Guides", panel: "guides" },
   { label: "Docs", href: "/docs" },
@@ -157,6 +162,32 @@ const isActive = (href: string) =>
     <ul class="grid grid-cols-2 gap-x-10">
       {
         siteFeaturePages.map((page) => (
+          <li class="border-border border-b">
+            <a
+              href={page.href}
+              aria-current={isActive(page.href) ? "page" : undefined}
+              class="flex flex-col gap-0.5 py-2.5 text-sm transition-opacity hover:opacity-70"
+            >
+              <span class="text-foreground font-medium">{page.label}</span>
+              <span class="text-muted-foreground">{page.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div
+    id="sidebar-panel-use-cases"
+    class="bg-background border-border fixed inset-y-0 left-80 z-40 hidden w-160 flex-col overflow-y-auto border-r px-10 py-10"
+    data-panel="use-cases"
+  >
+    <p class="text-foreground border-border border-b pb-2.5 text-sm font-medium">
+      Use cases
+    </p>
+    <ul class="grid grid-cols-2 gap-x-10">
+      {
+        siteUseCasePages.map((page) => (
           <li class="border-border border-b">
             <a
               href={page.href}

@@ -37,6 +37,25 @@ export const siteMenuColumns: SiteMenuSection[] = [
   guideGroup("import"),
 ].filter((section) => section != null);
 
+/** Use case pages for the sidebar's Use cases panel, with a one-line pitch. */
+export const siteUseCasePages = [
+  {
+    href: "/use-cases/saas",
+    label: "SaaS",
+    description: "See which visits turn into paying customers.",
+  },
+  {
+    href: "/use-cases/ecommerce",
+    label: "E-commerce",
+    description: "Tie every order to the page and campaign that sold it.",
+  },
+  {
+    href: "/use-cases/content",
+    label: "Content and blogs",
+    description: "Find the posts that still bring readers and sales.",
+  },
+];
+
 /** Feature pages for the sidebar's Features panel, with a one-line pitch. */
 export const siteFeaturePages = [
   {
