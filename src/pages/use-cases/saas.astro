@@ -13,8 +13,6 @@ import JourneyLines from "@/components/illustrations/JourneyLines.astro";
 import StepsLines from "@/components/illustrations/StepsLines.astro";
 import SortLines from "@/components/illustrations/SortLines.astro";
 import FunnelWidget from "@/components/widgets/FunnelWidget.astro";
-import { Button } from "@/components/ui/button";
-import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 
 const features = [
   {
@@ -85,14 +83,6 @@ const tools = [
         payment provider to the visit that started it, so you see which pages
         and channels bring customers who actually pay.
       </Text>
-      <Button
-        label="Start free for 30 days"
-        href={APP_SIGNUP_URL}
-        arrow
-        className="self-start"
-        data-kobbe-event="Start trial"
-        data-kobbe-event-source="use-case-saas"
-      />
     </RuleSection>
   </section>
 

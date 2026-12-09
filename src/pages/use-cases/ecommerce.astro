@@ -13,8 +13,6 @@ import CheckoutLines from "@/components/illustrations/CheckoutLines.astro";
 import StepsLines from "@/components/illustrations/StepsLines.astro";
 import PingLines from "@/components/illustrations/PingLines.astro";
 import RevenueWidget from "@/components/widgets/RevenueWidget.astro";
-import { Button } from "@/components/ui/button";
-import { APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 
 const features = [
   {
@@ -85,14 +83,6 @@ const tools = [
         campaigns bring in orders. No cookies, so there's no banner between
         a shopper and the cart.
       </Text>
-      <Button
-        label="Start free for 30 days"
-        href={APP_SIGNUP_URL}
-        arrow
-        className="self-start"
-        data-kobbe-event="Start trial"
-        data-kobbe-event-source="use-case-ecommerce"
-      />
     </RuleSection>
   </section>
 
