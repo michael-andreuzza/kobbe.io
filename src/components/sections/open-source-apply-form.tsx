@@ -151,11 +151,12 @@ export function OpenSourceApplyForm() {
         Already have other sites on your account? The plan covers one site, so use a separate
         account for the project.
       </p>
-      <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+      <div className="space-y-2 sm:col-span-2">
         <Button
           type="submit"
           label={status.kind === "sending" ? "Sending…" : "Apply"}
-          size="sm"
+          block
+          arrow
           disabled={status.kind === "sending"}
         />
         {status.kind === "error" ? (
