@@ -1,7 +1,8 @@
 ---
 /**
  * Free plan for open source projects: the heading and intro, then what you
- * get and who qualifies on the left and the application form on the right. The app emails each application to Kobbe for a manual review.
+ * get, who qualifies, and how it works on the left and the application form
+ * on the right. The app emails each application to Kobbe for a manual review.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
@@ -33,7 +34,7 @@ const steps = [
   },
   {
     title: "Apply",
-    description: "Sign up with your project's site, then send the form above.",
+    description: "Sign up with your project's site, then send the form.",
   },
   {
     title: "We check the repo and the link",
@@ -125,38 +126,32 @@ const faq = [
               </div>
             ))
           }
+          <div>
+            <Text tag="h2" variant="textSM" class="text-foreground font-medium">
+              How it works
+            </Text>
+            <ol class="mt-2 space-y-3" role="list">
+              {
+                steps.map((step, index) => (
+                  <li class="text-sm">
+                    <p class="text-foreground">
+                      <span class="text-muted-foreground tabular-nums">{index + 1}. </span>
+                      {step.title}
+                    </p>
+                    <p class="text-muted-foreground mt-0.5 text-pretty">{step.description}</p>
+                    {index === 0 && (
+                      <div class="pt-3">
+                        <LinkBackSnippet client:visible />
+                      </div>
+                    )}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
         </div>
         <OpenSourceApplyForm client:visible />
       </div>
-    </RuleSection>
-  </section>
-
-  <section>
-    <RuleSection
-      heading="How it works"
-      lead="Four steps, a few days."
-      title="We review every project by hand and reply either way."
-    >
-      <ol class="space-y-6" role="list">
-        {
-          steps.map((step, index) => (
-            <li class="space-y-1">
-              <Text tag="h3" variant="textBase" class="text-foreground font-medium">
-                <span class="text-muted-foreground tabular-nums">{index + 1}. </span>
-                {step.title}
-              </Text>
-              <Text tag="p" variant="textSM" class="text-muted-foreground text-pretty">
-                {step.description}
-              </Text>
-              {index === 0 && (
-                <div class="pt-3">
-                  <LinkBackSnippet client:visible />
-                </div>
-              )}
-            </li>
-          ))
-        }
-      </ol>
     </RuleSection>
   </section>
 
