@@ -85,7 +85,7 @@ export function PricingVolumeSlider({
         onPointerDown={handleTrackPointerDown}
         onPointerMove={handleTrackPointerMove}
       >
-        <div className="bg-background absolute inset-0 overflow-hidden rounded-lg">
+        <div className="bg-muted-surface absolute inset-0 overflow-hidden rounded-lg">
           <motion.div
             aria-hidden="true"
             className="bg-foreground absolute inset-y-0 left-0"
