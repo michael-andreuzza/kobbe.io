@@ -37,8 +37,9 @@ const fields = [
   },
   {
     name: "linkPlacement",
-    label: "Where you will link to Kobbe",
-    placeholder: "README, website footer, or docs",
+    label: "Where you link to Kobbe",
+    placeholder: "README, website footer, docs, or the widget",
+    hint: "Add the link or the Powered by Kobbe widget before you apply. We check it during review.",
     wide: true,
   },
   {
@@ -116,7 +117,13 @@ export function OpenSourceApplyForm() {
             autoComplete={"autoComplete" in field ? field.autoComplete : "off"}
             placeholder={field.placeholder}
             required={!("optional" in field)}
+            aria-describedby={"hint" in field ? `oss-${field.name}-hint` : undefined}
           />
+          {"hint" in field && (
+            <p id={`oss-${field.name}-hint`} className="text-muted-foreground text-xs text-pretty">
+              {field.hint}
+            </p>
+          )}
         </div>
       ))}
       <div className="space-y-2 sm:col-span-2">

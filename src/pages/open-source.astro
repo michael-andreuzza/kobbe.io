@@ -1,8 +1,7 @@
 ---
 /**
- * Free plan for open source projects: the heading, then one split row with
- * what you get and who qualifies on the left and the application form on the
- * right. The app emails each application to Kobbe for a manual review.
+ * Free plan for open source projects: the heading and intro, then what you
+ * get and who qualifies on the left and the application form on the right. The app emails each application to Kobbe for a manual review.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
@@ -21,7 +20,7 @@ const groups = [
     items: [
       "An OSI-approved license, like MIT or Apache 2.0",
       "A public, maintained repository with 400+ GitHub stars",
-      "A live link to kobbe.io in your README, footer, or docs",
+      "A link to kobbe.io in your README, footer, or docs, added before you apply",
     ],
   },
 ];
@@ -104,31 +103,31 @@ const faq = [
   jsonLdBreadcrumbs={[{ name: "Open source", item: "/open-source" }]}
 >
   <section>
-    <RuleSection
-      heading="Free analytics for open source"
-      headingTag="h1"
-      lead="Building something open source?"
-      title="Kobbe hosts your analytics for free, in exchange for a link back."
-    >
-      <div slot="side" class="space-y-6">
-        {
-          groups.map((group) => (
-            <div>
-              <Text tag="h2" variant="textSM" class="text-foreground font-medium">
-                {group.title}
-              </Text>
-              <ul class="mt-2 space-y-1.5" role="list">
-                {group.items.map((item) => (
-                  <li class="text-muted-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+    <RuleSection heading="Free analytics for open source" headingTag="h1">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Building something open source? Kobbe hosts your analytics for free, in exchange for a link back.
+      </Text>
+      <div slot="full" class="grid gap-10 lg:grid-cols-2">
+        <div class="space-y-6">
+          {
+            groups.map((group) => (
+              <div>
+                <Text tag="h2" variant="textSM" class="text-foreground font-medium">
+                  {group.title}
+                </Text>
+                <ul class="mt-2 space-y-1.5" role="list">
+                  {group.items.map((item) => (
+                    <li class="text-muted-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <OpenSourceApplyForm client:visible />
       </div>
-      <OpenSourceApplyForm client:visible />
     </RuleSection>
   </section>
 
