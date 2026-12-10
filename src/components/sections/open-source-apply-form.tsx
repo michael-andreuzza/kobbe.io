@@ -16,21 +16,21 @@ const fields = [
   {
     name: "projectName",
     label: "Project name",
-    placeholder: "Acme UI",
+    placeholder: "Your project",
     wide: false,
   },
   { name: "license", label: "License", placeholder: "MIT", wide: false },
   {
     name: "repositoryUrl",
     label: "Repository URL",
-    placeholder: "https://github.com/acme/ui",
+    placeholder: "https://github.com/you/project",
     type: "url",
     wide: false,
   },
   {
     name: "website",
     label: "Website (optional)",
-    placeholder: "https://acme-ui.dev",
+    placeholder: "https://project.dev",
     type: "url",
     optional: true,
     wide: false,
@@ -45,7 +45,7 @@ const fields = [
   {
     name: "email",
     label: "Email on your Kobbe account",
-    placeholder: "you@acme-ui.dev",
+    placeholder: "you@project.dev",
     type: "email",
     autoComplete: "email",
     wide: true,
