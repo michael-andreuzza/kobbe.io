@@ -4,8 +4,9 @@ import type { SoundDefinition } from "@web-kits/audio";
 /**
  * Synthesized UI sounds for the marketing site (no audio assets). Definitions
  * come from the @web-kits/audio patches by Raphael Salaja ("core" for tick,
- * "minimal" for the toggles). Sounds only ever play in direct response to a
- * pointer or keyboard interaction.
+ * "minimal" for the toggles, the same switch sound as lexingtonthemes.com).
+ * Sounds only ever play in direct response to a pointer or keyboard
+ * interaction.
  */
 
 export type UiSoundName = "tick" | "toggle-on" | "toggle-off";
@@ -17,34 +18,14 @@ const definitions: Record<UiSoundName, SoundDefinition> = {
     gain: 0.15,
   },
   "toggle-on": {
-    layers: [
-      {
-        source: { type: "sine", frequency: 880 },
-        envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
-        gain: 0.08,
-      },
-      {
-        source: { type: "sine", frequency: 1320 },
-        envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
-        delay: 0.03,
-        gain: 0.07,
-      },
-    ],
+    source: { type: "sine", frequency: 1100 },
+    envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
+    gain: 0.08,
   },
   "toggle-off": {
-    layers: [
-      {
-        source: { type: "sine", frequency: 1320 },
-        envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
-        gain: 0.08,
-      },
-      {
-        source: { type: "sine", frequency: 880 },
-        envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
-        delay: 0.03,
-        gain: 0.07,
-      },
-    ],
+    source: { type: "sine", frequency: 900 },
+    envelope: { attack: 0, decay: 0.018, sustain: 0, release: 0.005 },
+    gain: 0.06,
   },
 };
 
