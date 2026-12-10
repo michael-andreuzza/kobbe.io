@@ -147,10 +147,6 @@ export function OpenSourceApplyForm() {
           autoComplete="off"
         />
       </div>
-      <p className="text-muted-foreground text-xs text-pretty sm:col-span-2">
-        Already have other sites on your account? The plan covers one site, so use a separate
-        account for the project.
-      </p>
       <div className="space-y-2 sm:col-span-2">
         <Button
           type="submit"
