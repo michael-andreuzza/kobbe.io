@@ -20,24 +20,29 @@ const groups = [
     title: "Who can apply",
     items: [
       "An OSI-approved license, like MIT or Apache 2.0",
-      "A public, maintained repository",
-      "A link to kobbe.io in your README, footer, or docs",
+      "A public, maintained repository with 400+ GitHub stars",
+      "A live link to kobbe.io in your README, footer, or docs",
     ],
   },
 ];
 
 const steps = [
   {
+    title: "Add the link",
+    description:
+      "Paste this line in your README, docs, or footer, or embed the Powered by Kobbe widget from Settings → Sharing on your site.",
+  },
+  {
     title: "Apply",
     description: "Sign up with your project's site, then send the form above.",
   },
   {
-    title: "We check the repo",
-    description: "We look at the license and recent activity by hand, and reply within a few days.",
+    title: "We check the repo and the link",
+    description: "We look at the license, stars, recent activity, and your link by hand, and reply within a few days.",
   },
   {
     title: "The free plan switches on",
-    description: "Your workspace moves to the open source plan. Paste this line in your README, docs, or footer and you're done.",
+    description: "Your workspace moves to the open source plan. Keep the link up and you're done.",
   },
 ];
 
@@ -46,7 +51,7 @@ const faq = [
     id: "eligible",
     question: "Which projects qualify?",
     answer:
-      "Projects with an OSI-approved license, like MIT, Apache 2.0, GPL, or BSD, a public repository, and recent commits. Small and new projects are welcome.",
+      "Projects with an OSI-approved license, like MIT, Apache 2.0, GPL, or BSD, a public repository with at least 400 GitHub stars, and recent commits. A project with clear real use, like steady package downloads, can qualify with fewer stars.",
   },
   {
     id: "commercial",
@@ -58,7 +63,7 @@ const faq = [
     id: "link",
     question: "What counts as a link back?",
     answer:
-      "A visible line in your README, docs, or website footer that links to kobbe.io, like \"Analytics by Kobbe\". No logos or case studies.",
+      "A visible line in your README, docs, or website footer that links to kobbe.io, like \"Analytics by Kobbe\", or the Powered by Kobbe widget from Settings → Sharing on your site. It needs to be live when you apply. No logos or case studies.",
   },
   {
     id: "sites",
@@ -76,7 +81,7 @@ const faq = [
     id: "review",
     question: "How long does the review take?",
     answer:
-      "A few days. We check the repository and license by hand and reply from support@kobbe.io either way.",
+      "A few days. We check the repository, license, and link by hand and reply from support@kobbe.io either way.",
   },
   {
     id: "limit",
@@ -130,7 +135,7 @@ const faq = [
   <section>
     <RuleSection
       heading="How it works"
-      lead="Three steps, a few days."
+      lead="Four steps, a few days."
       title="We review every project by hand and reply either way."
     >
       <ol class="space-y-6" role="list">
@@ -144,7 +149,7 @@ const faq = [
               <Text tag="p" variant="textSM" class="text-muted-foreground text-pretty">
                 {step.description}
               </Text>
-              {index === steps.length - 1 && (
+              {index === 0 && (
                 <div class="pt-3">
                   <LinkBackSnippet client:visible />
                 </div>
