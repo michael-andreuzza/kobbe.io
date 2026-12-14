@@ -35,8 +35,3 @@
   --color-chart-performance-strong: oklch(0.56 0.14 52);
   --color-chart-performance-soft: oklch(0.84 0.09 62);
 }
-
-.site-grain {
-  mix-blend-mode: multiply;
-  opacity: 0.3;
-}

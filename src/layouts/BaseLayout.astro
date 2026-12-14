@@ -31,7 +31,7 @@ interface Props {
   nav?: boolean | "mobile";
   /** Render the CTA + site footer. Docs and the 404 page turn it off. */
   footer?: boolean;
-  /** Desktop navigation chrome: the fixed left sidebar with grain, or the
+  /** Desktop navigation chrome: the fixed left sidebar, or the
    * top header. Only applies with the full nav; mobile always uses the
    * header menu. */
   shell?: "header" | "sidebar";
@@ -61,7 +61,6 @@ const {
 } = Astro.props;
 
 const sidebar = shell === "sidebar" && nav === true;
-const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 ---
 
 <html lang="en">
@@ -243,11 +242,6 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
   <body class="bg-background flex min-h-svh min-w-0 flex-col antialiased">
     {nav && <Navigation desktop={nav !== "mobile" && !sidebar} docsNav={docsNav} />}
     {nav && sidebar && <SiteSidebar docsNav={docsNav} />}
-    <div
-      class="site-grain pointer-events-none fixed inset-0 z-60"
-      style={`background-image: ${grain}`}
-      aria-hidden="true"
-    />
     {
       /* No `isolate` here: it would trap the page's fixed UI (mobile nav card,
         floating mega menu) in main's stacking context, painting it below the
