@@ -1,29 +1,23 @@
 ---
 /**
- * Not found page in the rule layout: the missing address beside a short
- * apology, routes back as link rows with a line each, and a note that the
- * miss landed in Kobbe's own 404 report.
+ * Not found page: one viewport, no chrome, no scroll. The missing address
+ * beside a short apology, a note that the miss landed in Kobbe's own 404
+ * report, a way home, and the pilot station filling the rest.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-
-const routes = [
-  { label: "Home", body: "What Kobbe does, on one page.", href: "/" },
-  { label: "Features", body: "Everything included on every plan.", href: "/features" },
-  { label: "Docs", body: "Install the tracker and set things up.", href: "/docs" },
-  { label: "Changelog", body: "What shipped lately.", href: "/changelog" },
-  { label: "Contact", body: "Tell us which link sent you here.", href: "/support/contact" },
-];
+import { Button } from "@/components/ui/button";
+import pilotStation from "@/images/illustrations/pilot-station.webp";
 ---
 
-<BaseLayout title="Not found: Kobbe" noindex nofollow>
-  <section data-kobbe-not-found>
+<BaseLayout title="Not found: Kobbe" noindex nofollow nav={false} footer={false}>
+  <section class="relative h-svh overflow-hidden" data-kobbe-not-found>
     <RuleSection
+      class="relative z-1"
       heading="This page took a wrong turn."
       headingTag="h1"
     >
@@ -34,41 +28,23 @@ const routes = [
       >
         There is no page at
         <code class="text-foreground break-all" data-missing-path>this address</code>.
-        It moved, or the link has a typo. One of these should get you where
-        you were going.
+        It moved, or the link has a typo.
       </Text>
       <p class="text-muted-foreground flex max-w-md flex-col gap-2 text-sm">
         Kobbe just logged this miss in our own 404 report, so we will fix
         the link that sent you here.
         <ArrowLink label="404 tracking" href="/docs/404-tracking" />
       </p>
-      <ul slot="full" class="border-border border-b text-sm" role="list">
-        {
-          routes.map((route) => (
-            <li class="border-border border-t">
-              <a
-                href={route.href}
-                class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 lg:grid-cols-2 lg:gap-x-10"
-              >
-                <span class="text-foreground font-medium">{route.label}</span>
-                <span class="flex items-center justify-between gap-4 max-lg:contents">
-                  <span class="text-muted-foreground max-lg:order-last max-lg:col-span-2">
-                    {route.body}
-                  </span>
-                  <HugeiconsIcon
-                    icon={ArrowDownRight01Icon}
-                    size={16}
-                    strokeWidth={1.8}
-                    className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <Button slot="action" label="Back to home" href="/" />
     </RuleSection>
+    <Image
+      src={pilotStation}
+      alt=""
+      class="pointer-events-none absolute inset-x-0 bottom-0 w-full"
+      widths={[768, 1280, 1920, 2560]}
+      sizes="100vw"
+      loading="eager"
+    />
   </section>
 </BaseLayout>
 

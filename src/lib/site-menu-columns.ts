@@ -29,14 +29,6 @@ const docsPageLinks = siteNavLinks.filter(
 const guideGroup = (id: string) =>
   siteMegaMenuGuideGroups.find((group) => group.id === id);
 
-export const siteMenuColumns: SiteMenuSection[] = [
-  { id: "product", title: "Product", links: productLinks },
-  { id: "docs", title: "Docs", seeAllHref: "/docs", links: docsPageLinks },
-  guideGroup("install"),
-  guideGroup("revenue"),
-  guideGroup("import"),
-].filter((section) => section != null);
-
 /** Use case pages for the sidebar's Use cases panel, with a one-line pitch. */
 export const siteUseCasePages = [
   {
@@ -109,3 +101,22 @@ export const siteFeaturePages = [
     description: "Ask about your traffic in Kobbe or your own agent.",
   },
 ];
+
+export const siteMenuColumns: SiteMenuSection[] = [
+  { id: "product", title: "Product", links: productLinks },
+  {
+    id: "features",
+    title: "Features",
+    seeAllHref: "/features",
+    links: siteFeaturePages.map(({ href, label }) => ({ href, label })),
+  },
+  {
+    id: "use-cases",
+    title: "Use cases",
+    links: siteUseCasePages.map(({ href, label }) => ({ href, label })),
+  },
+  { id: "docs", title: "Docs", seeAllHref: "/docs", links: docsPageLinks },
+  guideGroup("install"),
+  guideGroup("revenue"),
+  guideGroup("import"),
+].filter((section) => section != null);

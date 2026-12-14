@@ -4,6 +4,7 @@ import Hero from "@/components/landing/Hero.astro";
 import SetupSection from "@/components/landing/SetupSection.astro";
 import WhyKobbe from "@/components/landing/WhyKobbe.astro";
 import FeatureList from "@/components/landing/FeatureList.astro";
+import LandingPricing from "@/components/landing/LandingPricing.astro";
 import Faq from "@/components/landing/Faq.astro";
 ---
 
@@ -12,9 +13,10 @@ import Faq from "@/components/landing/Faq.astro";
   description="Privacy and revenue-first web analytics. See which pages and campaigns make you money. Kobbe connects Stripe, Polar, Paddle and more to your traffic, filters out bots, and needs no cookies or banners."
 >
   <Hero />
+  <FeatureList />
   <SetupSection />
   <WhyKobbe />
-  <FeatureList />
+  <LandingPricing />
   <Faq />
   <script is:inline>
     if (location.hash === "#pricing") location.replace("/pricing" + location.search);

@@ -8,7 +8,7 @@
 import { Add01Icon, ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import LogoK from "@/components/assets/LogoK.astro";
+import LogoQuad from "@/components/assets/LogoQuad.astro";
 import DocsNav from "@/components/docs/DocsNav.astro";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,10 +70,10 @@ const isActive = (href: string) =>
   >
     <a
       href="/"
-      class="text-foreground flex items-baseline gap-2 text-xl leading-none font-bold tracking-tight"
+      class="text-foreground flex w-fit flex-col gap-2 text-sm leading-none font-bold tracking-tight uppercase"
       aria-label="Kobbe home"
     >
-      <LogoK class="h-[0.72em] w-auto shrink-0" />
+      <LogoQuad class="size-8 overflow-visible" />
       <span>kobbe</span>
     </a>
 

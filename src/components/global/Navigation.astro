@@ -4,24 +4,29 @@
  * Desktop: a brand pill (logo chip + Menu trigger) on the left, a matching
  * pill with Pricing, Live demo, Sign in, and Start free on the right, always
  * visible via sticky. The Menu trigger opens the mega menu panel with the
- * same link columns as the mobile side panel.
- * Mobile: SiteMobileNav, the sidebar rows in a full screen sheet.
+ * same link columns as the mobile sheet.
+ * Mobile: the same two pills, with Menu opening a sheet of the same columns
+ * (plus the docs groups on docs pages).
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
-import SiteMobileNav from "@/components/global/SiteMobileNav.astro";
-import LogoK from "@/components/assets/LogoK.astro";
+import { SiteMobileMenu } from "@/components/global/site-mobile-menu";
+import LogoQuad from "@/components/assets/LogoQuad.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import { APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
-import type { DocsNavLink } from "@/lib/docs-navigation";
+import {
+  APP_SIGNIN_URL,
+  APP_SIGNUP_URL,
+  siteMegaMenuGuideGroups,
+} from "@/lib/site-mega-menu";
 import { siteMenuColumns } from "@/lib/site-menu-columns";
+import type { DocsNavLink } from "@/lib/docs-navigation";
 
 interface Props {
   /** Render the desktop header. The docs shell has its own. */
   desktop?: boolean;
-  /** Docs groups that replace the site rows in the mobile menu. */
+  /** Docs groups, listed first in the mobile menu on docs pages. */
   docsNav?: { category: string; items: DocsNavLink[] }[];
 }
 
@@ -29,8 +34,20 @@ const { desktop = true, docsNav } = Astro.props;
 
 const DEMO_URL = "https://app.kobbe.io/demo/kobbe-studio?range=30d";
 
-// Five columns of plain lists, all styled alike.
-const menuColumns = siteMenuColumns;
+// The guide groups collapse into one column of links to their index pages.
+const guideGroups = siteMegaMenuGuideGroups.filter((g) =>
+  ["install", "revenue", "import"].includes(g.id),
+);
+const menuColumns = [
+  ...siteMenuColumns.filter((c) =>
+    ["product", "features", "use-cases", "docs"].includes(c.id),
+  ),
+  {
+    id: "guides",
+    title: "Guides",
+    links: guideGroups.map((g) => ({ href: g.seeAllHref, label: g.title })),
+  },
+];
 ---
 
 {desktop && (
@@ -49,7 +66,7 @@ const menuColumns = siteMenuColumns;
           class="bg-surface flex size-8 items-center justify-center rounded-md shadow-xs"
           aria-label="Kobbe home"
         >
-          <LogoK class="text-foreground size-4.5" />
+          <LogoQuad class="text-foreground size-5 overflow-visible" />
         </a>
         <button
           type="button"
@@ -62,18 +79,18 @@ const menuColumns = siteMenuColumns;
         </button>
       </div>
       <nav
-        class="bg-dark-background text-surface ring-border absolute inset-x-8 top-full mt-2 hidden overflow-hidden rounded-lg shadow-lg"
+        class="bg-background text-foreground ring-border absolute inset-x-8 top-full mt-2 hidden overflow-hidden rounded-lg shadow-lg ring-1"
         aria-label="Primary"
         data-mega-menu-panel
       >
-        <div class="divide-surface/10 grid grid-cols-5 divide-x">
+        <div class="divide-border grid grid-cols-5 divide-x">
           {
             menuColumns.map((section) => (
               <div class="p-7">
                 {section.seeAllHref ? (
                   <a
                     href={section.seeAllHref}
-                    class="group text-surface flex items-center justify-between gap-3 text-sm font-medium"
+                    class="group text-foreground flex items-center justify-between gap-3 text-sm font-medium"
                     aria-label={`See all ${section.title.toLowerCase()}`}
                   >
                     {section.title}
@@ -81,12 +98,12 @@ const menuColumns = siteMenuColumns;
                       icon={ArrowDownRight01Icon}
                       size={16}
                       strokeWidth={2}
-                      className="text-surface/70 group-hover:text-surface shrink-0 transition-colors"
+                      className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
                       aria-hidden="true"
                     />
                   </a>
                 ) : (
-                  <p class="text-surface text-sm font-medium">
+                  <p class="text-foreground text-sm font-medium">
                     {section.title}
                   </p>
                 )}
@@ -95,7 +112,7 @@ const menuColumns = siteMenuColumns;
                     <li>
                       <a
                         href={link.href}
-                        class="text-surface/80 hover:text-surface flex items-center gap-2 text-sm transition-colors"
+                        class="text-muted-foreground hover:text-foreground flex items-center gap-2 text-sm transition-colors"
                       >
                         {link.logo ? (
                           <img
@@ -104,7 +121,7 @@ const menuColumns = siteMenuColumns;
                             width={16}
                             height={16}
                             loading="lazy"
-                            class="size-4 shrink-0 rounded-[20%] object-contain"
+                            class="size-4 shrink-0 rounded-xs object-contain"
                           />
                         ) : null}
                         {link.label}
@@ -156,7 +173,14 @@ const menuColumns = siteMenuColumns;
 </header>
 )}
 
-<SiteMobileNav docsNav={docsNav} />
+<header class="sticky top-0 z-40 lg:hidden">
+  <ProgressiveBlur edge="top" />
+  <Wrapper variant="nav" class="relative">
+    <SiteMobileMenu client:load columns={menuColumns} docsNav={docsNav}>
+      <LogoQuad class="text-foreground size-5 overflow-visible" />
+    </SiteMobileMenu>
+  </Wrapper>
+</header>
 
 <script>
   // Mega menu behavior: toggle on click, close on outside click, Escape,

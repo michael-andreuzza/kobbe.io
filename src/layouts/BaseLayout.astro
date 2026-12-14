@@ -4,7 +4,6 @@ import { ClientRouter } from "astro:transitions";
 import Navigation from "@/components/global/Navigation.astro";
 import SiteSidebar from "@/components/global/SiteSidebar.astro";
 import type { DocsNavLink } from "@/lib/docs-navigation";
-import Footer from "@/components/landing/Footer.astro";
 import SidebarFooter from "@/components/global/SidebarFooter.astro";
 import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
 
@@ -57,8 +56,8 @@ const {
   blurClass,
   nav = true,
   footer = true,
-  shell = "sidebar",
   docsNav,
+  shell = docsNav ? "sidebar" : "header",
 } = Astro.props;
 
 const sidebar = shell === "sidebar" && nav === true;
@@ -244,15 +243,11 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
   <body class="bg-background flex min-h-svh min-w-0 flex-col antialiased">
     {nav && <Navigation desktop={nav !== "mobile" && !sidebar} docsNav={docsNav} />}
     {nav && sidebar && <SiteSidebar docsNav={docsNav} />}
-    {
-      sidebar && (
-        <div
-          class="site-grain pointer-events-none fixed inset-0 z-60"
-          style={`background-image: ${grain}`}
-          aria-hidden="true"
-        />
-      )
-    }
+    <div
+      class="site-grain pointer-events-none fixed inset-0 z-60"
+      style={`background-image: ${grain}`}
+      aria-hidden="true"
+    />
     {
       /* No `isolate` here: it would trap the page's fixed UI (mobile nav card,
         floating mega menu) in main's stacking context, painting it below the
@@ -260,7 +255,7 @@ const grain = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
     }
     <main class={`min-w-0 grow ${sidebar ? "lg:ml-56" : ""}`.trim()}>
       <slot />
-      {footer && (sidebar ? <SidebarFooter /> : <Footer />)}
+      {footer && <SidebarFooter />}
     </main>
     <ProgressiveBlur class={blurClass} />
   </body>

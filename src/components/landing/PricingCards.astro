@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
+import Text from "@/components/foundations/elements/Text.astro";
+import { Button } from "@/components/ui/button";
+import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
+
+const openSourceItems = [
+  "Up to 1M events a month for the project's site",
+  "Every feature, no trial",
+  "No cookies or consent banner",
+];
+---
+
+<div class="grid gap-4 lg:grid-cols-2 lg:gap-x-10">
+  <article
+    class="bg-background shadow-panel-lifted text-foreground relative flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
+    aria-label="Pricing plans"
+  >
+    <Image
+      src={gullCoin}
+      alt=""
+      widths={[160, 320]}
+      sizes="64px"
+      loading="lazy"
+      class="pointer-events-none absolute right-8 bottom-full w-16"
+    />
+    <PricingPlansPanel client:load />
+  </article>
+  <article
+    class="bg-background shadow-panel-lifted flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
+    aria-label="Open source plan"
+  >
+    <Text tag="h2" variant="textBase" class="font-medium">
+      Free analytics for open source
+    </Text>
+    <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
+      Kobbe hosts your analytics for free, in exchange for a link back.
+    </Text>
+    <ul class="mt-8 space-y-3" role="list">
+      {
+        openSourceItems.map((item) => (
+          <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm font-medium tracking-tight before:size-1 before:shrink-0 before:rounded-full before:content-['']">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-auto pt-8">
+      <Button label="Apply for the open source plan" href="/open-source" variant="muted" size="lg" block arrow />
+    </div>
+  </article>
+</div>
