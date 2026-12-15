@@ -1,10 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import {
-  ArrowDownRight01Icon,
-  ArrowUpRight01Icon,
-  Cancel01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +21,13 @@ type SiteMobileMenuProps = {
   /** Logo mark rendered inside the chip (slotted from Astro). */
   children?: ReactNode;
 };
+
+// Columns with an overview page collapse to a single link up top.
+const primaryLinks = [
+  { href: "/pricing", label: "Pricing" },
+  { href: "/features", label: "Features" },
+  { href: "/docs", label: "Docs" },
+]
 
 const sectionTitle =
   "text-muted-foreground text-xs font-medium tracking-wide uppercase";
@@ -87,92 +90,61 @@ export function SiteMobileMenu({
               aria-label="Site navigation"
               className="divide-border flex flex-col divide-y overflow-y-auto overscroll-contain"
             >
-              <div className="grid grid-cols-2 gap-x-8 p-5">
-                <a
-                  href="/pricing"
-                  onClick={close}
-                  className="text-foreground py-1 text-sm font-medium transition-opacity hover:opacity-70"
-                >
-                  Pricing
-                </a>
-                <a
-                  href={APP_DEMO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={close}
-                  data-kobbe-event="Live demo"
-                  data-kobbe-event-source="mobile-menu"
-                  className="text-foreground flex items-center gap-1 py-1 text-sm font-medium transition-opacity hover:opacity-70"
-                >
-                  Live demo
-                  <HugeiconsIcon
-                    icon={ArrowUpRight01Icon}
-                    size={16}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-
-              {docsNav?.map((group) => (
-                <div key={group.category} className="p-5">
-                  <p className={sectionTitle}>{group.category}</p>
-                  <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3">
-                    {group.items.map((link) => (
-                      <li key={link.href}>
-                        <a
-                          href={link.href}
-                          onClick={close}
-                          aria-current={link.isActive ? "page" : undefined}
-                          className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground flex items-center gap-2 text-sm transition-colors aria-[current=page]:font-medium"
-                        >
-                          {link.logo ? (
-                            <img
-                              src={link.logo.src}
-                              alt=""
-                              width={16}
-                              height={16}
-                              loading="lazy"
-                              className="size-4 shrink-0 rounded-[20%] object-contain"
-                            />
-                          ) : null}
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              {columns.map((section) => (
-                <div key={section.id} className="p-5">
-                  {section.seeAllHref ? (
+              <ul className="flex flex-col gap-3 p-5">
+                {primaryLinks.map((link) => (
+                  <li key={link.href}>
                     <a
-                      href={section.seeAllHref}
+                      href={link.href}
                       onClick={close}
-                      className={cn(
-                        sectionTitle,
-                        "hover:text-foreground flex items-center justify-between gap-3 transition-colors",
-                      )}
+                      className="text-foreground block text-base font-medium transition-opacity hover:opacity-70"
                     >
-                      {section.title}
-                      <HugeiconsIcon
-                        icon={ArrowDownRight01Icon}
-                        size={16}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
+                      {link.label}
                     </a>
-                  ) : (
-                    <p className={sectionTitle}>{section.title}</p>
-                  )}
-                  <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3">
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={APP_DEMO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={close}
+                    data-kobbe-event="Live demo"
+                    data-kobbe-event-source="mobile-menu"
+                    className="text-foreground flex items-center gap-1 text-base font-medium transition-opacity hover:opacity-70"
+                  >
+                    Live demo
+                    <HugeiconsIcon
+                      icon={ArrowUpRight01Icon}
+                      size={16}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              </ul>
+
+              {(docsNav
+                ? docsNav.map((group) => ({
+                    id: group.category,
+                    title: group.category,
+                    links: group.items,
+                  }))
+                : columns.filter((section) => !section.seeAllHref)
+              ).map((section) => (
+                <div key={section.id} className="p-5">
+                  <p className={sectionTitle}>{section.title}</p>
+                  <ul className="mt-3 flex flex-col gap-2.5">
                     {section.links.map((link) => (
                       <li key={link.href}>
                         <a
                           href={link.href}
                           onClick={close}
-                          className="text-foreground flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
+                          aria-current={
+                            "isActive" in link && link.isActive
+                              ? "page"
+                              : undefined
+                          }
+                          className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground flex items-center gap-2 text-sm transition-colors aria-[current=page]:font-medium"
                         >
                           {link.logo ? (
                             <img
