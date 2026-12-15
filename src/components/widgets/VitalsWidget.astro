@@ -225,7 +225,7 @@ const days = ["Nov 8", "Nov 12", "Nov 16", "Nov 20", "Nov 24", "Nov 28", "Dec 2"
           </div>
           {
             pages.map((row, i) => (
-              <div class:list={["grid grid-cols-3 rounded-sm px-2 py-2", i % 2 === 1 && "bg-dark-surface"]}>
+              <div class:list={["grid grid-cols-3 rounded-sm px-2 py-2", i % 2 === 1 && "bg-muted-surface/60"]}>
                 <span class="text-foreground truncate">{row.path}</span>
                 <span class="text-muted-foreground text-right">{row.p75}</span>
                 <span class="text-muted-foreground text-right">{row.samples}</span>

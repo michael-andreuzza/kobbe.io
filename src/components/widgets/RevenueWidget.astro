@@ -116,7 +116,7 @@ const coverage = [
             <tbody>
               {
                 products.map((product, i) => (
-                  <tr class:list={[i % 2 === 1 ? "bg-dark-surface" : ""]}>
+                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface/60" : ""]}>
                     <td class="text-foreground rounded-l-md px-3 py-2 font-medium">{product.name}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 sm:table-cell">{product.type}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 text-right md:table-cell">{product.orders}</td>
@@ -149,7 +149,7 @@ const coverage = [
             <tbody>
               {
                 coverage.map((row, i) => (
-                  <tr class:list={[i % 2 === 1 ? "bg-dark-surface" : ""]}>
+                  <tr class:list={[i % 2 === 1 ? "bg-muted-surface/60" : ""]}>
                     <td class="text-foreground rounded-l-md px-3 py-2">{row.outcome}</td>
                     <td class="text-muted-foreground hidden px-3 py-2 text-right sm:table-cell">{row.orders}</td>
                     <td class="text-foreground px-3 py-2 text-right font-medium max-md:rounded-r-md">{row.revenue}</td>

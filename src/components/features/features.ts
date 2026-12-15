@@ -36,7 +36,7 @@ export const featureGroups: FeatureGroup[] = [
         title: "Realtime visitors",
         description:
           "Who is on your site right now: live pages, sources, and countries, updating as it happens.",
-        href: "/docs/realtime-visitors",
+        href: "/features/realtime",
       },
       {
         title: "Pages, sources, and more",

@@ -151,7 +151,7 @@ const band = ([a, b, c]: number[]) => {
         </div>
         {
           breakdown.map((row, i) => (
-            <div class:list={["grid grid-cols-4 rounded-sm px-2 py-2", i % 2 === 1 && "bg-dark-surface"]}>
+            <div class:list={["grid grid-cols-4 rounded-sm px-2 py-2", i % 2 === 1 && "bg-muted-surface/60"]}>
               <span class="text-foreground">{row.step}</span>
               <span class="text-muted-foreground text-right">{steps[i]!.visitors}</span>
               <span class="text-muted-foreground text-right">{row.conversion}</span>

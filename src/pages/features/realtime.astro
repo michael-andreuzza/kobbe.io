@@ -1,0 +1,109 @@
+---
+/**
+ * Feature page for realtime visitors on the 12 column grid: the hero with the
+ * coded realtime page below it, three line illustrations for when realtime
+ * earns its place, and what the page shows. Every claim maps to
+ * /docs/realtime-visitors.
+ */
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import PingLines from "@/components/illustrations/PingLines.astro";
+import JourneyLines from "@/components/illustrations/JourneyLines.astro";
+import ScopesLines from "@/components/illustrations/ScopesLines.astro";
+import RealtimeWidget from "@/components/widgets/RealtimeWidget.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+
+const moments = [
+  {
+    lead: "Confirm the install",
+    body: "Open your site in another tab and watch yourself show up. No waiting for tomorrow's report.",
+    illustration: PingLines,
+  },
+  {
+    lead: "Watch a launch land",
+    body: "See which pages people open and where they came from while the post is still on the front page.",
+    illustration: JourneyLines,
+  },
+  {
+    lead: "Share it with a client",
+    body: "Public dashboard links can include realtime, read-only, or show only the realtime page.",
+    illustration: ScopesLines,
+  },
+];
+
+const signals = [
+  {
+    title: "Online now",
+    description: "Visitors with activity in the live window. They drop off when they go quiet.",
+  },
+  {
+    title: "Current pages",
+    description: "The paths people are viewing right now.",
+  },
+  {
+    title: "Live activity",
+    description: "Pageviews and custom events as they arrive.",
+  },
+  {
+    title: "Referrers",
+    description: "Where the people on your site right now came from.",
+  },
+  {
+    title: "Countries",
+    description: "Coarse location from the request edge, never a stored IP address.",
+  },
+  {
+    title: "Live map",
+    description: "Online visitors on a world map when location is available.",
+  },
+];
+---
+
+<BaseLayout
+  title="Realtime visitors: see who is on your site right now"
+  description="Kobbe shows who is on your site right now, what they are reading, and where they came from. Cookieless, with no IP addresses stored."
+  jsonLdBreadcrumbs={[
+    { name: "Features", item: "/features" },
+    { name: "Realtime visitors", item: "/features/realtime" },
+  ]}
+>
+  <section>
+    <RuleSection
+      heading="Who is on your site, right now"
+      headingTag="h1"
+      class="pt-6 lg:pt-8"
+    >
+      <RealtimeWidget slot="media" />
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Realtime shows the people on your site in the last few minutes: the
+        pages they are reading, the events they trigger, and where they came
+        from. Same privacy as the rest of Kobbe, so no names, profiles, or IP
+        addresses.
+      </Text>
+      <ArrowLink label="Read the docs" href="/docs/realtime-visitors" class="self-start" />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="For the moments you can't wait for a report">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        The count is approximate on purpose. It tells you that people are
+        there and where they are heading, not a billing-grade number.
+      </Text>
+      <IllustrationCards slot="full" items={moments} />
+    </RuleSection>
+  </section>
+
+  <section>
+    <RuleSection heading="Everything happening on one page">
+      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
+        Realtime is included on every plan, like everything else.
+      </Text>
+      <TextGrid slot="full" items={signals} />
+    </RuleSection>
+  </section>
+</BaseLayout>

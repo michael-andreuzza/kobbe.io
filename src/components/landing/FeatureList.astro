@@ -3,75 +3,19 @@ import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
+import { siteFeaturePages } from "@/lib/site-menu-columns";
 
 /**
  * Everything else: a full width three column list below the 12 column
  * heading, each item a hairline, a title, and a one-line description, linking
- * to its feature page, or the docs when it has none. The full catalog lives on
+ * to its feature page, the same list as the menu. The full catalog lives on
  * /features.
  */
-const listRows = [
-  {
-    title: "Funnels",
-    description: "See where visitors continue or drop off.",
-    href: "/features/funnels",
-  },
-  {
-    title: "Core Web Vitals",
-    description: "Real-user speed by page, device, and country.",
-    href: "/features/web-vitals",
-  },
-  {
-    title: "Search Console",
-    description: "The queries and rankings that bring people in.",
-    href: "/features/search-console",
-  },
-  {
-    title: "AI crawlers",
-    description: "How ChatGPT, Claude, and Perplexity read your site.",
-    href: "/features/ai-crawlers",
-  },
-  {
-    title: "Deploy notes",
-    description: "Every GitHub push marked on your traffic chart.",
-    href: "/docs/deploy-notes",
-  },
-  {
-    title: "Error tracking",
-    description: "JavaScript errors that cost you conversions.",
-    href: "/features/error-tracking",
-  },
-  {
-    title: "Traffic alerts",
-    description: "An email when traffic spikes, drops, or sales stop.",
-    href: "/docs/traffic-alerts",
-  },
-  {
-    title: "Realtime visitors",
-    description: "Who is on your site right now, and from where.",
-    href: "/docs/realtime-visitors",
-  },
-  {
-    title: "Bot filtering",
-    description: "Headless browsers and datacenter traffic stay out.",
-    href: "/features/bot-filtering",
-  },
-  {
-    title: "Shared dashboards",
-    description: "Read-only links for clients and teammates.",
-    href: "/docs/shared-dashboards",
-  },
-  {
-    title: "Data import",
-    description: "Your history from Google Analytics and 12 more.",
-    href: "/features/import",
-  },
-  {
-    title: "AI agents",
-    description: "Chat in Kobbe, or ask Cursor and Claude about your traffic.",
-    href: "/features/ai-agents",
-  },
-];
+const listRows = siteFeaturePages.map(({ label, description, href }) => ({
+  title: label,
+  description,
+  href,
+}));
 ---
 
 <section>

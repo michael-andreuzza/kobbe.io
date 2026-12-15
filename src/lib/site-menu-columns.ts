@@ -51,6 +51,11 @@ export const siteUseCasePages = [
 /** Feature pages for the sidebar's Features panel, with a one-line pitch. */
 export const siteFeaturePages = [
   {
+    href: "/features/realtime",
+    label: "Realtime visitors",
+    description: "Who is on your site right now, and from where.",
+  },
+  {
     href: "/features/revenue-attribution",
     label: "Revenue attribution",
     description: "See which pages and sources lead to a sale.",

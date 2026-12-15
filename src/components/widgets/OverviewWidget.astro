@@ -343,7 +343,7 @@ const peeking = [
                     class:list={[
                       "inline-flex h-7 shrink-0 items-center rounded-md px-2.5",
                       i === 0
-                        ? "bg-dark-surface text-foreground"
+                        ? "bg-muted-surface text-foreground"
                         : "text-muted-foreground",
                     ]}
                   >
@@ -352,7 +352,7 @@ const peeking = [
                 ))}
               </div>
               <span class="relative flex items-center justify-between gap-3 px-2 py-2 tabular-nums">
-                <span class="bg-dark-surface absolute inset-y-0.5 left-0 w-3/5 rounded-sm" />
+                <span class="bg-muted-surface absolute inset-y-0.5 left-0 w-3/5 rounded-sm" />
                 <span class="text-foreground relative">{card.row.label}</span>
                 <span class="text-muted-foreground relative">
                   {card.row.value}

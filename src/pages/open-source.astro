@@ -8,7 +8,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { LandingFaq } from "@/components/landing/landing-faq";
-import { LinkBackSnippet } from "@/components/sections/link-back-snippet";
 import { OpenSourceApplyForm } from "@/components/sections/open-source-apply-form";
 
 const groups = [
@@ -30,20 +29,19 @@ const groups = [
 const steps = [
   {
     title: "Add the link",
-    description:
-      "Paste this line in your README, docs, or footer, or embed the Powered by Kobbe widget from Settings → Sharing on your site.",
+    description: "Link to kobbe.io in your README, docs, or footer.",
   },
   {
     title: "Apply",
-    description: "Sign up with your project's site, then send the form.",
+    description: "Sign up, then send the form.",
   },
   {
-    title: "We check the repo and the link",
-    description: "We check the license, stars, recent activity, your link, and that the site sells nothing, by hand. We reply within a few days.",
+    title: "We review it",
+    description: "By hand, within a few days.",
   },
   {
-    title: "The free plan switches on",
-    description: "Your workspace moves to the open source plan. Keep the link up and you're done.",
+    title: "You're on the free plan",
+    description: "Keep the link up.",
   },
 ];
 
@@ -110,14 +108,14 @@ const faq = [
         Building something open source? Kobbe hosts your analytics for free, in exchange for a link back.
       </Text>
       <div slot="full" class="grid gap-10 lg:grid-cols-2">
-        <div class="space-y-6">
+        <div class="space-y-8">
           {
             groups.map((group) => (
               <div>
                 <Text tag="h2" variant="textSM" class="text-foreground font-medium">
                   {group.title}
                 </Text>
-                <ul class="mt-2 space-y-1.5" role="list">
+                <ul class="mt-3 space-y-2" role="list">
                   {group.items.map((item) => (
                     <li class="text-muted-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
                       {item}
@@ -131,20 +129,14 @@ const faq = [
             <Text tag="h2" variant="textSM" class="text-foreground font-medium">
               How it works
             </Text>
-            <ol class="mt-2 space-y-3" role="list">
+            <ol class="mt-3 space-y-2" role="list">
               {
                 steps.map((step, index) => (
-                  <li class="text-sm">
-                    <p class="text-foreground">
-                      <span class="text-muted-foreground tabular-nums">{index + 1}. </span>
-                      {step.title}
-                    </p>
-                    <p class="text-muted-foreground mt-0.5 text-pretty">{step.description}</p>
-                    {index === 0 && (
-                      <div class="pt-3">
-                        <LinkBackSnippet client:visible />
-                      </div>
-                    )}
+                  <li class="text-muted-foreground flex gap-2 text-sm text-pretty">
+                    <span class="tabular-nums">{index + 1}.</span>
+                    <span>
+                      <span class="text-foreground">{step.title}</span>: {step.description}
+                    </span>
                   </li>
                 ))
               }

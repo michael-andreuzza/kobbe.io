@@ -135,7 +135,7 @@ const cards: Card[] = [
                   <span
                     class:list={[
                       "inline-flex h-7 shrink-0 items-center rounded-md px-2.5",
-                      tab === card.active ? "bg-dark-surface text-foreground" : "text-muted-foreground",
+                      tab === card.active ? "bg-muted-surface text-foreground" : "text-muted-foreground",
                     ]}
                   >
                     {tab}
@@ -146,7 +146,7 @@ const cards: Card[] = [
                 {card.rows.map((row, i) => (
                   <li class="relative">
                     <span
-                      class="bg-dark-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
+                      class="bg-muted-surface absolute inset-y-0.5 left-0 origin-left rounded-sm motion-safe:animate-widget-grow"
                       style={`animation-delay: ${card.delay + 150 + i * 70}ms; width: ${Math.max((row.value / max) * 60, 14)}%`}
                       aria-hidden="true"
                     />
