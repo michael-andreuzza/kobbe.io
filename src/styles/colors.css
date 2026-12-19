@@ -1,5 +1,6 @@
 /*
- * Kobbe marketing palette: warm paper neutrals, matching the app.
+ * Kobbe marketing palette: black, white, and greys. Only brand logos keep
+ * their colours.
  *
  * Light fills: background → muted-surface → border
  * Dark fills: dark-background (= foreground)
@@ -10,28 +11,28 @@
  */
 @theme {
   /* Light fills */
-  --color-background: oklch(0.98 0.002 84.559);
+  --color-background: oklch(1 0 0);
   --color-surface: var(--color-background);
   --color-card: oklch(1 0 0);
-  --color-muted-surface: oklch(0.965 0.004 84.559);
-  --color-dark-surface: oklch(0.94 0.006 84.567);
-  --color-border: oklch(0.912 0.006 84.559);
+  --color-muted-surface: oklch(0.97 0 0);
+  --color-dark-surface: oklch(0.94 0 0);
+  --color-border: oklch(0.92 0 0);
   /* Text */
-  --color-foreground: oklch(0.145 0 0);
-  --color-muted-foreground: oklch(0.556 0.008 84.559);
+  --color-foreground: oklch(0 0 0);
+  --color-muted-foreground: oklch(0.55 0 0);
   /* Dark fills */
   --color-dark-background: var(--color-foreground);
   /* Status — docs notification cards */
-  --color-destructive: oklch(0.566 0.197 12.263);
-  --color-caution: oklch(0.7 0.17 45);
-  --color-warning: oklch(0.661 0.121 71.707);
-  --color-info: oklch(0.565 0.098 243.005);
-  --color-success: oklch(0.565 0.11 164.584);
+  --color-destructive: oklch(0.3 0 0);
+  --color-caution: oklch(0.45 0 0);
+  --color-warning: oklch(0.5 0 0);
+  --color-info: oklch(0.4 0 0);
+  --color-success: oklch(0.35 0 0);
   /* Brand */
-  --color-brand: oklch(0.49 0.091 241.534);
+  --color-brand: oklch(0 0 0);
   /* Charts, matching the app */
-  --color-chart-revenue: oklch(0.5 0.065 108);
-  --color-chart-performance: oklch(0.748 0.161 56.883);
-  --color-chart-performance-strong: oklch(0.56 0.14 52);
-  --color-chart-performance-soft: oklch(0.84 0.09 62);
+  --color-chart-revenue: oklch(0.6 0 0);
+  --color-chart-performance: oklch(0.55 0 0);
+  --color-chart-performance-strong: oklch(0.3 0 0);
+  --color-chart-performance-soft: oklch(0.8 0 0);
 }
