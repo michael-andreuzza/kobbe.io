@@ -48,6 +48,15 @@ For **Polar**, you can also add an optional [organization access token](/docs/re
 
 For **Revolut**, Kobbe reads the order description from the Merchant API after `ORDER_COMPLETED` webhooks. See [Revolut revenue attribution](/docs/revenue-attribution-revolut#merchant-api-secret) for the required Merchant API secret setup.
 
+## Choose which products count
+
+Every product counts toward revenue by default, including new ones. If your payment account also sells things you don't want in this site's numbers, stop counting them:
+
+- On this page, open the row menu in **Revenue by product** and select **Stop counting product**.
+- Or turn the product off under **Site settings → Integrations → Revenue → Products**.
+
+A stopped product's sales and refunds leave every revenue number: the KPIs, attribution, breakdowns, the overview dashboard, reports, and sale alerts. It applies to past orders too, because Kobbe filters at query time. The product stays at the bottom of **Revenue by product**, greyed out and marked **Not counted**, so you can select **Count product again** at any time.
+
 ### Recent refunds
 
 When refunds exist in the range, a **Recent refunds** card lists each refund with its date, product, order ID, and amount. Refunds arrive through your payment provider's webhook. For Polar, select the `refund.created` event schema (see [Polar revenue attribution](/docs/revenue-attribution-polar#refunds)).

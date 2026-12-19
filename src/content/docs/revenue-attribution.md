@@ -79,6 +79,8 @@ Once webhooks are flowing, open the [Revenue](/docs/revenue) page in the sidebar
 
 If your checkout ends on a thank-you page, add it under **Settings → Exclusions → Revenue attribution** so it never claims last-touch credit for the purchase. Details in [Exclude thank-you pages](/docs/revenue#exclude-thank-you-pages).
 
+If your payment account sells products that don't belong to this site, stop counting them. See [Choose which products count](/docs/revenue#choose-which-products-count).
+
 ## Related docs
 
 - [Revenue page](/docs/revenue)
