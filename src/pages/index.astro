@@ -1,18 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/landing/Hero.astro";
-import ProductShowcase from "@/components/landing/ProductShowcase.astro";
 import SetupSection from "@/components/landing/SetupSection.astro";
 import WhyKobbe from "@/components/landing/WhyKobbe.astro";
-import AiCrawlersWidget from "@/components/widgets/AiCrawlersWidget.astro";
-import AskWidget from "@/components/widgets/AskWidget.astro";
-import BotsWidget from "@/components/widgets/BotsWidget.astro";
-import ErrorsWidget from "@/components/widgets/ErrorsWidget.astro";
-import FunnelWidget from "@/components/widgets/FunnelWidget.astro";
-import RealtimeWidget from "@/components/widgets/RealtimeWidget.astro";
-import RevenueWidget from "@/components/widgets/RevenueWidget.astro";
-import SearchWidget from "@/components/widgets/SearchWidget.astro";
-import VitalsWidget from "@/components/widgets/VitalsWidget.astro";
+import FeatureList from "@/components/landing/FeatureList.astro";
 import LandingPricing from "@/components/landing/LandingPricing.astro";
 import Faq from "@/components/landing/Faq.astro";
 ---
@@ -22,26 +13,7 @@ import Faq from "@/components/landing/Faq.astro";
   description="Privacy and revenue-first web analytics. See which pages and campaigns make you money. Kobbe connects Stripe, Polar, Paddle and more to your traffic, filters out bots, and needs no cookies or banners."
 >
   <Hero />
-  <ProductShowcase
-    heading="See which pages and sources lead to a sale. Every number comes from real visitors, never bots."
-    features={[
-      { title: "Realtime visitors", href: "/features/realtime", body: "Who is on your site right now, and from where.", widget: RealtimeWidget },
-      { title: "Revenue attribution", href: "/features/revenue-attribution", body: "See which pages and sources lead to a sale.", widget: RevenueWidget },
-      { title: "Funnels and goals", href: "/features/funnels", body: "See where visitors continue or drop off.", widget: FunnelWidget },
-      { title: "Search Console", href: "/features/search-console", body: "Search queries beside your traffic.", widget: SearchWidget },
-      { title: "Bot filtering", href: "/features/bot-filtering", body: "Headless browsers and datacenter traffic stay out.", widget: BotsWidget },
-    ]}
-  />
-  <ProductShowcase
-    reverse
-    heading="Know when a page gets slow or a script breaks, and which AI reads your site."
-    features={[
-      { title: "Core Web Vitals", href: "/features/web-vitals", body: "Real-user speed for every page.", widget: VitalsWidget },
-      { title: "Error tracking", href: "/features/error-tracking", body: "JavaScript errors that cost you conversions.", widget: ErrorsWidget },
-      { title: "AI crawlers", href: "/features/ai-crawlers", body: "How ChatGPT, Claude, and Perplexity read your site.", widget: AiCrawlersWidget },
-      { title: "Ask Kobbe and AI agents", href: "/features/ai-agents", body: "Ask about your traffic in Kobbe or your own agent.", widget: AskWidget },
-    ]}
-  />
+  <FeatureList />
   <SetupSection />
   <WhyKobbe />
   <LandingPricing />
