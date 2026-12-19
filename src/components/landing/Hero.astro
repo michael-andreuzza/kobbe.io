@@ -1,7 +1,6 @@
 ---
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import HeroFrieze from "@/components/landing/HeroFrieze.astro";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import { Button } from "@/components/ui/button";
 import LexingtonLogo from "@/images/customers/lexington.svg";
@@ -16,8 +15,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
       variant="displayMD"
       class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
     >
-      Your best marketing might be<br class="hidden lg:block" /> a page you forgot
-      about.
+      Your traffic measured.<br /> Your visitors anonymous.
     </Text>
     <div class="-mt-4 grid gap-10 lg:grid-cols-2">
       <div class="flex flex-col gap-8">
@@ -26,9 +24,8 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
           variant="textBase"
           class="text-muted-foreground max-w-md leading-relaxed text-pretty"
         >
-          Kobbe is a web analytics tool that ties revenue to the pages and
-          sources behind it, so the old post that keeps selling finally gets credit. It would rather miss a sale
-          than follow a person. No cookies, no banner, no bots.
+          Web analytics that ties revenue to the pages and sources behind it.
+          No cookies, no banner, no bots.
         </Text>
         <div class="flex flex-wrap gap-2 lg:hidden">
           <Button
@@ -63,13 +60,7 @@ import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
     </div>
   </Wrapper>
 
-  <div>
-    <Wrapper variant="grid">
-      <OverviewWidget />
-    </Wrapper>
-    {/* The crowd stands in front of the dashboard's faded bottom edge. */}
-    <div class="relative z-1 -mt-24 overflow-x-clip lg:-mt-40">
-      <HeroFrieze />
-    </div>
-  </div>
+  <Wrapper variant="grid">
+    <OverviewWidget />
+  </Wrapper>
 </section>

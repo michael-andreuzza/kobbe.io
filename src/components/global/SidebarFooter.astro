@@ -4,11 +4,7 @@
  * copyright bar. The trial button only shows below lg, where there is no
  * sidebar.
  */
-import { Image } from "astro:assets";
-
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
-import village from "@/images/illustrations/watercolour-village-boatless.webp";
-import boat from "@/images/illustrations/village-boat.webp";
 import LogoQuad from "@/components/assets/LogoQuad.astro";
 import { Button } from "@/components/ui/button";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
@@ -109,57 +105,13 @@ const columns: { title: string; links: FooterLink[] }[] = [
     </div>
   </Wrapper>
 
-  {/* The boat is a separate sprite so it can bob on its mooring; the base
-      image has water cloned over the hull. */}
-  <div class="relative">
-    <Image
-      src={village}
-      alt=""
-      class="pointer-events-none aspect-3/1 w-full object-cover object-bottom"
-      widths={[768, 1280, 1920, 2560]}
-      sizes="100vw"
-      loading="lazy"
-    />
-    <Image
-      src={boat}
-      alt=""
-      class="footer-boat pointer-events-none absolute"
-      loading="lazy"
-    />
-    <Wrapper variant="default" class="absolute inset-x-0 bottom-4 lg:bottom-6">
-      <div
-        class="text-foreground flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs font-medium"
-      >
-        <span>© 2026 Kobbe. All rights reserved.</span>
-        <span>Made in Åland Islands, Finland. EU</span>
-      </div>
-    </Wrapper>
-  </div>
+  <Wrapper variant="default" class="pt-12 pb-6">
+    <div
+      class="text-foreground flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs font-medium"
+    >
+      <span>© 2026 Kobbe. All rights reserved.</span>
+      <span>Made in Åland Islands, Finland. EU</span>
+    </div>
+  </Wrapper>
 </footer>
 
-<style>
-  /* Sprite box: 290x94 at (1620,619) in the 2560x853 drawing, as
-     percentages so it tracks the responsive image. */
-  .footer-boat {
-    left: 63.28%;
-    top: 72.57%;
-    width: 11.33%;
-    transform-origin: 50% 100%;
-    animation: footer-boat-bob 4s ease-in-out infinite alternate;
-  }
-
-  @keyframes footer-boat-bob {
-    from {
-      transform: translateY(3%) rotate(1deg);
-    }
-    to {
-      transform: translateY(-6%) rotate(-1.2deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .footer-boat {
-      animation: none;
-    }
-  }
-</style>

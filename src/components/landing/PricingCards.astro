@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import gullCoin from "@/images/illustrations/spot-gull-coin.webp";
 import Text from "@/components/foundations/elements/Text.astro";
 import { Button } from "@/components/ui/button";
 import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
@@ -17,14 +15,6 @@ const openSourceItems = [
     class="bg-background shadow-panel-lifted text-foreground relative flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
     aria-label="Pricing plans"
   >
-    <Image
-      src={gullCoin}
-      alt=""
-      widths={[160, 320]}
-      sizes="64px"
-      loading="lazy"
-      class="pointer-events-none absolute right-8 bottom-full w-16"
-    />
     <PricingPlansPanel client:load />
   </article>
   <article

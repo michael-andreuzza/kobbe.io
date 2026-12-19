@@ -1,0 +1,170 @@
+---
+/**
+ * Product showcase: one widget beside a heading and a list of features.
+ * `reverse` puts the widget on the left. The active feature shows its
+ * description and its widget; the list advances on its own while in view, with a hairline that fills as the
+ * timer runs. Clicking a feature selects it. No auto-advance under reduced
+ * motion.
+ */
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+
+interface Props {
+  heading: string;
+  features: { title: string; body: string; href: string; widget: any }[];
+  reverse?: boolean;
+}
+
+const { heading, features, reverse = false } = Astro.props;
+---
+
+<section class="pt-16 pb-24 lg:pt-24" data-showcase>
+  <Wrapper variant="wide" class="grid gap-12 lg:grid-cols-12 lg:gap-12">
+    <div
+      class:list={[
+        "flex items-center lg:col-span-8",
+        !reverse && "lg:order-last",
+      ]}
+    >
+      {
+        features.map((feature, i) => {
+          const Widget = feature.widget;
+          return (
+            <div
+              class:list={["w-full", i === 0 ? "" : "hidden"]}
+              data-showcase-panel={i}
+            >
+              <Widget />
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div class="flex flex-col justify-center lg:col-span-4">
+      <Text
+        tag="h2"
+        variant="displayXS"
+        class="max-w-md leading-tight font-medium tracking-tight text-balance"
+      >
+        {heading}
+      </Text>
+      <ul class="mt-10 flex flex-col" role="list">
+        {
+          features.map((feature, i) => (
+            <li class="group/item border-border relative border-t">
+              <span
+                class:list={[
+                  "progress bg-foreground absolute -top-px left-0 h-px",
+                  i === 0 ? "is-running" : "",
+                ]}
+                aria-hidden="true"
+                data-showcase-progress
+              />
+              <button
+                type="button"
+                class="group w-full py-3.5 text-left"
+                aria-expanded={i === 0 ? "true" : "false"}
+                data-showcase-item={i}
+              >
+                <Text
+                  tag="span"
+                  variant="textBase"
+                  class="text-muted-foreground group-aria-expanded:text-foreground block font-medium transition-colors"
+                >
+                  {feature.title}
+                </Text>
+                <Text
+                  tag="span"
+                  variant="textSM"
+                  class="text-muted-foreground mt-1 hidden max-w-sm text-pretty group-aria-expanded:block"
+                >
+                  {feature.body}
+                </Text>
+              </button>
+              <div class="hidden pb-4 group-has-[[aria-expanded=true]]/item:block">
+                <ArrowLink label="Learn more" href={feature.href} />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Wrapper>
+</section>
+
+<style>
+  .progress {
+    width: 0;
+  }
+
+  .progress.is-running {
+    animation: showcase-progress var(--showcase-duration, 7s) linear forwards;
+  }
+
+  @keyframes showcase-progress {
+    to {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress.is-running {
+      animation: none;
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const DURATION = 7000;
+
+  function mount(root: HTMLElement) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = "true";
+
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-showcase-item]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-showcase-panel]"));
+    const bars = Array.from(root.querySelectorAll<HTMLElement>("[data-showcase-progress]"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = 0;
+    let timer = 0;
+    let visible = false;
+
+    const select = (index: number) => {
+      active = index;
+      items.forEach((item, i) => item.setAttribute("aria-expanded", String(i === index)));
+      panels.forEach((panel, i) => panel.classList.toggle("hidden", i !== index));
+      bars.forEach((bar, i) => {
+        bar.classList.remove("is-running");
+        if (i === index) {
+          void bar.offsetWidth;
+          bar.classList.add("is-running");
+        }
+      });
+      schedule();
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (reduce || !visible) return;
+      timer = window.setTimeout(() => select((active + 1) % items.length), DURATION);
+    };
+
+    items.forEach((item, i) => item.addEventListener("click", () => select(i)));
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) select(active);
+      else window.clearTimeout(timer);
+    }).observe(root);
+  }
+
+  function bind() {
+    document.querySelectorAll<HTMLElement>("[data-showcase]").forEach(mount);
+  }
+
+  document.addEventListener("astro:page-load", bind);
+  bind();
+</script>

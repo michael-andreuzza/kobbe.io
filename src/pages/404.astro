@@ -2,16 +2,14 @@
 /**
  * Not found page: one viewport, no chrome, no scroll. The missing address
  * beside a short apology, a note that the miss landed in Kobbe's own 404
- * report, a way home, and the pilot station filling the rest.
+ * report, and a way home.
  */
-import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import { Button } from "@/components/ui/button";
-import pilotStation from "@/images/illustrations/pilot-station.webp";
 ---
 
 <BaseLayout title="Not found: Kobbe" noindex nofollow nav={false} footer={false}>
@@ -37,14 +35,6 @@ import pilotStation from "@/images/illustrations/pilot-station.webp";
       </p>
       <Button slot="action" label="Back to home" href="/" />
     </RuleSection>
-    <Image
-      src={pilotStation}
-      alt=""
-      class="pointer-events-none absolute inset-x-0 bottom-0 w-full"
-      widths={[768, 1280, 1920, 2560]}
-      sizes="100vw"
-      loading="eager"
-    />
   </section>
 </BaseLayout>
 
