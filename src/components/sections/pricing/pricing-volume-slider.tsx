@@ -81,11 +81,11 @@ export function PricingVolumeSlider({
     <div className={cn("min-w-0", className)}>
       <div
         ref={trackRef}
-        className="group relative h-12 w-full touch-none cursor-grab active:cursor-grabbing"
+        className="group relative h-6 w-full touch-none cursor-grab active:cursor-grabbing"
         onPointerDown={handleTrackPointerDown}
         onPointerMove={handleTrackPointerMove}
       >
-        <div className="bg-background absolute inset-0 overflow-hidden rounded-lg">
+        <div className="bg-background absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full">
           <motion.div
             aria-hidden="true"
             className="bg-foreground absolute inset-y-0 left-0"
@@ -100,7 +100,7 @@ export function PricingVolumeSlider({
             <span
               key={tier.key}
               className={cn(
-                "absolute top-1/2 z-1 h-2.5 w-px -translate-y-1/2 rounded-full transition-colors duration-200",
+                "absolute top-1/2 z-1 size-1 -translate-y-1/2 rounded-full transition-colors duration-200",
                 pricingSliderTierStopOffsetClass(index, maxIndex),
                 index <= value ? "bg-transparent" : "bg-muted-foreground/45",
               )}
@@ -120,7 +120,7 @@ export function PricingVolumeSlider({
             animate={{ left: `${stopPercent}%` }}
             transition={reduceMotion ? { duration: 0 } : fillSpring}
           >
-            <span className="bg-background block h-6 w-1.5 rounded-full shadow-sm" />
+            <span className="bg-foreground ring-muted-surface block size-4 rounded-full shadow-sm ring-4" />
           </motion.span>
         </div>
 
@@ -139,7 +139,7 @@ export function PricingVolumeSlider({
         />
       </div>
 
-      <div className="relative mt-2 h-4 w-full" aria-hidden="true">
+      <div className="relative mt-3 h-4 w-full" aria-hidden="true">
         {scaleLabels.map((label, scaleIndex) => {
           const tierIndex = scaleIndex - 1;
           const isSelected = scaleIndex > 0 && tierIndex === value;
