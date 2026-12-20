@@ -1,15 +1,16 @@
 ---
 /**
- * Docs pages with the docs groups in the site sidebar: one reading column on
- * the content's left edge (lined up with the footer and other pages) with the
- * two-tone group line, the doc title, the article, and the previous and next
- * doc, plus an "On this page" list on the right edge on wide screens.
+ * Docs pages under the site header: the docs groups in a sticky column on
+ * the left, one reading column with the two-tone group line, the doc title,
+ * the article, and the previous and next doc, plus an "On this page" list on
+ * the right edge on wide screens.
  */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
 import ToCScript from "@/components/foundations/scripts/ToCScript.astro";
@@ -101,6 +102,14 @@ const currentGroup = groupedNavLinks.find((group) =>
 >
   <Wrapper variant="grid" class="py-24">
     <div class="flex justify-between gap-16">
+      <aside class="hidden w-52 shrink-0 lg:block" data-sidebar>
+        <nav
+          class="sticky top-20 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain pb-8"
+          aria-label="Docs"
+        >
+          <DocsNav groups={groupedNavLinks} />
+        </nav>
+      </aside>
       <article class="flex max-w-3xl min-w-0 flex-1 flex-col">
         <header class="border-border flex flex-col gap-4 border-b pb-8">
           <Text tag="p" variant="textSM" class="text-muted-foreground">
