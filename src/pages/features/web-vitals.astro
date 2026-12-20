@@ -1,14 +1,15 @@
 ---
 /**
- * Feature page for Core Web Vitals on the 12 column grid: the coded
- * Performance page over the heading, three line illustrations for the
+ * Feature page for Core Web Vitals on the 12 column grid: the photo hero
+ * with the coded Performance page on it, three line illustrations for the
  * slowest pages, the breakdowns, and p75, then the metrics Kobbe collects.
  * Every claim maps to /docs/performance-web-vitals.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import FeatureHero from "@/components/features/FeatureHero.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import PercentileLines from "@/components/illustrations/PercentileLines.astro";
@@ -52,28 +53,33 @@ const metrics = [
     { name: "Core Web Vitals", item: "/features/web-vitals" },
   ]}
 >
+  <FeatureHero
+    name="Core Web Vitals"
+    title="Find the slow pages before your visitors leave them"
+    description="Lab scores test one fast machine. Kobbe measures Core Web Vitals on your real visitors, and shows which pages feel slow, on which devices, right beside your traffic."
+  >
+    <ArrowLink slot="actions" label="Read the docs" href="/docs/performance-web-vitals" />
+    <VitalsWidget />
+  </FeatureHero>
+
   <section>
-    <RuleSection
-      heading="Find the slow pages before your visitors leave them"
-      headingTag="h1"
-      class="pt-6 lg:pt-8"
-    >
-      <VitalsWidget slot="media" />
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Lab scores test one fast machine. Kobbe measures Core Web Vitals on your real visitors, and shows which pages feel slow, on which devices, right beside your traffic.
+    <SectionGrid lead="Measured on real visitors," title="and ranked so the worst pages come first.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        See who is waiting, and on which page
       </Text>
-      <ArrowLink label="Read the docs" href="/docs/performance-web-vitals" class="self-start" />
       <IllustrationCards slot="full" items={features} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="Five numbers that decide how fast a page feels">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Performance tracking is off until you add one attribute to the full
-        tracker, and each sample it sends counts toward your monthly usage.
+    <SectionGrid
+      lead="Performance tracking is off until you add one attribute"
+      title="to the full tracker, and each sample it sends counts toward your monthly usage."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Five numbers that decide how fast a page feels
       </Text>
-      <TextGrid slot="full" items={metrics} />
-    </RuleSection>
+      <TextGrid items={metrics} columns={2} />
+    </SectionGrid>
   </section>
 </BaseLayout>
