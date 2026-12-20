@@ -1,13 +1,15 @@
 ---
 /**
  * Feature page for bot filtering on the 12 column grid: the hero with the
- * coded Sources card on its Bots tab below it, three line illustrations for how the filtering
- * behaves, and every check a request has to pass. Every claim maps to /docs/bot-filtering.
+ * coded Sources card on its Bots tab on the hero photo, three line
+ * illustrations for how the filtering behaves, and every check a request has
+ * to pass. Every claim maps to /docs/bot-filtering.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import FeatureHero from "@/components/features/FeatureHero.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import AutomationLines from "@/components/illustrations/AutomationLines.astro";
@@ -74,37 +76,36 @@ const checks = [
     { name: "Bot filtering", item: "/features/bot-filtering" },
   ]}
 >
-  <section>
-    <RuleSection
-      heading="A smaller number you can believe"
-      headingTag="h1"
-      class="pt-6 lg:pt-8"
-    >
-      <BotsWidget slot="media" />
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Most analytics would rather show you a big number. Kobbe checks every request for bot signals before anything is stored, so crawlers, scrapers, and headless browsers never count, and never eat your quota.
-      </Text>
-      <ArrowLink label="Read the docs" href="/docs/bot-filtering" class="self-start" />
-    </RuleSection>
-  </section>
+  <FeatureHero
+    name="Bot filtering"
+    title="A smaller number you can believe"
+    description="Most analytics would rather show you a big number. Kobbe checks every request for bot signals before anything is stored, so crawlers, scrapers, and headless browsers never count, and never eat your quota."
+  >
+    <ArrowLink slot="actions" label="Read the docs" href="/docs/bot-filtering" />
+    <BotsWidget />
+  </FeatureHero>
 
   <section>
-    <RuleSection heading="Judged by behavior, not by costume">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Modern scrapers run real browsers and rotate IPs. Kobbe ignores what
-        they claim to be and watches how and where they run.
+    <SectionGrid
+      lead="Modern scrapers run real browsers and rotate IPs."
+      title="Kobbe ignores what they claim to be and watches how and where they run."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Judged by behavior, not by costume
       </Text>
       <IllustrationCards slot="full" items={features} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="Seven doors, and a visit has to pass all of them">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Filtered hits are dropped before anything is stored, and never touch
-        your quota.
+    <SectionGrid
+      lead="Filtered hits are dropped before anything is stored,"
+      title="and never touch your quota."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Seven doors, and a visit has to pass all of them
       </Text>
-      <TextGrid slot="full" items={checks} />
-    </RuleSection>
+      <TextGrid items={checks} columns={2} />
+    </SectionGrid>
   </section>
 </BaseLayout>
