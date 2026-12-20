@@ -11,6 +11,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import LogoLinkList from "@/components/sections/LogoLinkList.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/features/revenue-attribution.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import CheckoutLines from "@/components/illustrations/CheckoutLines.astro";
@@ -91,6 +92,8 @@ const dailyFeatures = [
 >
   <FeatureHero
     name="Revenue attribution"
+    image={painting}
+    alt="Two figures in a Renaissance painting follow a trail of gold coins in sneakers, back to a doorway in an old villa"
     title="Your most visited page may not be your best one"
     description="Connect your payment provider, and Kobbe ties sales to the page, source, and campaign that brought them in. Some of your quietest pages are doing the most work."
   >
