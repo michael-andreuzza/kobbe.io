@@ -92,12 +92,20 @@ const faq = [
   </FeatureHero>
 
   <section>
-    <SectionGrid lead="Counted, never remembered," title="and nothing stored that points back to a person.">
+    <SectionGrid lead="Visits, sources, and conversions," title="counted without storing anything that points back to a person.">
       <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
-        What Kobbe leaves out, on every plan
+        How Kobbe counts without cookies
       </Text>
-      <TextGrid items={features} />
       <IllustrationCards slot="full" items={highlights} />
+    </SectionGrid>
+  </section>
+
+  <section>
+    <SectionGrid lead="The same on every plan," title="with nothing to switch on.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        What Kobbe leaves out
+      </Text>
+      <TextGrid items={features} columns={2} />
     </SectionGrid>
   </section>
 
