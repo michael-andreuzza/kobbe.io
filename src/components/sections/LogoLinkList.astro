@@ -1,6 +1,6 @@
 ---
 /**
- * A full list of brands as link rows in the all features page style: a small
+ * A full list of brands as link rows spaced like TextGrid items: a small
  * logo, the name, and an arrow to its guide, three across on desktop, or
  * `columns` 2 for the right side of a SectionGrid.
  */
@@ -8,6 +8,7 @@ import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import BrandLogo from "@/components/foundations/BrandLogo.astro";
+import Text from "@/components/foundations/elements/Text.astro";
 
 interface Props {
   items: { label: string; src: string; href: string }[];
@@ -20,7 +21,7 @@ const { items, columns = 3, class: className = "" } = Astro.props;
 
 <ul
   class:list={[
-    "grid gap-x-8 text-sm sm:grid-cols-2",
+    "grid gap-x-8 gap-y-8 sm:grid-cols-2",
     columns === 3 && "lg:grid-cols-3",
     className,
   ]}
@@ -28,10 +29,14 @@ const { items, columns = 3, class: className = "" } = Astro.props;
 >
   {
     items.map((item) => (
-      <li class="border-border border-t">
-        <a href={item.href} class="group flex items-center gap-3 py-3">
-          <BrandLogo src={item.src} class="size-5 rounded-[20%] object-contain" width={20} height={20} />
-          <span class="text-foreground grow font-medium">{item.label}</span>
+      <li class="border-border border-t pt-4">
+        <a href={item.href} class="group flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2">
+            <BrandLogo src={item.src} class="size-5 rounded-[20%] object-contain" width={20} height={20} />
+            <Text tag="span" variant="textBase" class="text-foreground font-medium">
+              {item.label}
+            </Text>
+          </span>
           <HugeiconsIcon
             icon={ArrowDownRight01Icon}
             size={16}
