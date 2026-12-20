@@ -6,7 +6,7 @@ import TextGrid from "@/components/sections/TextGrid.astro";
 import { siteFeaturePages } from "@/lib/site-menu-columns";
 
 /**
- * Everything else: a full width three column list below the 12 column
+ * Everything else: a two column list on the right of the 12 column
  * heading, each item a hairline, a title, and a one-line description, linking
  * to its feature page, the same list as the menu. The full catalog lives on
  * /features.
@@ -26,7 +26,7 @@ const listRows = siteFeaturePages.map(({ label, description, href }) => ({
     <Text tag="p" variant="displayMD" class="text-pretty lg:text-balance">
       Nobody likes finding the feature they need on the next plan up
     </Text>
+    <TextGrid items={listRows} columns={2} />
     <ArrowLink slot="actions" label="See all features" href="/features" />
-    <TextGrid slot="full" items={listRows} />
   </SectionGrid>
 </section>
