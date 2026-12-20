@@ -52,7 +52,7 @@ const { groups, quickLinks = true } = Astro.props;
             data-docs-nav-group={group.category}
             data-active-group={active ? "" : undefined}
           >
-            <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground flex cursor-pointer list-none items-center justify-between transition-colors [&::-webkit-details-marker]:hidden">
+            <summary class="text-muted-foreground hover:text-foreground group-open:text-foreground focus-visible:outline-ring flex cursor-pointer list-none rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-2 items-center justify-between transition-colors [&::-webkit-details-marker]:hidden">
               {group.category}
               <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} className="shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
             </summary>

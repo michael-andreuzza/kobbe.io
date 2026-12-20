@@ -100,6 +100,12 @@ const links = [
 <script>
   // Re-bind on every swap; the ClientRouter replaces the document.
   function bindDocsMenu() {
+    // Below lg the menu opens with every group closed, the current one too.
+    if (!window.matchMedia("(min-width: 64rem)").matches) {
+      document
+        .querySelectorAll<HTMLDetailsElement>("#docs-sidebar details[open]")
+        .forEach((group) => (group.open = false));
+    }
     const toggle = document.querySelector<HTMLButtonElement>("[data-docs-menu-toggle]");
     const sidebar = document.getElementById("docs-sidebar");
     if (!toggle || !sidebar || toggle.dataset.bound) return;
