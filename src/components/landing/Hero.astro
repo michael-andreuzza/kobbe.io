@@ -10,7 +10,7 @@ import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
-import heroImage from "@/images/home/hero.jpg";
+import heroImage from "@/images/home/painting.jpg";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 import { APP_DEMO_URL } from "@/lib/site-mega-menu";
 
@@ -73,7 +73,7 @@ const [latest] = (await getCollection("changelog")).sort(
   </Wrapper>
   <ParallaxImage
     src={heroImage}
-    alt="A woman reading her site's numbers on a laptop in a bright studio"
+    alt="Two figures in a Renaissance painting leap through a garden in sneakers, one holding a cookie, the other a coin"
     loading="eager"
     priority
     class="py-10 sm:py-16 lg:py-24"
