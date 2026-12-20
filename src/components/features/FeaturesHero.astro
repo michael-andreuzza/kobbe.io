@@ -1,19 +1,25 @@
 ---
 /**
- * Page opener for /features in the rule layout.
+ * Page opener for /features on the 12 column grid, like the landing hero:
+ * the lead sentence on the left four columns, the h1 and intro on the right.
  */
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 ---
 
 <section>
-  <RuleSection
-    heading="The cheapest plan is not a worse product"
-    headingTag="h1"
-  >
-    <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-      No feature gates and no enterprise tier. You choose how much traffic, not
-      how much Kobbe. Each feature links to the docs that explain how it works.
+  <Wrapper variant="grid" class="gap-y-12 pt-16 lg:pt-24">
+    <Text tag="p" variant="textSM" class="text-muted-foreground order-2 max-w-56 lg:order-1 lg:col-span-4 lg:mt-2">
+      <span class="text-foreground font-medium">Features,</span> all of them on every plan.
     </Text>
-  </RuleSection>
+    <div class="order-1 lg:order-2 lg:col-span-8">
+      <Text tag="h1" variant="displayLG" class="text-balance">
+        The cheapest plan is not a worse product
+      </Text>
+      <Text tag="p" variant="textBase" class="text-muted-foreground mt-6 max-w-md text-pretty lg:text-balance">
+        No feature gates and no enterprise tier. You choose how much traffic, not
+        how much Kobbe. Each feature links to the docs that explain how it works.
+      </Text>
+    </div>
+  </Wrapper>
 </section>
