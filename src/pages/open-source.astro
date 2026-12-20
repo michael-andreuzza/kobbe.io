@@ -6,44 +6,28 @@
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
-import TextGrid from "@/components/sections/TextGrid.astro";
 import Faq from "@/components/landing/Faq.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { OpenSourceApplyForm } from "@/components/sections/open-source-apply-form";
 
-const groups = [
-  {
-    title: "What you get",
-    items: ["Up to 1M events a month for the project's site", "Every feature, no trial", "No cookies or consent banner"],
-  },
-  {
-    title: "Who can apply",
-    items: [
-      "An OSI-approved license, like MIT or Apache 2.0",
-      "A public, maintained repository with 400+ GitHub stars",
-      "No paid product on the tracked site, and no links to one",
-      "A link to kobbe.io in your README, footer, or docs, added before you apply",
-    ],
-  },
+const included = [
+  { title: "Up to 1M events a month", text: "For the project's site." },
+  { title: "Every feature", text: "No trial, nothing held back for paid plans." },
+  { title: "No cookies", text: "And no consent banner on your site." },
+];
+
+const requirements = [
+  { title: "An OSI-approved license", text: "Like MIT or Apache 2.0." },
+  { title: "A public repository", text: "Maintained, with 400+ GitHub stars." },
+  { title: "No paid product", text: "On the tracked site, and no links to one." },
+  { title: "A link to kobbe.io", text: "In your README, footer, or docs, added before you apply." },
 ];
 
 const steps = [
-  {
-    title: "Add the link",
-    description: "Link to kobbe.io in your README, docs, or footer.",
-  },
-  {
-    title: "Apply",
-    description: "Sign up, then send the form.",
-  },
-  {
-    title: "We review it",
-    description: "By hand, within a few days.",
-  },
-  {
-    title: "You're on the free plan",
-    description: "Keep the link up.",
-  },
+  { title: "Add the link", text: "Link to kobbe.io in your README, docs, or footer." },
+  { title: "Apply", text: "Sign up, then send the form." },
+  { title: "We review it", text: "By hand, within a few days." },
+  { title: "You're on the free plan", text: "Keep the link up." },
 ];
 
 const faq = [
@@ -109,7 +93,7 @@ const faq = [
         <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
           Free analytics for open source
         </Text>
-        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+        <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md text-pretty">
           Building something open source? Kobbe hosts your analytics for free, in exchange for a link back.
         </Text>
       </div>
@@ -117,36 +101,79 @@ const faq = [
   </section>
 
   <section>
-    <SectionGrid lead="Who can apply," title="and what the project gets." class="pt-0">
-      <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+    <SectionGrid lead="What you get," title="on the free plan.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Every feature, hosted for free
+      </Text>
+      <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2" role="list">
         {
-          groups.map((group) => (
-            <div class="border-border border-t pt-4">
-              <Text tag="h2" variant="textBase" class="text-foreground font-medium">
-                {group.title}
+          included.map((item) => (
+            <li class="border-border border-t pt-6">
+              <Text tag="h3" variant="textBase" class="font-medium">
+                {item.title}
               </Text>
-              <ul class="mt-3 flex flex-col gap-2" role="list">
-                {group.items.map((item) => (
-                  <li class="text-muted-foreground before:bg-muted-foreground flex items-baseline gap-2 text-sm text-pretty before:size-1 before:shrink-0 before:translate-y-[-0.2em] before:rounded-full before:content-['']">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <Text tag="p" variant="textSM" class="text-muted-foreground mt-2 max-w-xs">
+                {item.text}
+              </Text>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </SectionGrid>
   </section>
 
   <section>
-    <SectionGrid lead="How it works," title="four steps, reviewed by hand." class="pt-0">
-      <TextGrid items={steps} ordered columns={2} />
+    <SectionGrid lead="Who can apply," title="and what we check.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Open source projects people already use
+      </Text>
+      <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2" role="list">
+        {
+          requirements.map((item) => (
+            <li class="border-border border-t pt-6">
+              <Text tag="h3" variant="textBase" class="font-medium">
+                {item.title}
+              </Text>
+              <Text tag="p" variant="textSM" class="text-muted-foreground mt-2 max-w-xs">
+                {item.text}
+              </Text>
+            </li>
+          ))
+        }
+      </ul>
     </SectionGrid>
   </section>
 
   <section>
-    <SectionGrid lead="Apply," title="once you have signed up and the link is live." class="pt-0">
+    <SectionGrid lead="How it works," title="four steps, reviewed by hand.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Add a link, apply, and we take it from there
+      </Text>
+      <ol slot="full" class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
+        {
+          steps.map((step, index) => (
+            <li class="border-border grid gap-2 border-b py-8 sm:grid-cols-2 sm:gap-8 lg:col-span-full lg:grid-cols-subgrid">
+              <Text tag="span" variant="textSM" class="text-muted-foreground tabular-nums sm:col-span-full lg:col-span-4">
+                Step {index + 1}
+              </Text>
+              <Text tag="h3" variant="textLG" class="font-medium lg:col-span-4">
+                {step.title}
+              </Text>
+              <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md lg:col-span-4">
+                {step.text}
+              </Text>
+            </li>
+          ))
+        }
+      </ol>
+    </SectionGrid>
+  </section>
+
+  <section>
+    <SectionGrid lead="Apply," title="once you have signed up and the link is live.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Tell us about the project
+      </Text>
       <OpenSourceApplyForm client:visible />
     </SectionGrid>
   </section>
