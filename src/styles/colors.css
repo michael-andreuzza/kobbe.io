@@ -34,6 +34,8 @@
   --color-success: oklch(0.68 0.08 190);
   /* Brand */
   --color-brand: var(--color-paper);
+  /* Ultramarine of the sash and laces in the hero paintings */
+  --color-ultramarine: #13328c;
   /* Widgets, matching the app's dark mode */
   --color-chart-traffic: oklch(0.66 0.105 241.534);
   --color-chart-live: oklch(0.6 0.065 164.584);
