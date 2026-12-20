@@ -1,11 +1,14 @@
 ---
 /**
- * Comparison pages as link rows in the pricing table style: the title and an
- * arrow to the page.
+ * Comparison pages as hairline rows on the 12 column grid, for a
+ * SectionGrid's `full` slot: the title on the left four columns, the
+ * description and an arrow to the page on the right eight.
  */
 import type { CollectionEntry } from "astro:content";
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+
+import Text from "@/components/foundations/elements/Text.astro";
 
 interface Props {
   entries: CollectionEntry<"compare">[];
@@ -14,19 +17,29 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-<ul class="border-border border-b text-sm" role="list">
+<ul class="border-border border-b lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
   {
     entries.map((entry) => (
-      <li class="border-border border-t">
-        <a href={`/compare/${entry.id}`} class="group flex items-center justify-between gap-4 py-3">
-          <span class="text-foreground font-medium">{entry.data.title}</span>
-          <HugeiconsIcon
-            icon={ArrowDownRight01Icon}
-            size={16}
-            strokeWidth={1.8}
-            className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-            aria-hidden="true"
-          />
+      <li class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid">
+        <a
+          href={`/compare/${entry.id}`}
+          class="group grid gap-x-8 gap-y-1 py-5 lg:col-span-full lg:grid-cols-subgrid lg:items-baseline"
+        >
+          <Text tag="span" variant="textBase" class="text-foreground font-medium transition-transform duration-300 group-hover:translate-x-2 lg:col-span-4">
+            {entry.data.title}
+          </Text>
+          <span class="flex items-baseline justify-between gap-6 lg:col-span-8">
+            <Text tag="span" variant="textSM" class="text-muted-foreground max-w-xl text-pretty">
+              {entry.data.description}
+            </Text>
+            <HugeiconsIcon
+              icon={ArrowDownRight01Icon}
+              size={16}
+              strokeWidth={1.8}
+              className="text-muted-foreground group-hover:text-foreground shrink-0 self-center transition-colors"
+              aria-hidden="true"
+            />
+          </span>
         </a>
       </li>
     ))

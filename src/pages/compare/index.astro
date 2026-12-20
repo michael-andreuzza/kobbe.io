@@ -1,13 +1,13 @@
 ---
 /**
- * Compare index in the rule layout: the text-first hero with every comparison
+ * Compare index on the 12 column grid: the intro, then every comparison
  * below it as a link row.
  */
 import { getCollection } from "astro:content";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CompareRows from "@/components/compare/CompareRows.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 
 const entries = (await getCollection("compare")).sort((a, b) =>
@@ -21,15 +21,17 @@ const entries = (await getCollection("compare")).sort((a, b) =>
   jsonLdBreadcrumbs={[{ name: "Compare", item: "/compare" }]}
 >
   <section>
-    <RuleSection
-      heading="How Kobbe compares"
-      headingTag="h1"
-    >
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Side by side with other web analytics tools, including where they are
-        the better pick.
-      </Text>
+    <SectionGrid lead="Compare," title="side by side with other web analytics tools." titleTag="p" class="pt-16 lg:pt-24">
+      <div class="flex flex-col gap-6">
+        <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
+          How Kobbe compares
+        </Text>
+        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+          Side by side with other web analytics tools, including where they are
+          the better pick.
+        </Text>
+      </div>
       <CompareRows slot="full" entries={entries} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 </BaseLayout>
