@@ -114,19 +114,7 @@ const dailyFeatures = [
       <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
         Credit where it is actually due
       </Text>
-      <IllustrationCards slot="full" items={features} />
-    </SectionGrid>
-  </section>
-
-  <section>
-    <SectionGrid
-      lead="Once sales flow in,"
-      title="the dashboard can rank everything by money, and your team can cheer each one as it lands."
-    >
-      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
-        See what earns, and hear when it does
-      </Text>
-      <IllustrationCards slot="full" items={dailyFeatures} />
+      <IllustrationCards slot="full" items={[...features, ...dailyFeatures]} />
     </SectionGrid>
   </section>
 </BaseLayout>
