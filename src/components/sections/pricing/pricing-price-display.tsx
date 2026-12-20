@@ -61,7 +61,10 @@ const priceFormat: Intl.NumberFormatOptions = {
   maximumFractionDigits: 0,
 };
 
-function PriceAmount({
+/** Display size of the plan price, shared by every plan card. */
+export const planPriceAmountClassName = "pr-1 text-4xl tracking-tight sm:text-5xl";
+
+export function PriceAmount({
   amount,
   className,
   amountClassName,

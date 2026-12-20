@@ -5,6 +5,7 @@ import { BillingPeriodToggle } from "@/components/sections/pricing/billing-perio
 import {
   AnimatedNumber,
   PricingPriceDisplay,
+  planPriceAmountClassName,
 } from "@/components/sections/pricing/pricing-price-display";
 import { PricingVolumeSlider } from "@/components/sections/pricing/pricing-volume-slider";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ export function PricingPlansPanel({
           displayAmount={getTierDisplayAmount(tier, period)}
           yearlyTotalAmount={period === "yearly" ? tier.yearly : undefined}
           className="text-foreground"
-          amountClassName="pr-1 text-4xl sm:text-5xl tracking-tight"
+          amountClassName={planPriceAmountClassName}
         />
         <p className="text-muted-foreground mt-1 text-sm">
           For{" "}

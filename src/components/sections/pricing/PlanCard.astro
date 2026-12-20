@@ -1,0 +1,26 @@
+---
+/**
+ * Plan card, Carriera's plan style: the name and a line, then the plan's
+ * content in a column that fills the card, so prices and buttons line up
+ * across cards. Content starts with the price and ends with the actions.
+ */
+import Text from "@/components/foundations/elements/Text.astro";
+
+interface Props {
+  name: string;
+  description: string;
+  class?: string;
+}
+
+const { name, description, class: className = "" } = Astro.props;
+---
+
+<li class:list={["bg-muted-surface flex min-w-0 flex-col gap-10 rounded-xl p-6 sm:p-8", className]}>
+  <div>
+    <Text tag="h3" variant="textBase" class="font-medium">{name}</Text>
+    <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">{description}</Text>
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col">
+    <slot />
+  </div>
+</li>

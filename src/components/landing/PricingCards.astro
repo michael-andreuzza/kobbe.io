@@ -1,13 +1,18 @@
 ---
 /**
  * Landing pricing as two plan cards on the grid, in the Carriera plan style:
- * each card has the name and a line, a large price, the details, then a note
- * and the button at the bottom. Paid plans on the left with the billing pills
- * and events slider, the open source plan on the right.
+ * both use PlanCard and the same price component, so the prices, details
+ * and buttons line up. Paid plans on the left with the billing toggle and
+ * events slider, the open source plan on the right.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import { Button } from "@/components/ui/button";
+import PlanCard from "@/components/sections/pricing/PlanCard.astro";
 import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
+import {
+  PriceAmount,
+  planPriceAmountClassName,
+} from "@/components/sections/pricing/pricing-price-display";
 
 const openSourceItems = [
   "Up to 1M events a month for the project's site",
@@ -17,43 +22,38 @@ const openSourceItems = [
 ---
 
 <ul class="grid gap-4 pt-12 md:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid" role="list">
-  <li class="bg-muted-surface flex min-w-0 flex-col gap-10 rounded-xl p-6 sm:p-8 lg:col-span-6">
-    <div>
-      <Text tag="h3" variant="textBase" class="font-medium">Pay by events</Text>
-      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-        Every plan has the same features. Pick how many events you need.
-      </Text>
-    </div>
+  <PlanCard
+    name="Pay by events"
+    description="Every plan has the same features. Pick how many events you need."
+    class="lg:col-span-6"
+  >
     <PricingPlansPanel client:load />
-  </li>
-  <li class="bg-muted-surface flex min-w-0 flex-col justify-between gap-12 rounded-xl p-6 sm:p-8 lg:col-span-6">
+  </PlanCard>
+  <PlanCard
+    name="Free analytics for open source"
+    description="Kobbe hosts your analytics for free, in exchange for a link back."
+    class="lg:col-span-6"
+  >
     <div>
-      <Text tag="h3" variant="textBase" class="font-medium">
-        Free analytics for open source
-      </Text>
-      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-        Kobbe hosts your analytics for free, in exchange for a link back.
-      </Text>
-      <div class="mt-10 flex flex-col gap-10">
-        <div>
-          <p class="text-foreground font-display text-4xl font-medium tracking-tight tabular-nums sm:text-5xl">
-            $0
-          </p>
-          <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-            For one project site, as long as the link stays up
-          </Text>
-        </div>
-        <div>
-          <Text tag="p" variant="textXS" class="text-muted-foreground">
-            What you get
-          </Text>
-          <ul class="mt-4 flex flex-col gap-3 text-sm" role="list">
-            {openSourceItems.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-      </div>
+      <PriceAmount
+        client:load
+        amount={0}
+        className="text-foreground"
+        amountClassName={planPriceAmountClassName}
+      />
+      <p class="text-muted-foreground mt-1 text-sm">
+        For one project site, as long as the link stays up
+      </p>
     </div>
-    <div class="flex flex-col gap-4">
+    <div class="mt-8">
+      <Text tag="p" variant="textXS" class="text-muted-foreground">
+        What you get
+      </Text>
+      <ul class="mt-4 flex flex-col gap-3 text-sm" role="list">
+        {openSourceItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="mt-auto flex flex-col gap-4 pt-10">
       <Button
         label="Apply for the open source plan"
         href="/open-source"
@@ -61,9 +61,9 @@ const openSourceItems = [
         arrow
         className="w-fit px-6"
       />
-      <Text tag="p" variant="textXS" class="text-muted-foreground text-balance">
+      <p class="text-muted-foreground text-xs text-balance">
         Reviewed by hand within a few days. You need an account first.
-      </Text>
+      </p>
     </div>
-  </li>
+  </PlanCard>
 </ul>
