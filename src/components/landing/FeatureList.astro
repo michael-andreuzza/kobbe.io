@@ -1,21 +1,21 @@
 ---
-import { Image } from "astro:assets";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import RevenueCardWidget from "@/components/widgets/RevenueCardWidget.astro";
-import { Button } from "@/components/ui/button";
-import featureImage from "@/images/home/hero.jpg";
+import TextGrid from "@/components/sections/TextGrid.astro";
 import { siteFeaturePages } from "@/lib/site-menu-columns";
 
 /**
- * Every feature on every plan: a card on the left four columns with a widget
- * on a photo, and the features as hairline rows on the right eight, each
- * linking to its feature page, the same list as the menu. The full catalog
- * lives on /features.
+ * Everything else: a full width three column list below the 12 column
+ * heading, each item a hairline, a title, and a one-line description, linking
+ * to its feature page, the same list as the menu. The full catalog lives on
+ * /features.
  */
+const listRows = siteFeaturePages.map(({ label, description, href }) => ({
+  title: label,
+  description,
+  href,
+}));
 ---
 
 <section>
@@ -26,57 +26,7 @@ import { siteFeaturePages } from "@/lib/site-menu-columns";
     <Text tag="p" variant="displayMD" class="text-pretty lg:text-balance">
       Nobody likes finding the feature they need on the next plan up
     </Text>
-    <Button
-      slot="actions"
-      label="See all features"
-      href="/features"
-      variant="muted"
-      size="lg"
-      className="px-6 text-sm"
-    />
-    <Fragment slot="full">
-      <div class="relative flex min-h-96 items-center overflow-hidden rounded-xl p-6 lg:col-span-4">
-        <Image
-          src={featureImage}
-          alt=""
-          widths={[480, 720, 960]}
-          sizes="(min-width: 1024px) 33vw, 100vw"
-          class="absolute inset-0 size-full object-cover"
-        />
-        <div class="relative w-full">
-          <RevenueCardWidget />
-        </div>
-      </div>
-      <div class="lg:col-span-8">
-        <ul class="border-border border-t" role="list">
-          {
-            siteFeaturePages.map((page) => (
-              <li class="border-border border-b">
-                <a
-                  href={page.href}
-                  class="group grid grid-cols-[1fr_auto] items-baseline gap-x-8 py-5 text-sm md:grid-cols-8"
-                >
-                  <div class="md:col-span-7">
-                    <Text tag="h3" variant="textBase" class="font-medium">
-                      {page.label}
-                    </Text>
-                    <Text tag="p" variant="textSM" class="text-muted-foreground mt-0.5">
-                      {page.description}
-                    </Text>
-                  </div>
-                  <HugeiconsIcon
-                    icon={ArrowUpRight01Icon}
-                    size={16}
-                    strokeWidth={1.8}
-                    className="text-muted-foreground group-hover:text-foreground self-center justify-self-end transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </Fragment>
+    <ArrowLink slot="actions" label="See all features" href="/features" />
+    <TextGrid slot="full" items={listRows} />
   </SectionGrid>
 </section>
