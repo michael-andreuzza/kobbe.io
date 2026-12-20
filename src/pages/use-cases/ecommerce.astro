@@ -8,6 +8,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/use-cases/ecommerce.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
@@ -77,6 +78,8 @@ const tools = [
     name="E-commerce"
     title="Store analytics that count orders, not just visits"
     description="Connect your store, and Kobbe shows which pages, sources, and campaigns bring in orders. No cookies, so there's no banner between a shopper and the cart."
+    image={painting}
+    alt="Two figures in a Renaissance painting run a market stall in sneakers, handing over a basket of lemons and dropping a gold coin into a chest"
   >
     <RevenueWidget />
   </FeatureHero>

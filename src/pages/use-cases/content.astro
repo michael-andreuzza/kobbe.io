@@ -7,6 +7,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/use-cases/content.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
@@ -76,6 +77,8 @@ const tools = [
     name="Content and blogs"
     title="Find the posts that still pay off"
     description="Some posts keep bringing readers, signups, and sales years after you stopped promoting them. Kobbe shows which ones, with the searches and AI tools that send people their way."
+    image={painting}
+    alt="Two figures in a Renaissance painting sit on a garden bench in sneakers, reading a book while villagers gather to listen"
   >
     <SearchWidget />
   </FeatureHero>
