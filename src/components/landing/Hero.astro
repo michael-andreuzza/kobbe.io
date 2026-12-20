@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
+import { heroWidgetGlass } from "@/components/widgets/hero";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import LexingtonLogo from "@/images/customers/lexington.svg";
@@ -79,7 +80,7 @@ const [latest] = (await getCollection("changelog")).sort(
     class="py-10 sm:py-16 lg:py-24"
   >
     <Wrapper variant="grid">
-      <div class="mx-auto w-full lg:w-5/6">
+      <div class:list={["mx-auto w-full lg:w-5/6", heroWidgetGlass]}>
         <OverviewWidget />
       </div>
     </Wrapper>
