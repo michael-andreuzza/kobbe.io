@@ -36,14 +36,14 @@ const steps = [
               index === steps.length - 1 && "border-b",
             ]}
           >
-            <div class="lg:col-span-4">
-              <Text tag="span" variant="textXS" class="text-muted-foreground block tabular-nums">
+            <div class="flex flex-col lg:col-span-4">
+              <Text tag="span" variant="textXS" class="text-muted-foreground tabular-nums">
                 Step {index + 1} of {steps.length}
               </Text>
-              <Text tag="span" id={`dpa-step-${index + 1}`} variant="textSM" class="text-foreground block font-medium">
+              <Text tag="span" id={`dpa-step-${index + 1}`} variant="textSM" class="text-foreground mt-3 font-medium">
                 {step.title}
               </Text>
-              <Text tag="span" variant="textSM" class="text-muted-foreground mt-1 block max-w-56">
+              <Text tag="span" variant="textSM" class="text-muted-foreground mt-2 max-w-56 text-pretty">
                 {step.text}
               </Text>
             </div>

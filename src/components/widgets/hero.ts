@@ -1,7 +1,7 @@
 /**
  * Height shared by every hero widget on lg, where it sits on the hero photo.
  */
-export const heroWidgetHeight = "lg:h-160";
+export const heroWidgetHeight = "lg:h-148";
 
 /**
  * Frosted glass for widgets on the hero painting: the surfaces and hairlines
