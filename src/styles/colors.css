@@ -39,7 +39,7 @@
   /* Same hue lifted to read on the dark surfaces */
   --color-ultramarine-bright: oklch(0.64 0.16 264.8);
   /* Widgets, matching the app's dark mode */
-  --color-chart-traffic: oklch(0.66 0.105 241.534);
+  --color-chart-traffic: var(--color-ultramarine-bright);
   --color-chart-live: oklch(0.6 0.065 164.584);
   --color-chart-revenue: oklch(0.64 0.07 108);
   --color-chart-performance: oklch(0.7 0.155 56.883);
