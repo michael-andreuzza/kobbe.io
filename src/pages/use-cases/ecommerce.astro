@@ -1,12 +1,14 @@
 ---
 /**
- * Use case page for online stores: the coded revenue page over the heading,
+ * Use case page for online stores: the photo hero with the coded revenue
+ * page on it,
  * three line illustrations for the order-to-visit story, then the features
  * that matter most, each linking to its page or guide.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import FeatureHero from "@/components/features/FeatureHero.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import CheckoutLines from "@/components/illustrations/CheckoutLines.astro";
@@ -71,38 +73,35 @@ const tools = [
   description="Connect Shopify, WooCommerce, or Stripe, and Kobbe ties each order to the page, source, and campaign that brought the shopper in. No cookies, no consent banner."
   jsonLdBreadcrumbs={[{ name: "E-commerce", item: "/use-cases/ecommerce" }]}
 >
-  <section>
-    <RuleSection
-      heading="Store analytics that count orders, not just visits"
-      headingTag="h1"
-      class="pt-6 lg:pt-8"
-    >
-      <RevenueWidget slot="media" />
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Connect your store, and Kobbe shows which pages, sources, and
-        campaigns bring in orders. No cookies, so there's no banner between
-        a shopper and the cart.
-      </Text>
-    </RuleSection>
-  </section>
+  <FeatureHero
+    name="E-commerce"
+    title="Store analytics that count orders, not just visits"
+    description="Connect your store, and Kobbe shows which pages, sources, and campaigns bring in orders. No cookies, so there's no banner between a shopper and the cart."
+  >
+    <RevenueWidget />
+  </FeatureHero>
 
   <section>
-    <RuleSection heading="Know what sells, and where shoppers stop">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Traffic is easy to buy. Kobbe shows which of it turns into orders,
-        and where the rest gives up.
+    <SectionGrid
+      lead="Traffic is easy to buy."
+      title="Kobbe shows which of it turns into orders, and where the rest gives up."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Know what sells, and where shoppers stop
       </Text>
       <IllustrationCards slot="full" items={features} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="What stores use most">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Setup guides for each platform, with the tracker snippet ready to
-        paste.
+    <SectionGrid
+      lead="Setup guides for each platform,"
+      title="with the tracker snippet ready to paste."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        What stores use most
       </Text>
-      <TextGrid slot="full" items={tools} />
-    </RuleSection>
+      <TextGrid items={tools} columns={2} />
+    </SectionGrid>
   </section>
 </BaseLayout>

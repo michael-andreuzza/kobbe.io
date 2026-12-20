@@ -1,12 +1,13 @@
 ---
 /**
- * Use case page for blogs and content sites: the coded Search Console card
- * over the heading, three line illustrations for the long-tail story, then
+ * Use case page for blogs and content sites: the photo hero with the
+ * coded Search Console card on it, three line illustrations for the long-tail story, then
  * the features that matter most, each linking to its page or guide.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import FeatureHero from "@/components/features/FeatureHero.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import SortLines from "@/components/illustrations/SortLines.astro";
@@ -71,38 +72,35 @@ const tools = [
   description="See which posts bring readers, signups, and sales long after they were published, with Search Console queries and AI crawler visits beside your traffic. No cookies."
   jsonLdBreadcrumbs={[{ name: "Content and blogs", item: "/use-cases/content" }]}
 >
-  <section>
-    <RuleSection
-      heading="Find the posts that still pay off"
-      headingTag="h1"
-      class="pt-6 lg:pt-8"
-    >
-      <SearchWidget slot="media" />
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Some posts keep bringing readers, signups, and sales years after you
-        stopped promoting them. Kobbe shows which ones, with the searches and
-        AI tools that send people their way.
-      </Text>
-    </RuleSection>
-  </section>
+  <FeatureHero
+    name="Content and blogs"
+    title="Find the posts that still pay off"
+    description="Some posts keep bringing readers, signups, and sales years after you stopped promoting them. Kobbe shows which ones, with the searches and AI tools that send people their way."
+  >
+    <SearchWidget />
+  </FeatureHero>
 
   <section>
-    <RuleSection heading="More than pageviews">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        A popular post and a valuable post are not always the same one.
-        Kobbe helps you tell them apart.
+    <SectionGrid
+      lead="A popular post and a valuable post are not always the same one."
+      title="Kobbe helps you tell them apart."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        More than pageviews
       </Text>
       <IllustrationCards slot="full" items={features} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="What writers and publishers use most">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        No cookies and no consent banner, so readers get straight to the
-        post.
+    <SectionGrid
+      lead="No cookies and no consent banner,"
+      title="so readers get straight to the post."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        What writers and publishers use most
       </Text>
-      <TextGrid slot="full" items={tools} />
-    </RuleSection>
+      <TextGrid items={tools} columns={2} />
+    </SectionGrid>
   </section>
 </BaseLayout>
