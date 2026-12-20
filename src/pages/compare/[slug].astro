@@ -1,7 +1,8 @@
 ---
 /**
  * One comparison page on the 12 column grid: the title and description with
- * the date the facts were last checked, the feature table from frontmatter,
+ * the date the facts were last checked, the feature table from frontmatter
+ * on the right,
  * the prose body on the right, then the other comparisons in the same rows
  * as /compare.
  */
@@ -53,7 +54,7 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
           {description}
         </Text>
       </div>
-      <table slot="full" class="w-full table-fixed text-left text-sm lg:col-span-full">
+      <table class="w-full table-fixed text-left text-sm">
         <thead class="text-muted-foreground">
           <tr>
             <th class="w-1/3 pb-2.5 font-normal">
