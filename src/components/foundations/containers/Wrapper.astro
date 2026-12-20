@@ -7,93 +7,15 @@ interface Props {
 const { variant = "default", class: extraClass = "", id } = Astro.props;
 // Map each variant to its specific classes
 const variantClasses: Record<NonNullable<Props["variant"]>, string> = {
-  nav: "mx-auto max-w-320  px-8",
-  // Grids
-  default: "mx-auto max-w-320  px-8",
-  wide: "mx-auto px-8 max-w-320",
-  narrow: "mx-auto max-w-150 px-8  ",
-  // Shared 12 column grid. Children span the full width unless they set
-  // their own columns.
-  grid: "mx-auto grid w-full max-w-320 grid-cols-1 gap-x-8 px-8 lg:grid-cols-12 *:col-span-full",
-
-  prose: [
-    // Base
-    "prose",
-    "text-base",
-    "max-w-none",
-    "text-muted-foreground",
-    // Headings
-    "prose-headings:font-semibold",
-    "prose-headings:tracking-tight",
-    "prose-headings:text-foreground",
-    "prose-headings:first:mt-0",
-    // Paragraphs
-    "prose-p:leading-8",
-    "prose-p:font-normal",
-    "prose-p:text-muted-foreground",
-    // Blockquotes
-    "prose-blockquote:border-border",
-    "prose-blockquote:text-muted-foreground",
-    "prose-blockquote:font-normal",
-    "prose-blockquote:tracking-normal",
-    // Links
-    "prose-a:text-foreground",
-    "prose-a:duration-200",
-    // Lists
-    "prose-ol:pl-4",
-    "marker:text-muted-foreground/60",
-    // Plugin draws bullets/counters from its own vars.
-    "[--tw-prose-bullets:var(--color-muted-foreground)]",
-    "[--tw-prose-counters:var(--color-muted-foreground)]",
-    // Images
-    "prose-img:border",
-    "prose-img:border-border",
-    // HR
-    "prose-hr:border-border",
-    // Tables
-    // Typography plugin draws its own table borders from these vars;
-    // point them at the semantic border token so dividers match.
-    "[--tw-prose-th-borders:var(--color-border)]",
-    "[--tw-prose-td-borders:var(--color-border)]",
-    // Tables collapse below their min-content width, so on narrow
-    // 320s they scroll in place instead of widening the page.
-    "prose-table:block",
-    "prose-table:overflow-x-auto",
-    "prose-table:w-full",
-    "prose-table:border-collapse",
-    "prose-table:border-0",
-    "prose-thead:border-b",
-    "prose-thead:border-border",
-    "prose-tbody:divide-y",
-    "prose-tbody:divide-border",
-    "[&_tbody_tr]:transition-colors",
-    "[&_tbody_tr:hover]:bg-muted-surface/30",
-    "prose-th:border-0",
-    "prose-th:py-2.5",
-    "prose-th:pr-4",
-    "prose-th:text-xs",
-    "prose-th:font-medium",
-    "prose-th:uppercase",
-    "prose-th:text-muted-foreground",
-    "prose-td:border-0",
-    "prose-td:py-2.5",
-    "prose-td:pr-4",
-    "prose-td:align-top",
-    "prose-td:text-muted-foreground",
-    "[&_td_code]:rounded-md",
-    "[&_td_code]:bg-muted-surface",
-    "[&_td_code]:px-1.5",
-    "[&_td_code]:py-0.5",
-    // Code & Pre
-    "prose-code:font-medium",
-    "prose-code:text-foreground",
-    "prose-strong:font-semibold",
-    "prose-strong:text-foreground",
-    "prose-pre:bg-muted-surface",
-    "prose-pre:text-foreground",
-    "prose-pre:rounded-md",
-    "prose-pre:scrollbar-hide prose-pre:border-none",
-  ].join(" "),
+  nav: "mx-auto w-full max-w-380 px-8",
+  default: "mx-auto w-full max-w-380 px-8",
+  wide: "mx-auto w-full max-w-380 px-8",
+  narrow: "mx-auto max-w-150 px-8",
+  // All purpose wrapper on the shared 12 column grid. Children span the full
+  // width unless they set their own columns.
+  grid: "max-w-380 mx-auto px-8 w-full grid grid-cols-1 gap-x-8 lg:grid-cols-12 *:col-span-full",
+  // Wrapper for prose blocks
+  prose: "prose max-w-none",
 };
 // Combine the classes for the specified variant with any extra classes
 const classes = `${variantClasses[variant]} ${extraClass}`.trim();
