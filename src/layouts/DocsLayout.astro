@@ -1,15 +1,17 @@
 ---
 /**
- * Docs pages under the site header: the docs groups in a sticky column on
- * the left, one reading column with the two-tone group line, the doc title,
- * the article, and the previous and next doc, plus an "On this page" list on
- * the right edge on wide screens.
+ * Docs shell with its own top bar: the docs groups in a sidebar fixed to the
+ * left edge on lg (a full-screen menu below it, opened from the top bar),
+ * one reading column with the two-tone group line, the doc title, the
+ * article, and the previous and next doc, plus an "On this page" list on the
+ * right on wide screens.
  */
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import BaseLayout from "./BaseLayout.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import DocsHeader from "@/components/docs/DocsHeader.astro";
 import DocsNav from "@/components/docs/DocsNav.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
@@ -97,19 +99,25 @@ const currentGroup = groupedNavLinks.find((group) =>
   title={title}
   description={description}
   jsonLdBreadcrumbs={jsonLdBreadcrumbs}
-  docsNav={groupedNavLinks}
+  nav={false}
   footer={false}
 >
-  <Wrapper variant="grid" class="py-24">
-    <div class="flex justify-between gap-16">
-      <aside class="hidden w-52 shrink-0 lg:block" data-sidebar>
-        <nav
-          class="sticky top-20 max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain pb-8"
-          aria-label="Docs"
-        >
-          <DocsNav groups={groupedNavLinks} />
-        </nav>
-      </aside>
+  <DocsHeader />
+  <aside
+    id="docs-sidebar"
+    class="border-border bg-background fixed inset-x-0 top-14 bottom-0 z-30 hidden data-open:block lg:right-auto lg:block lg:w-64 lg:border-r"
+    data-sidebar
+  >
+    <nav
+      class="h-full overflow-y-auto overscroll-contain px-6 py-8 sm:px-8"
+      aria-label="Docs"
+      data-lenis-prevent
+    >
+      <DocsNav groups={groupedNavLinks} quickLinks={false} />
+    </nav>
+  </aside>
+  <div class="lg:pl-64">
+    <div class="mx-auto flex max-w-6xl justify-center gap-16 px-6 py-12 sm:px-8 lg:py-16">
       <article class="flex max-w-3xl min-w-0 flex-1 flex-col">
         <header class="border-border flex flex-col gap-4 border-b pb-8">
           <Text tag="p" variant="textSM" class="text-muted-foreground">
@@ -141,14 +149,14 @@ const currentGroup = groupedNavLinks.find((group) =>
             />
           )}
         </header>
-        <Wrapper variant="prose" id="markdown-content" class="mt-10">
+        <Wrapper variant="prose" id="markdown-content" class="prose-headings:scroll-mt-20 mt-10">
           <slot />
         </Wrapper>
         <slot name="pager" />
       </article>
       <TableOfContents class="pt-1" />
     </div>
-  </Wrapper>
+  </div>
   <ToCScript />
   <DocsCommandSearch client:load hideTrigger items={siteSearchItems} />
 </BaseLayout>

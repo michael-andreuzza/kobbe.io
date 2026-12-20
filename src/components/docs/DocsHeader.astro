@@ -1,0 +1,113 @@
+---
+/**
+ * Docs top bar across the full width: the logo and "Docs" on the left, the
+ * search field in the middle, then site links and the trial button. Below
+ * lg, a search icon and a menu button that opens the docs sidebar.
+ */
+import LogoQuad from "@/components/assets/LogoQuad.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import { Button } from "@/components/ui/button";
+import { DocsCommandSearchTrigger } from "@/components/docs/docs-command-search";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
+import { APP_DEMO_URL, APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const links = [
+  { label: "Changelog", href: "/changelog" },
+  { label: "Live demo", href: `${APP_DEMO_URL}?range=30d`, external: true },
+  { label: "Sign in", href: APP_SIGNIN_URL },
+];
+---
+
+<header class="border-border bg-background sticky top-0 z-40 border-b">
+  <div class="flex h-14 items-center gap-6 px-6 sm:px-8">
+    <div class="flex items-center gap-3 lg:w-56 lg:shrink-0">
+      <a
+        href="/"
+        aria-label="Kobbe home"
+        class="text-foreground flex items-center gap-2 text-sm leading-none font-bold tracking-tight uppercase"
+      >
+        <LogoQuad class="size-5 overflow-visible" />
+        <span>kobbe</span>
+      </a>
+      <span class="bg-border h-4 w-px" aria-hidden="true"></span>
+      <a href="/docs" class="text-foreground text-sm font-medium">Docs</a>
+    </div>
+
+    <div class="hidden flex-1 md:block">
+      <DocsCommandSearchTrigger client:load className="max-w-72" />
+    </div>
+
+    <div class="ml-auto flex items-center gap-5">
+      <ul class="hidden items-center gap-5 lg:flex" role="list">
+        {
+          links.map((link) => (
+            <li>
+              <Text
+                tag="a"
+                href={link.href}
+                variant="textSM"
+                class="text-muted-foreground hover:text-foreground transition-colors"
+                {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {link.label}
+              </Text>
+            </li>
+          ))
+        }
+      </ul>
+      <Button
+        label={`Start free for ${pricingTrialDays} days`}
+        href={APP_SIGNUP_URL}
+        size="sm"
+        arrow
+        className="hidden px-4 sm:inline-flex"
+        data-kobbe-event="Start trial"
+        data-kobbe-event-source="docs"
+      />
+      <DocsCommandSearchTrigger client:load iconOnly className="md:hidden" />
+      <button
+        type="button"
+        class="text-foreground -mr-2 inline-flex size-10 items-center justify-center rounded-lg lg:hidden"
+        aria-controls="docs-sidebar"
+        aria-expanded="false"
+        aria-label="Open docs menu"
+        data-docs-menu-toggle
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="size-6"
+        >
+          <path d="M4 8h16"></path><path d="M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Re-bind on every swap; the ClientRouter replaces the document.
+  function bindDocsMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>("[data-docs-menu-toggle]");
+    const sidebar = document.getElementById("docs-sidebar");
+    if (!toggle || !sidebar || toggle.dataset.bound) return;
+    toggle.dataset.bound = "true";
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close docs menu" : "Open docs menu");
+      sidebar.toggleAttribute("data-open", open);
+      document.documentElement.classList.toggle("overflow-hidden", open);
+    });
+  }
+  document.addEventListener("astro:page-load", bindDocsMenu);
+  document.addEventListener("astro:before-swap", () =>
+    document.documentElement.classList.remove("overflow-hidden"),
+  );
+  bindDocsMenu();
+</script>

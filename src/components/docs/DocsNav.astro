@@ -12,12 +12,16 @@ import type { DocsNavLink } from "@/lib/docs-navigation";
 
 interface Props {
   groups: { category: string; items: DocsNavLink[] }[];
+  /** The Home and Search rows; the docs layout has both in its top bar. */
+  quickLinks?: boolean;
 }
 
-const { groups } = Astro.props;
+const { groups, quickLinks = true } = Astro.props;
 ---
 
 <ul class="flex flex-col gap-3 text-sm">
+  {quickLinks && (
+  <>
   <li>
     <a
       href="/"
@@ -35,6 +39,8 @@ const { groups } = Astro.props;
       Search docs
     </button>
   </li>
+  </>
+  )}
   {
     groups.map((group) => {
       const active = group.items.some((item) => item.isActive);

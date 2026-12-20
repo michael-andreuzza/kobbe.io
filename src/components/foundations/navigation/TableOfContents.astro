@@ -7,7 +7,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <aside class={`hidden w-52 min-w-52 shrink-0 xl:block xl:has-[[data-toc-empty]]:invisible ${className}`.trim()}>
-  <nav class="sticky top-12 flex flex-col gap-3" aria-label="Table of contents">
+  <nav class="sticky top-30 flex flex-col gap-3" aria-label="Table of contents">
     <p class="text-foreground text-xs font-medium">On this page</p>
     {
       /* Rail with a marker that ToCScript slides to the active section. */
