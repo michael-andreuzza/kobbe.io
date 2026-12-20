@@ -82,7 +82,7 @@ export function PricingPlansPanel({
           data-kobbe-event-source="pricing"
           data-kobbe-event-plan={`${tier.events} ${period}`}
         />
-        <p className="text-muted-foreground text-xs text-balance">
+        <p className="text-muted-foreground min-h-8 text-xs text-pretty">
           No card required. {formatTierTrialPriceNote(tier, period)}.
           Change plans or cancel anytime.
         </p>
