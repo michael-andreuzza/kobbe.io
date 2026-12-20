@@ -5,7 +5,6 @@ import Navigation from "@/components/global/Navigation.astro";
 import SiteSidebar from "@/components/global/SiteSidebar.astro";
 import type { DocsNavLink } from "@/lib/docs-navigation";
 import SidebarFooter from "@/components/global/SidebarFooter.astro";
-import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
 
 import SiteSeo from "@/components/foundations/head/SiteSeo.astro";
 import type { JsonLdBreadcrumb } from "@/lib/seo/json-ld";
@@ -24,8 +23,6 @@ interface Props {
   nofollow?: boolean;
   jsonLdBreadcrumbs?: JsonLdBreadcrumb[];
   jsonLdExtra?: Record<string, unknown>[];
-  /** Extra classes for the bottom progressive blur. */
-  blurClass?: string;
   /** Render the site navigation. "mobile" skips the desktop header (docs
    * bring their own). Defaults to true. */
   nav?: boolean | "mobile";
@@ -53,7 +50,6 @@ const {
   nofollow,
   jsonLdBreadcrumbs,
   jsonLdExtra,
-  blurClass,
   nav = true,
   footer = true,
   docsNav,
@@ -251,6 +247,5 @@ const sidebar = shell === "sidebar" && nav === true;
       <slot />
       {footer && <SidebarFooter />}
     </main>
-    <ProgressiveBlur class={blurClass} />
   </body>
 </html>
