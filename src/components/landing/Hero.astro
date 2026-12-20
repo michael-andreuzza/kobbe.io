@@ -8,12 +8,11 @@ import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import { Button } from "@/components/ui/button";
-import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
 import heroImage from "@/images/home/hero.jpg";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
-import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+import { APP_DEMO_URL } from "@/lib/site-mega-menu";
 
 const [latest] = (await getCollection("changelog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -38,13 +37,6 @@ const [latest] = (await getCollection("changelog")).sort(
         No cookies, no banner, no bots.
       </Text>
       <div class="mt-10 flex flex-wrap gap-2">
-        <Button
-          label={`Start free for ${pricingTrialDays} days`}
-          href={APP_SIGNUP_URL}
-          arrow
-          data-kobbe-event="Start trial"
-          data-kobbe-event-source="hero"
-        />
         <Button
           label="Live demo"
           href={`${APP_DEMO_URL}?range=30d`}
