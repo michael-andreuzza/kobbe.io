@@ -12,7 +12,7 @@
   --astro-code-token-keyword: var(--color-info);
   --astro-code-token-punctuation: oklch(0.6 0.005 260);
   --astro-code-token-link: var(--color-success);
-  --astro-code-token-string-expression: var(--color-chart-revenue);
+  --astro-code-token-string-expression: oklch(0.66 0.11 322);
   --astro-code-token-string: var(--color-caution);
   --astro-code-token-function: var(--color-brand);
   --astro-code-token-constant: var(--color-warning);
