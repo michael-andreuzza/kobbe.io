@@ -8,4 +8,4 @@ export const heroWidgetHeight = "lg:h-160";
  * translucent and the widget blurs what sits behind it.
  */
 export const heroWidgetGlass =
-  "[--color-background:oklch(0.19_0.005_260/0.72)] [--color-card:oklch(0.215_0.005_260/0.6)] [--color-muted-surface:oklch(0.24_0.005_260/0.6)] *:backdrop-blur-xl";
+  "[--color-background:oklch(0.19_0.005_260/0.55)] [--color-card:oklch(0.215_0.005_260/0.45)] [--color-muted-surface:oklch(0.24_0.005_260/0.45)] *:backdrop-blur-xl";
