@@ -7,7 +7,7 @@ import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
-import { Button } from "@/components/ui/button";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
 import heroImage from "@/images/home/hero.jpg";
@@ -36,17 +36,15 @@ const [latest] = (await getCollection("changelog")).sort(
         Web analytics that ties revenue to the pages and sources behind it.
         No cookies, no banner, no bots.
       </Text>
-      <div class="mt-10 flex flex-wrap gap-2">
-        <Button
-          label="Live demo"
-          href={`${APP_DEMO_URL}?range=30d`}
-          variant="muted"
-          arrow="up-right"
-          external
-          data-kobbe-event="Live demo"
-          data-kobbe-event-source="hero"
-        />
-      </div>
+      <ArrowLink
+        label="Live demo"
+        href={`${APP_DEMO_URL}?range=30d`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-10"
+        data-kobbe-event="Live demo"
+        data-kobbe-event-source="hero"
+      />
     </div>
     {
       latest && (

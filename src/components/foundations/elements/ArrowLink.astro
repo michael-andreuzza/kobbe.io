@@ -6,19 +6,21 @@
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
   label: string;
   href: string;
-  class?: string;
 }
 
-const { label, href, class: className = "" } = Astro.props;
+const { label, href, class: className = "", ...rest } = Astro.props;
 const move =
   "transition-transform duration-500 ease-out motion-reduce:transition-none";
 ---
 
 <a
   href={href}
+  {...rest}
   class:list={[
     "group/roll text-foreground inline-flex items-center gap-0.5 text-base font-medium leading-tight whitespace-nowrap",
     className,
