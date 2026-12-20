@@ -8,7 +8,7 @@
 import type { ImageMetadata } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import LogoCards from "@/components/sections/LogoCards.astro";
+import LogoLinkList from "@/components/sections/LogoLinkList.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
@@ -102,7 +102,7 @@ const dailyFeatures = [
       <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
         Connect the checkout you already use
       </Text>
-      <LogoCards slot="full" items={providersLinks} />
+      <LogoLinkList items={providersLinks} />
     </SectionGrid>
   </section>
 
