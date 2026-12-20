@@ -1,23 +1,21 @@
 ---
 /**
- * Changelog index in the Carriera blog layout: the intro, the latest entry
- * featured with its screenshot, then every earlier entry as a link row. Entry bodies live on their /changelog/[slug]
+ * Changelog index on the 12 column grid: the intro, then every entry below
+ * it as a link row, newest first. Entry bodies live on their /changelog/[slug]
  * permalink pages.
  */
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 const title = "Kobbe changelog: what shipped and when";
 const description =
   "Every improvement to Kobbe, newest first. New features, fixes, and performance work as it ships.";
 
-const [latest, ...rest] = (await getCollection("changelog")).sort(
+const entries = (await getCollection("changelog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 ---
@@ -37,43 +35,7 @@ const [latest, ...rest] = (await getCollection("changelog")).sort(
           Features, fixes, and performance work as it ships.
         </Text>
       </div>
-      <a
-        slot="full"
-        href={`/changelog/${changelogSlug(latest.id)}`}
-        class="group grid gap-y-8 lg:col-span-full lg:grid-cols-subgrid lg:items-end"
-      >
-        <div class="flex flex-col gap-4 lg:order-first lg:col-span-4">
-          <Text tag="p" variant="textXS" class="text-muted-foreground">
-            {`Latest, ${changelogDateFormatter.format(latest.data.date)}`}
-          </Text>
-          <Text tag="h2" variant="displaySM" class="text-pretty">
-            {latest.data.title}
-          </Text>
-          <Text tag="p" variant="textBase" class="text-muted-foreground text-pretty">
-            {latest.data.description}
-          </Text>
-        </div>
-        {
-          latest.data.image && (
-            <div class="order-first overflow-hidden rounded-xl lg:order-last lg:col-span-8">
-              <Image
-                src={latest.data.image}
-                alt={latest.data.imageAlt ?? ""}
-                widths={[640, 960, 1280]}
-                sizes="(min-width: 1024px) 66vw, 100vw"
-                loading="eager"
-                class="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-              />
-            </div>
-          )
-        }
-      </a>
-    </SectionGrid>
-  </section>
-
-  <section>
-    <SectionGrid lead="Earlier entries," title="newest first, each with its own page.">
-      <ChangelogRows slot="full" entries={rest} />
+      <ChangelogRows slot="full" entries={entries} />
     </SectionGrid>
   </section>
 </BaseLayout>
