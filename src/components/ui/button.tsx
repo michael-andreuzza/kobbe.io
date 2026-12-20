@@ -8,9 +8,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 
 /**
- * The site's only button. Plain editorial style: solid ink, hairline outline
- * on paper, or a light outline for colored/dark panels. Sentence case,
- * optional down-right arrow.
+ * The site's only button, in Carriera's style: a paper fill, a charcoal
+ * fill, or a hairline outline on night. Sentence case, optional down-right
+ * arrow.
  *
  * One component for both worlds: .astro files render it statically (no
  * client: directive, no JS shipped) and React islands import it directly.
@@ -32,28 +32,31 @@ export type ButtonVariant =
 
 export type ButtonSize = "xs" | "sm" | "base" | "lg" | "icon";
 
+// Carriera's button: fixed heights, rounded-lg, medium weight, a ring
+// outline on keyboard focus.
 const base =
-  "inline-flex cursor-pointer items-center gap-2 font-medium transition-colors";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-center font-medium transition-all duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
-// sm is the compact pill used in the navs, xs/icon are toolbar sizes.
+// sm is the compact button used in the navs, xs/icon are toolbar sizes.
 const sizes: Record<ButtonSize, string> = {
-  xs: "rounded-md px-3 py-1.5 text-xs",
-  sm: "rounded-md px-3 py-1.5 text-sm",
-  base: "rounded-lg px-4 py-2.5 text-sm",
-  lg: "rounded-lg px-5 py-3 text-base",
-  icon: "size-8 justify-center rounded-md",
+  xs: "h-8 px-6 text-xs",
+  sm: "h-9 px-6 text-sm",
+  base: "h-10 px-8 text-base",
+  lg: "h-11 px-8 text-base",
+  icon: "size-9 text-sm",
 };
 
 const variants: Record<ButtonVariant, string> = {
-  solid: "bg-dark-background text-surface hover:bg-dark-background/85",
-  /* White fill: the CTA on dark panels (footer, offer banner). */
-  "solid-light": "bg-background text-foreground hover:bg-background/85",
-  /* Brand-blue fill: the loudest CTA; white ink on both light and dark. */
+  /* Paper fill on night: the main CTA. */
+  solid: "bg-dark-background text-surface hover:bg-dark-background/90",
+  /* Night fill: the CTA on charcoal cards. */
+  "solid-light": "bg-background text-foreground hover:bg-background/80",
   brand: "bg-brand text-background hover:bg-brand/90",
-  /* Warm-gray fill on the canvas: secondary actions beside a solid CTA. */
-  muted: "bg-muted-surface text-foreground hover:bg-border/60",
+  /* Charcoal fill: secondary actions beside a solid CTA. */
+  muted: "bg-muted-surface text-foreground hover:bg-dark-surface",
+  /* Hairline on night, for a quiet secondary action. */
   outline:
-    "border border-foreground/30 text-foreground hover:border-foreground",
+    "border border-border text-foreground hover:bg-muted-surface",
   "outline-light": "border border-surface/40 text-surface hover:border-surface",
   /* Quiet toolbar/icon actions; call sites set their own active colors. */
   ghost: "text-muted-foreground hover:text-foreground",
