@@ -1,8 +1,8 @@
 ---
 /**
- * Landing pricing as two plan cards on the grid, in the Carriera plan style:
- * both use PlanCard and the same price component, so the prices, details
- * and buttons line up. Paid plans on the left with the billing toggle and
+ * Pricing as two plan cards side by side in the section's right column, in
+ * the Carriera plan style: both use PlanCard and the same price component,
+ * so the prices, details and buttons line up. Paid plans on the left with the billing toggle and
  * events slider, the open source plan on the right.
  */
 import Text from "@/components/foundations/elements/Text.astro";
@@ -21,18 +21,16 @@ const openSourceItems = [
 ];
 ---
 
-<ul class="grid gap-4 pt-12 md:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid" role="list">
+<ul class="grid gap-4 md:grid-cols-2" role="list">
   <PlanCard
     name="Pay by events"
     description="Every plan has the same features. Pick how many events you need."
-    class="lg:col-span-6"
   >
     <PricingPlansPanel client:load />
   </PlanCard>
   <PlanCard
     name="Free analytics for open source"
     description="Kobbe hosts your analytics for free, in exchange for a link back."
-    class="lg:col-span-6"
   >
     <div>
       <PriceAmount
