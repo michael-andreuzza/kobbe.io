@@ -149,19 +149,21 @@ const faq = [
       <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
         Add a link, apply, and we take it from there
       </Text>
-      <ol slot="full" class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
+      <ol slot="full" class="grid gap-4 sm:grid-cols-2 lg:col-span-full lg:grid-cols-4" role="list">
         {
           steps.map((step, index) => (
-            <li class="border-border grid gap-2 border-b py-8 sm:grid-cols-2 sm:gap-8 lg:col-span-full lg:grid-cols-subgrid">
-              <Text tag="span" variant="textSM" class="text-muted-foreground tabular-nums sm:col-span-full lg:col-span-4">
+            <li class="bg-muted-surface flex flex-col gap-12 rounded-xl p-6">
+              <Text tag="span" variant="textSM" class="text-muted-foreground tabular-nums">
                 Step {index + 1}
               </Text>
-              <Text tag="h3" variant="textLG" class="font-medium lg:col-span-4">
-                {step.title}
-              </Text>
-              <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md lg:col-span-4">
-                {step.text}
-              </Text>
+              <div>
+                <Text tag="h3" variant="textLG" class="font-medium">
+                  {step.title}
+                </Text>
+                <Text tag="p" variant="textSM" class="text-muted-foreground mt-2 text-pretty">
+                  {step.text}
+                </Text>
+              </div>
             </li>
           ))
         }
