@@ -22,10 +22,10 @@ const [latest] = (await getCollection("changelog")).sort(
 <section>
   <Wrapper variant="grid" class="gap-y-12 pt-16 lg:pt-24">
     <div class="order-2 lg:order-1 lg:col-span-4">
-      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-2">
+      <div class="text-muted-foreground flex flex-col items-start gap-4 lg:mt-2">
         <span class="text-foreground text-sm font-medium">Used by teams like</span>
         <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
-        <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
+        <LexingtonLogo class="h-3.5 w-auto" role="img" aria-label="Lexington Themes" />
       </div>
     </div>
     <div class="order-1 lg:order-2 lg:col-span-8">
