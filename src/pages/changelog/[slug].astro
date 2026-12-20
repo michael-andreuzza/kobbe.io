@@ -1,18 +1,16 @@
 ---
 /**
  * Permalink page for a single changelog entry in the Carriera blog post
- * layout: the title and description, the entry image, the body on the right
+ * layout: the title and description, the body on the right
  * of the grid, then a short "More entries" list in the same rows as
  * /changelog.
  */
 import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
@@ -53,21 +51,6 @@ const otherEntries = (await getCollection("changelog"))
         </Text>
       </div>
     </SectionGrid>
-
-    {
-      entry.data.image && (
-        <Wrapper variant="grid">
-          <Image
-            src={entry.data.image}
-            alt={entry.data.imageAlt ?? ""}
-            widths={[640, 960, 1280, 1600]}
-            sizes="100vw"
-            loading="eager"
-            class="w-full rounded-xl"
-          />
-        </Wrapper>
-      )
-    }
 
     <SectionGrid lead="Shipped" title={`on ${date}.`}>
       <div class="prose max-w-2xl">
