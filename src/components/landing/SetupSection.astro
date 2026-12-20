@@ -1,7 +1,7 @@
 ---
 /**
  * Setup on the section grid: install, import, payments, agents, and Ask Kobbe
- * as tiles, three across then two, each with its logo stack, title, line of
+ * as five tiles in one row, each with its logo stack, title, line of
  * copy, and a footer with the count and an arrow to its guide.
  */
 import type { ImageMetadata } from "astro";
@@ -143,10 +143,10 @@ const total = (group: (typeof groups)[number]) =>
     <Text tag="p" variant="displayMD" class="text-pretty lg:text-balance">
       The hardest part of switching is deciding to.
     </Text>
-    <ul slot="full" class="grid gap-4 sm:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid" role="list">
+    <ul slot="full" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" role="list">
       {
-        groups.map((group, index) => (
-          <li class={index < 3 ? "lg:col-span-4" : "lg:col-span-6"}>
+        groups.map((group) => (
+          <li>
             <a
               href={group.link.href}
               aria-label={`${group.title}: ${group.link.label}`}
