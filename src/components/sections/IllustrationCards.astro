@@ -1,7 +1,7 @@
 ---
 /**
- * Feature points as a row of cards: a line illustration over the title and
- * body. Used where a concept reads better as a drawing than as mock UI.
+ * Feature points as a row of cards in the landing tile style: a line
+ * illustration over the title and body. Used where a concept reads better as a drawing than as mock UI.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 
@@ -19,19 +19,19 @@ const columns = items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-
 ---
 
 <ul
-  class={`grid gap-x-6 gap-y-10 ${columns} ${className}`.trim()}
+  class={`grid gap-4 ${columns} ${className}`.trim()}
   role="list"
 >
   {
     items.map((item) => (
-      <li class="flex flex-col">
-        <div class="illustration border-border text-foreground flex aspect-square items-center justify-center border">
+      <li class="bg-muted-surface flex flex-col rounded-xl p-6 [--color-background:var(--color-muted-surface)]">
+        <div class="illustration text-foreground flex aspect-square items-center justify-center">
           <item.illustration class="h-auto w-full" />
         </div>
-        <Text tag="h3" variant="textBase" class="mt-5 font-medium">
+        <Text tag="h3" variant="textLG" class="mt-6 font-medium">
           {item.lead}
         </Text>
-        <Text tag="p" variant="textSM" class="text-muted-foreground mt-1 max-w-sm text-pretty">
+        <Text tag="p" variant="textSM" class="text-muted-foreground mt-2 text-pretty">
           {item.body}
         </Text>
       </li>

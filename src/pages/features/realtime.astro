@@ -9,6 +9,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
@@ -82,13 +83,15 @@ const signals = [
   </FeatureHero>
 
   <section>
-    <RuleSection heading="For the moments you can't wait for a report">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        The count is approximate on purpose. It tells you that people are
-        there and where they are heading, not a billing-grade number.
+    <SectionGrid
+      lead="The count is approximate on purpose."
+      title="It tells you that people are there and where they are heading, not a billing-grade number."
+    >
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        For the moments you can't wait for a report
       </Text>
       <IllustrationCards slot="full" items={moments} />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
