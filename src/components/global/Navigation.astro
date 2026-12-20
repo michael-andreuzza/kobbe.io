@@ -1,220 +1,470 @@
 ---
 /**
- * Global navigation, shared by the landing page and everything else.
- * Desktop: a brand pill (logo chip + Menu trigger) on the left, a matching
- * pill with Pricing, Live demo, Sign in, and Start free on the right, always
- * visible via sticky. The Menu trigger opens the mega menu panel with the
- * same link columns as the mobile side panel.
- * Mobile: the same two pills, with Menu opening a sheet of the same columns
- * (plus the docs groups on docs pages).
+ * Global navigation on the shared 12 column grid: the logo takes the first
+ * four columns, then Product and Integrations open full width panels (a lead
+ * line with a link, then link columns), plain links, and Sign in with the
+ * Start free button on the right. Hides on the way down, comes back on the
+ * way up. Mobile: the same menus as disclosure rows below the bar, with the
+ * docs groups first on docs pages.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowDown01Icon,
+  ArrowDownRight01Icon,
+  Cancel01Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import ProgressiveBlur from "@/components/global/ProgressiveBlur.astro";
-import { SiteMobileMenu } from "@/components/global/site-mobile-menu";
 import LogoQuad from "@/components/assets/LogoQuad.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import Text from "@/components/foundations/elements/Text.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
+import { Button } from "@/components/ui/button";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import {
+  APP_DEMO_URL,
   APP_SIGNIN_URL,
   APP_SIGNUP_URL,
   siteMegaMenuGuideGroups,
 } from "@/lib/site-mega-menu";
-import { siteMenuColumns } from "@/lib/site-menu-columns";
+import { siteFeaturePages, siteUseCasePages } from "@/lib/site-menu-columns";
 import type { DocsNavLink } from "@/lib/docs-navigation";
 
 interface Props {
-  /** Render the desktop header. The docs shell has its own. */
-  desktop?: boolean;
   /** Docs groups, listed first in the mobile menu on docs pages. */
   docsNav?: { category: string; items: DocsNavLink[] }[];
 }
 
-const { desktop = true, docsNav } = Astro.props;
+const { docsNav } = Astro.props;
 
-const DEMO_URL = "https://app.kobbe.io/demo/kobbe-studio?range=30d";
+const DEMO_URL = `${APP_DEMO_URL}?range=30d`;
+const START_LABEL = `Start free for ${pricingTrialDays} days`;
 
-// The guide groups collapse into one column of links to their index pages.
-const guideGroups = siteMegaMenuGuideGroups.filter((g) =>
-  ["install", "revenue", "import"].includes(g.id),
-);
-const menuColumns = [
-  ...siteMenuColumns.filter((c) =>
-    ["product", "features", "use-cases", "docs"].includes(c.id),
-  ),
+type MenuLink = { label: string; href: string; logo?: string };
+type Column = { title: string; span: string; links: MenuLink[] };
+
+const guideColumn = (id: string, span: string): Column | null => {
+  const group = siteMegaMenuGuideGroups.find((g) => g.id === id);
+  if (!group) return null;
+  return {
+    title: group.title,
+    span,
+    links: [
+      ...group.links
+        .slice(0, 7)
+        .map((link) => ({ label: link.label, href: link.href, logo: link.logo?.src })),
+      { label: `All ${group.links.length}`, href: group.seeAllHref },
+    ],
+  };
+};
+
+const menus: {
+  id: string;
+  label: string;
+  lead: string;
+  text: string;
+  link: { label: string; href: string };
+  columns: Column[];
+}[] = [
   {
-    id: "guides",
-    title: "Guides",
-    links: guideGroups.map((g) => ({ href: g.seeAllHref, label: g.title })),
+    id: "product",
+    label: "Product",
+    lead: "Product,",
+    text: "web analytics that ties revenue to the pages and sources behind it.",
+    link: { label: "All features", href: "/features" },
+    columns: [
+      {
+        title: "Features",
+        span: "lg:col-span-3",
+        links: siteFeaturePages.map(({ href, label }) => ({ href, label })),
+      },
+      {
+        title: "Use cases",
+        span: "lg:col-span-2",
+        links: siteUseCasePages.map(({ href, label }) => ({ href, label })),
+      },
+      {
+        title: "Kobbe",
+        span: "lg:col-span-3",
+        links: [
+          { label: "Changelog", href: "/changelog" },
+          { label: "Compare", href: "/compare" },
+          { label: "FAQ", href: "/support/faq" },
+          { label: "Contact", href: "/support/contact" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "integrations",
+    label: "Integrations",
+    lead: "Integrations,",
+    text: "install on any stack, connect your payments, and bring your history with you.",
+    link: { label: "All guides", href: "/docs" },
+    columns: [
+      guideColumn("install", "lg:col-span-3"),
+      guideColumn("revenue", "lg:col-span-3"),
+      guideColumn("import", "lg:col-span-2"),
+    ].filter((column) => column != null),
   },
 ];
+
+const plainLinks = [
+  { label: "Pricing", href: "/pricing" },
+  { label: "Docs", href: "/docs" },
+];
+
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const isActive = (menu: (typeof menus)[number]) =>
+  menu.columns.some((column) =>
+    column.links.some((link) => path === link.href || path.startsWith(`${link.href}/`)),
+  );
+const isLinkActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-{desktop && (
-<header class="sticky top-0 z-50 hidden py-2.5 lg:block">
-  <ProgressiveBlur edge="top" />
-  <Wrapper variant="nav" class="relative flex items-center justify-between">
-    {
-      /* Not `relative`: the panel positions against the Wrapper so it spans the whole nav. */
-    }
-    <div data-mega-menu>
-      <div
-        class="bg-muted-surface flex items-center gap-1 rounded-lg p-1 text-sm"
+<header
+  class="bg-background sticky top-0 z-40 transition-transform duration-300 ease-out in-data-nav-hidden:-translate-y-full motion-reduce:transition-none"
+  data-nav
+>
+  <Wrapper variant="grid">
+    <nav class="flex h-14 items-center justify-between gap-8 lg:grid lg:grid-cols-12" aria-label="Main">
+      <a
+        href="/"
+        aria-label="Kobbe home"
+        class="text-foreground focus-visible:outline-ring flex items-center gap-2 justify-self-start rounded-md text-sm leading-none font-bold tracking-tight uppercase focus-visible:outline-2 focus-visible:outline-offset-2 lg:col-span-4"
       >
-        <a
-          href="/"
-          class="bg-surface flex size-8 items-center justify-center rounded-md shadow-xs"
-          aria-label="Kobbe home"
-        >
-          <LogoQuad class="text-foreground size-5 overflow-visible" />
-        </a>
-        <button
-          type="button"
-          class="text-foreground py-1.5 pr-2.5 pl-1.5 font-medium transition-opacity hover:opacity-70"
-          aria-expanded="false"
-          aria-haspopup="true"
-          data-mega-menu-trigger
-        >
-          Menu
-        </button>
-      </div>
-      <nav
-        class="bg-background text-foreground ring-border absolute inset-x-8 top-full mt-2 hidden overflow-hidden rounded-lg shadow-lg ring-1"
-        aria-label="Primary"
-        data-mega-menu-panel
-      >
-        <div class="divide-border grid grid-cols-5 divide-x">
+        <LogoQuad class="size-5 overflow-visible" />
+        <span>kobbe</span>
+      </a>
+      <div class="hidden items-center justify-between gap-8 lg:col-span-8 lg:flex">
+        <ul class="flex items-center gap-6" role="list">
           {
-            menuColumns.map((section) => (
-              <div class="p-7">
-                {section.seeAllHref ? (
-                  <a
-                    href={section.seeAllHref}
-                    class="group text-foreground flex items-center justify-between gap-3 text-sm font-medium"
-                    aria-label={`See all ${section.title.toLowerCase()}`}
-                  >
-                    {section.title}
-                    <HugeiconsIcon
-                      icon={ArrowDownRight01Icon}
-                      size={16}
-                      strokeWidth={2}
-                      className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ) : (
-                  <p class="text-foreground text-sm font-medium">
-                    {section.title}
-                  </p>
-                )}
-                <ul class="mt-4 flex flex-col gap-2.5">
-                  {section.links.map((link) => (
-                    <li>
-                      <a
-                        href={link.href}
-                        class="text-muted-foreground hover:text-foreground flex items-center gap-2 text-sm transition-colors"
-                      >
-                        {link.logo ? (
+            menus.map((menu) => (
+              <li>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`menu-${menu.id}`}
+                  class:list={[
+                    "group hover:text-foreground aria-expanded:text-foreground inline-flex items-center gap-1 text-sm transition-colors",
+                    isActive(menu) ? "text-foreground" : "text-muted-foreground",
+                  ]}
+                  data-mega-toggle={menu.id}
+                >
+                  {menu.label}
+                  <HugeiconsIcon
+                    icon={ArrowDown01Icon}
+                    size={12}
+                    strokeWidth={2}
+                    className="transition-transform duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            ))
+          }
+          {
+            plainLinks.map((link) => (
+              <li>
+                <Text
+                  tag="a"
+                  href={link.href}
+                  variant="textSM"
+                  class:list={[
+                    "hover:text-foreground transition-colors",
+                    isLinkActive(link.href) ? "text-foreground" : "text-muted-foreground",
+                  ]}
+                >
+                  {link.label}
+                </Text>
+              </li>
+            ))
+          }
+          <li>
+            <Text
+              tag="a"
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="textSM"
+              class="text-muted-foreground hover:text-foreground transition-colors"
+              data-kobbe-event="Live demo"
+              data-kobbe-event-source="nav"
+            >
+              Live demo
+            </Text>
+          </li>
+        </ul>
+        <div class="flex items-center gap-5">
+          <Text
+            tag="a"
+            href={APP_SIGNIN_URL}
+            variant="textSM"
+            class="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Sign in
+          </Text>
+          <Button
+            label={START_LABEL}
+            href={APP_SIGNUP_URL}
+            size="sm"
+            arrow
+            className="px-4"
+            data-kobbe-event="Start trial"
+            data-kobbe-event-source="nav"
+          />
+        </div>
+      </div>
+      <button
+        type="button"
+        class="text-foreground -mr-2 inline-flex size-10 items-center justify-center rounded-lg lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="size-6 shrink-0"
+          data-menu-open
+        >
+          <path d="M4 8h16"></path><path d="M4 16h16"></path>
+        </svg>
+        <span class="hidden" data-menu-close>
+          <HugeiconsIcon icon={Cancel01Icon} size={24} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+      </button>
+    </nav>
+  </Wrapper>
+
+  {
+    menus.map((menu) => (
+      <div
+        id={`menu-${menu.id}`}
+        hidden
+        class="border-border bg-background absolute inset-x-0 top-full hidden border-b transition duration-300 ease-out lg:block starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+        data-mega={menu.id}
+      >
+        <Wrapper variant="grid" class="gap-y-10 py-10">
+          <div class="flex flex-col justify-between gap-6 lg:col-span-4">
+            <Text tag="p" variant="textSM" class="text-muted-foreground max-w-56">
+              <span class="text-foreground font-medium">{menu.lead}</span> {menu.text}
+            </Text>
+            <ArrowLink label={menu.link.label} href={menu.link.href} class="self-start text-sm" />
+          </div>
+          {menu.columns.map((column) => (
+            <div class={column.span}>
+              <Text tag="p" variant="textXS" class="text-muted-foreground">
+                {column.title}
+              </Text>
+              <ul class="mt-3 flex flex-col" role="list">
+                {column.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="hover:bg-muted-surface -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-sm transition-colors"
+                    >
+                      <span class="text-foreground inline-flex items-center gap-2">
+                        {link.logo && (
                           <img
-                            src={link.logo.src}
+                            src={link.logo}
                             alt=""
                             width={16}
                             height={16}
                             loading="lazy"
                             class="size-4 shrink-0 rounded-xs object-contain"
                           />
-                        ) : null}
+                        )}
                         {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Wrapper>
+      </div>
+    ))
+  }
+
+  <div
+    id="mobile-menu"
+    class="border-border bg-background absolute inset-x-0 top-full hidden max-h-[calc(100svh-3.5rem)] overflow-y-auto overscroll-contain border-b lg:hidden"
+    data-menu
+  >
+    <Wrapper variant="grid" class="pt-4 pb-8">
+      <div class="divide-border flex flex-col divide-y">
+        {
+          docsNav?.map((group) => (
+            <details class="group" open={group.items.some((item) => item.isActive)}>
+              <summary class="flex cursor-pointer list-none items-center justify-between py-3">
+                <Text tag="span" variant="textLG">
+                  {group.category}
+                </Text>
+                <HugeiconsIcon
+                  icon={ArrowDown01Icon}
+                  size={16}
+                  strokeWidth={2}
+                  className="text-muted-foreground transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <ul class="flex flex-col pt-2 pb-6" role="list">
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={item.isActive ? "page" : undefined}
+                      class="text-muted-foreground aria-[current=page]:text-foreground block py-1.5 text-sm"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+        {
+          menus.map((menu) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between py-3">
+                <Text tag="span" variant="textLG">
+                  {menu.label}
+                </Text>
+                <HugeiconsIcon
+                  icon={ArrowDown01Icon}
+                  size={16}
+                  strokeWidth={2}
+                  className="text-muted-foreground transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div class="grid grid-cols-2 gap-x-8 gap-y-6 pt-2 pb-6">
+                {menu.columns.map((column) => (
+                  <div>
+                    <Text tag="p" variant="textXS" class="text-muted-foreground">
+                      {column.title}
+                    </Text>
+                    <ul class="mt-2 flex flex-col" role="list">
+                      {column.links.map((link) => (
+                        <li>
+                          <a href={link.href} class="text-foreground block py-1.5 text-sm">
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))
-          }
-        </div>
-      </nav>
-    </div>
-    <div
-      class="bg-muted-surface flex items-center gap-1 rounded-lg p-1 text-sm"
-    >
-      <a
-        href="/pricing"
-        class="text-foreground py-1.5 pr-1.5 pl-2.5 font-medium transition-opacity hover:opacity-70"
-      >
-        Pricing
-      </a>
-      <a
-        href={DEMO_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-foreground px-1.5 py-1.5 font-medium transition-opacity hover:opacity-70"
-        data-kobbe-event="Live demo"
-        data-kobbe-event-source="nav"
-      >
-        Live demo
-      </a>
-      <a
-        href={APP_SIGNIN_URL}
-        class="text-foreground px-1.5 py-1.5 font-medium transition-opacity hover:opacity-70"
-      >
-        Sign in
-      </a>
-      <a
+            </details>
+          ))
+        }
+        {
+          plainLinks.map((link) => (
+            <Text tag="a" href={link.href} variant="textLG" class="block py-3">
+              {link.label}
+            </Text>
+          ))
+        }
+        <Text
+          tag="a"
+          href={DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="textLG"
+          class="block py-3"
+          data-kobbe-event="Live demo"
+          data-kobbe-event-source="nav"
+        >
+          Live demo
+        </Text>
+        <Text tag="a" href={APP_SIGNIN_URL} variant="textLG" class="block py-3">
+          Sign in
+        </Text>
+      </div>
+      <Button
+        label={START_LABEL}
         href={APP_SIGNUP_URL}
-        class="bg-dark-background text-surface hover:bg-dark-background/85 rounded-md px-3 py-1.5 font-medium transition-colors"
+        arrow
+        className="mt-6"
         data-kobbe-event="Start trial"
         data-kobbe-event-source="nav"
-      >
-        Start free for 30 days
-      </a>
-    </div>
-  </Wrapper>
-</header>
-)}
-
-<header class="sticky top-0 z-40 lg:hidden">
-  <ProgressiveBlur edge="top" />
-  <Wrapper variant="nav" class="relative">
-    <SiteMobileMenu client:load columns={menuColumns} docsNav={docsNav}>
-      <LogoQuad class="text-foreground size-5 overflow-visible" />
-    </SiteMobileMenu>
-  </Wrapper>
+      />
+    </Wrapper>
+  </div>
 </header>
 
 <script>
-  // Mega menu behavior: toggle on click, close on outside click, Escape,
-  // or picking a link.
-  function bindMenu() {
-    const root = document.querySelector<HTMLElement>("[data-mega-menu]");
-    const trigger = root?.querySelector<HTMLButtonElement>(
-      "[data-mega-menu-trigger]",
-    );
-    const panel = root?.querySelector<HTMLElement>("[data-mega-menu-panel]");
-    if (!root || !trigger || !panel || root.dataset.bound) return;
-    root.dataset.bound = "true";
+  // Hides on the way down, comes back on the way up or near the top. The
+  // scroll listener lives on window, so it is bound once.
+  let last = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      const open = document.querySelector('[data-nav] [aria-expanded="true"]');
+      if (Math.abs(y - last) < 8) return;
+      document.documentElement.toggleAttribute("data-nav-hidden", !open && y > last && y > 120);
+      last = y;
+    },
+    { passive: true },
+  );
 
-    const setOpen = (open: boolean) => {
-      panel.classList.toggle("hidden", !open);
-      panel.classList.toggle("block", open);
-      trigger.setAttribute("aria-expanded", String(open));
+  // Re-bind on every swap; the ClientRouter replaces the document.
+  function bindNav() {
+    const nav = document.querySelector<HTMLElement>("[data-nav]");
+    if (!nav || nav.dataset.bound) return;
+    nav.dataset.bound = "true";
+    document.documentElement.removeAttribute("data-nav-hidden");
+
+    const toggles = [...nav.querySelectorAll<HTMLButtonElement>("[data-mega-toggle]")];
+    const panels = [...nav.querySelectorAll<HTMLElement>("[data-mega]")];
+    const show = (id: string | null) => {
+      toggles.forEach((toggle) =>
+        toggle.setAttribute("aria-expanded", String(toggle.dataset.megaToggle === id)),
+      );
+      panels.forEach((panel) => (panel.hidden = panel.dataset.mega !== id));
     };
-
-    trigger.addEventListener("click", () => {
-      setOpen(panel.classList.contains("hidden"));
-    });
-    panel.addEventListener("click", (event) => {
-      if ((event.target as HTMLElement).closest("a")) setOpen(false);
-    });
+    toggles.forEach((toggle) =>
+      toggle.addEventListener("click", () => {
+        show(
+          toggle.getAttribute("aria-expanded") === "true"
+            ? null
+            : (toggle.dataset.megaToggle ?? null),
+        );
+      }),
+    );
     document.addEventListener("click", (event) => {
-      if (!root.contains(event.target as Node)) setOpen(false);
+      if (!nav.contains(event.target as Node)) show(null);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      const open = toggles.find((toggle) => toggle.getAttribute("aria-expanded") === "true");
+      show(null);
+      open?.focus();
+    });
+
+    const toggle = nav.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const menu = nav.querySelector<HTMLElement>("[data-menu]");
+    toggle?.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+      menu?.classList.toggle("hidden", open);
+      toggle.querySelector("[data-menu-open]")?.classList.toggle("hidden", !open);
+      toggle.querySelector("[data-menu-close]")?.classList.toggle("hidden", open);
     });
   }
 
-  // Re-bind on every swap; the ClientRouter replaces the document.
-  document.addEventListener("astro:page-load", bindMenu);
-  bindMenu();
+  document.addEventListener("astro:page-load", bindNav);
+  bindNav();
 </script>
