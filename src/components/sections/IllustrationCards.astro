@@ -1,7 +1,8 @@
 ---
 /**
  * Feature points as a row of cards in the landing tile style: a small line
- * illustration at the top left, the title and body at the bottom. The
+ * illustration at the top left with the title and body right under it, so
+ * titles line up across a row whatever their length. The
  * drawings carry padding inside their viewBox, hence the negative margins. Used where a concept reads better as a drawing than as mock UI.
  */
 import Text from "@/components/foundations/elements/Text.astro";
@@ -30,8 +31,8 @@ const columns =
 >
   {
     items.map((item) => (
-      <li class="bg-muted-surface flex min-h-64 flex-col justify-between gap-8 rounded-xl p-6 [--color-background:var(--color-muted-surface)]">
-        <div class="illustration text-foreground -mt-4 -ml-6 w-36">
+      <li class="bg-muted-surface flex flex-col gap-8 rounded-xl p-6 [--color-background:var(--color-muted-surface)]">
+        <div class="illustration text-foreground -mt-4 -ml-6 h-24 w-36">
           <item.illustration class="h-auto w-full [&_*]:[vector-effect:non-scaling-stroke]" />
         </div>
         <div>
