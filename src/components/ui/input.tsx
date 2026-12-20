@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils";
 
 /**
  * Shared chrome for `Input`, `Textarea`, and field-style triggers
- * (e.g. the date picker). Matches the app's control fields: transparent
- * fill, `--border` hairline, brand focus ring.
+ * (e.g. the date picker), in the Carriera field style: the `--field` fill,
+ * a `--border` hairline, and a foreground border on focus.
  */
 export const fieldChromeClassName = cn(
-  "border-border flex w-full min-w-0 rounded-md border bg-transparent text-sm",
+  "border-border bg-field flex w-full min-w-0 rounded-lg border text-sm",
   "text-foreground placeholder:text-muted-foreground",
-  "transition-all outline-none focus-visible:border-brand/40 focus-visible:ring-3 focus-visible:ring-brand/10",
+  "transition-colors outline-none focus-visible:border-foreground",
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
 );
 
@@ -21,7 +21,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
         ref={ref}
         data-slot="input"
         type={type}
-        className={cn(fieldChromeClassName, "h-9 px-3 leading-tight", className)}
+        className={cn(fieldChromeClassName, "h-11 px-4 leading-tight", className)}
         {...props}
       />
     );

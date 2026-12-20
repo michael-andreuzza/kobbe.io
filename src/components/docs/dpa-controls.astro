@@ -12,98 +12,54 @@ interface Props {
 const { effectiveDateDefault } = Astro.props;
 ---
 
-<section
-  id="dpa-controls"
-  class="not-prose no-print bg-dark-background text-surface mt-8 space-y-6 rounded-lg p-4 shadow-sm sm:p-6"
->
-  <p class="text-surface/70 text-sm leading-relaxed">
+<section id="dpa-controls" class="not-prose no-print border-border mt-8 flex flex-col gap-8 border-y py-8">
+  <p class="text-muted-foreground text-sm leading-relaxed">
     Part of our <a
       href="/legal/terms"
-      class="text-surface decoration-surface/30 hover:decoration-surface underline underline-offset-2"
+      class="text-foreground decoration-foreground/30 hover:decoration-foreground underline underline-offset-2"
       >Terms</a
-    >. Using the hosted service at
-    <a
+    >. Using the hosted service at <a
       href="https://app.kobbe.io"
-      class="text-surface decoration-surface/30 hover:decoration-surface underline underline-offset-2"
+      class="text-foreground decoration-foreground/30 hover:decoration-foreground underline underline-offset-2"
       >app.kobbe.io</a
-    >
-    accepts this DPA as posted here. Optionally add your details and use <strong
-      >Download PDF</strong
+    > accepts this DPA as posted here. Optionally add your details and use <strong
+      class="text-foreground font-medium">Download PDF</strong
     > → Save as PDF for records only.
   </p>
 
-  <div class="bg-background text-foreground space-y-6 rounded-lg p-4 sm:p-6">
-  <div class="grid gap-4 sm:grid-cols-2">
-    <div class="space-y-2 sm:col-span-2">
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="flex flex-col gap-2 sm:col-span-2">
       <Label htmlFor="dpa-in-company">Customer legal name</Label>
-      <Input
-        id="dpa-in-company"
-        type="text"
-        autoComplete="organization"
-        placeholder="Example Corp Oy"
-      />
+      <Input id="dpa-in-company" type="text" autoComplete="organization" placeholder="Example Corp Oy" />
     </div>
-    <div class="space-y-2">
+    <div class="flex flex-col gap-2">
       <Label htmlFor="dpa-in-name">Signatory name</Label>
-      <Input
-        id="dpa-in-name"
-        type="text"
-        autoComplete="name"
-        placeholder="Jane Doe"
-      />
+      <Input id="dpa-in-name" type="text" autoComplete="name" placeholder="Jane Doe" />
     </div>
-    <div class="space-y-2">
+    <div class="flex flex-col gap-2">
       <Label htmlFor="dpa-in-title">Signatory title</Label>
-      <Input
-        id="dpa-in-title"
-        type="text"
-        autoComplete="organization-title"
-        placeholder="Founder"
-      />
+      <Input id="dpa-in-title" type="text" autoComplete="organization-title" placeholder="Founder" />
     </div>
-    <div class="space-y-2 sm:col-span-2">
+    <div class="flex flex-col gap-2 sm:col-span-2">
       <Label htmlFor="dpa-in-country">Country / region</Label>
-      <Input
-        id="dpa-in-country"
-        type="text"
-        autoComplete="country-name"
-        placeholder="Finland"
-      />
+      <Input id="dpa-in-country" type="text" autoComplete="country-name" placeholder="Finland" />
     </div>
-    <div class="space-y-2 sm:col-span-2">
+    <div class="flex flex-col gap-2 sm:col-span-2">
       <Label htmlFor="dpa-in-address">Address</Label>
-      <Textarea
-        id="dpa-in-address"
-        rows={2}
-        autoComplete="street-address"
-        placeholder="Street, city, postal code"
-      />
+      <Textarea id="dpa-in-address" rows={2} autoComplete="street-address" placeholder="Street, city, postal code" />
     </div>
-    <div class="space-y-2">
-      <span class="text-foreground flex text-xs leading-none font-medium select-none"
-        >Effective date</span
-      >
-      <DatePicker
-        client:load
-        id="dpa-in-date"
-        defaultValue={effectiveDateDefault}
-      />
+    <div class="flex flex-col gap-2">
+      <span class="text-foreground flex text-sm leading-none font-medium select-none">Effective date</span>
+      <DatePicker client:load id="dpa-in-date" defaultValue={effectiveDateDefault} />
     </div>
   </div>
 
-  <div class="flex flex-wrap items-center gap-3">
-    <Button
-      type="button"
-      id="dpa-print-btn"
-      label="Download PDF"
-      variant="muted"
-      size="xs"
-    />
-    <p class="text-muted-foreground text-xs">
+  <div class="border-border flex flex-col gap-6 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-muted-foreground max-w-sm text-sm">
       PDF is optional (for records or procurement). Involve your counsel for
       enterprise reviews if needed.
     </p>
-  </div>
+    <Button type="button" id="dpa-print-btn" label="Download PDF" variant="solid" size="sm" className="px-6" />
   </div>
 </section>
 

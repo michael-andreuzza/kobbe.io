@@ -79,7 +79,7 @@ export function DatePicker({
       <Popover.Trigger
         className={cn(
           fieldChromeClassName,
-          "h-9 cursor-pointer items-center justify-between gap-2 px-3 text-left leading-tight",
+          "h-11 cursor-pointer items-center justify-between gap-2 px-4 text-left leading-tight",
           className,
         )}
       >
