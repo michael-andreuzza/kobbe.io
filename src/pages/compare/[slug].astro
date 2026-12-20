@@ -54,6 +54,9 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
           {description}
         </Text>
       </div>
+    </SectionGrid>
+
+    <SectionGrid lead="The details," title="including where each one is the better pick." class="pt-0">
       <table class="w-full table-fixed text-left text-sm">
         <thead class="text-muted-foreground">
           <tr>
@@ -86,9 +89,6 @@ const checkedLabel = new Intl.DateTimeFormat("en", {
           }
         </tbody>
       </table>
-    </SectionGrid>
-
-    <SectionGrid lead="The details," title="including where each one is the better pick." class="pt-0">
       <div class="prose max-w-2xl">
         <Content />
       </div>
