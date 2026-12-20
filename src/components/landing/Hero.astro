@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import Text from "@/components/foundations/elements/Text.astro";
@@ -55,16 +55,16 @@ const [latest] = (await getCollection("changelog")).sort(
         >
           <span class="font-medium lg:col-span-4">New in Kobbe</span>
           <span class="justify-self-end lg:hidden">
-            <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
+            <HugeiconsIcon icon={ArrowDownRight01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <span class="text-muted-foreground col-span-2 lg:col-span-4">{latest.data.title}</span>
           <span class="text-muted-foreground col-span-2 flex items-baseline justify-between gap-4 lg:col-span-4">
             <span class="tabular-nums">{changelogDateFormatter.format(latest.data.date)}</span>
             <HugeiconsIcon
-              icon={ArrowUpRight01Icon}
+              icon={ArrowDownRight01Icon}
               size={16}
               strokeWidth={1.8}
-              className="text-foreground hidden self-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none lg:block"
+              className="text-foreground hidden self-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 motion-reduce:transition-none lg:block"
               aria-hidden="true"
             />
           </span>
