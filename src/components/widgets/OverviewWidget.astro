@@ -13,7 +13,6 @@ import {
   InformationCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { heroWidgetHeight } from "@/components/widgets/hero";
 import { FullscreenIcon } from "@/components/widgets/icons";
 
 interface Props {
@@ -102,7 +101,7 @@ const peeking = [
 <div
   class:list={[
     "bg-background shadow-panel-lifted flex w-full flex-col overflow-hidden rounded-lg text-xs",
-    heroWidgetHeight,
+    "lg:h-176",
     className,
   ]}
   role="img"
@@ -308,7 +307,7 @@ const peeking = [
     </div>
 
     <div
-      class="hidden h-28 shrink-0 gap-2 overflow-hidden mask-b-from-30% sm:flex"
+      class="hidden h-44 shrink-0 gap-2 overflow-hidden mask-b-from-30% sm:flex"
       aria-hidden="true"
     >
       {
