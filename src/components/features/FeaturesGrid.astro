@@ -1,14 +1,12 @@
 ---
 /**
  * The catalog on the 12 column grid: one section per group with its lead
- * sentence and statement, and its features below as hairline link rows,
- * the name on the left four columns and the description on the right eight.
+ * sentence and statement, and its features below in the same full width
+ * text grid as the landing feature list.
  */
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
 import { featureGroups } from "@/components/features/features";
 ---
 
@@ -19,29 +17,7 @@ import { featureGroups } from "@/components/features/features";
         <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
           {group.title}
         </Text>
-        <ul slot="full" class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
-          {group.items.map((item) => (
-            <li class="border-border border-b lg:col-span-full lg:grid lg:grid-cols-subgrid">
-              <a href={item.href} class="group grid gap-x-8 gap-y-1 py-5 lg:col-span-full lg:grid-cols-subgrid">
-                <Text tag="h3" variant="textBase" class="text-foreground font-medium lg:col-span-4">
-                  {item.title}
-                </Text>
-                <span class="flex items-start justify-between gap-6 lg:col-span-8">
-                  <Text tag="p" variant="textSM" class="text-muted-foreground max-w-xl text-pretty">
-                    {item.description}
-                  </Text>
-                  <HugeiconsIcon
-                    icon={ArrowUpRight01Icon}
-                    size={16}
-                    strokeWidth={1.8}
-                    className="text-muted-foreground group-hover:text-foreground mt-0.5 shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <TextGrid slot="full" items={group.items} />
       </SectionGrid>
     </section>
   ))
