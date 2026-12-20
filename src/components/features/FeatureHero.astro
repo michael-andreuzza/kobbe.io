@@ -44,7 +44,9 @@ const alt = "Two figures in a Renaissance painting leap through a garden in snea
     Astro.slots.has("default") ? (
       <ParallaxImage src={heroImage} alt={alt} loading="eager" priority class="py-10 sm:py-16 lg:py-24">
         <Wrapper variant="grid">
-          <slot />
+          <div class="mx-auto w-full lg:w-5/6">
+            <slot />
+          </div>
         </Wrapper>
       </ParallaxImage>
     ) : (

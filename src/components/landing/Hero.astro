@@ -79,7 +79,9 @@ const [latest] = (await getCollection("changelog")).sort(
     class="py-10 sm:py-16 lg:py-24"
   >
     <Wrapper variant="grid">
-      <OverviewWidget />
+      <div class="mx-auto w-full lg:w-5/6">
+        <OverviewWidget />
+      </div>
     </Wrapper>
   </ParallaxImage>
 </section>
