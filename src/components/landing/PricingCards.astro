@@ -1,4 +1,9 @@
 ---
+/**
+ * Landing pricing as two plan cards on the grid, in the Carriera plan style:
+ * the name, a line, then the price with the billing toggle and events slider
+ * on the left, and the open source plan with what it includes on the right.
+ */
 import Text from "@/components/foundations/elements/Text.astro";
 import { Button } from "@/components/ui/button";
 import { PricingPlansPanel } from "@/components/sections/pricing/pricing-plans-panel";
@@ -10,34 +15,37 @@ const openSourceItems = [
 ];
 ---
 
-<div class="grid gap-4 lg:grid-cols-2 lg:gap-x-10">
-  <article
-    class="bg-background shadow-panel-lifted text-foreground relative flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
-    aria-label="Pricing plans"
-  >
-    <PricingPlansPanel client:load />
-  </article>
-  <article
-    class="bg-background shadow-panel-lifted flex min-w-0 flex-col rounded-lg p-6 sm:p-8"
-    aria-label="Open source plan"
-  >
-    <Text tag="h2" variant="textBase" class="font-medium">
-      Free analytics for open source
-    </Text>
-    <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
-      Kobbe hosts your analytics for free, in exchange for a link back.
-    </Text>
-    <ul class="mt-8 space-y-3" role="list">
-      {
-        openSourceItems.map((item) => (
-          <li class="text-foreground before:bg-muted-foreground flex items-center gap-2 text-sm font-medium tracking-tight before:size-1 before:shrink-0 before:rounded-full before:content-['']">
-            {item}
-          </li>
-        ))
-      }
-    </ul>
-    <div class="mt-auto pt-8">
-      <Button label="Apply for the open source plan" href="/open-source" variant="muted" size="lg" block arrow />
+<ul class="grid gap-4 pt-12 md:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid" role="list">
+  <li class="bg-muted-surface flex min-w-0 flex-col gap-10 rounded-xl p-6 sm:p-8 lg:col-span-6">
+    <div>
+      <Text tag="h3" variant="textBase" class="font-medium">Pay by events</Text>
+      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
+        Every plan has the same features. Pick how many events you need.
+      </Text>
     </div>
-  </article>
-</div>
+    <PricingPlansPanel client:load />
+  </li>
+  <li class="bg-muted-surface flex min-w-0 flex-col justify-between gap-12 rounded-xl p-6 sm:p-8 lg:col-span-6">
+    <div>
+      <Text tag="h3" variant="textBase" class="font-medium">
+        Free analytics for open source
+      </Text>
+      <Text tag="p" variant="textSM" class="text-muted-foreground mt-1">
+        Kobbe hosts your analytics for free, in exchange for a link back.
+      </Text>
+      <Text tag="p" variant="textXS" class="text-muted-foreground mt-10">
+        What you get
+      </Text>
+      <ul class="mt-4 flex flex-col gap-3 text-sm" role="list">
+        {openSourceItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <Button
+      label="Apply for the open source plan"
+      href="/open-source"
+      variant="solid-light"
+      arrow
+      className="px-6"
+    />
+  </li>
+</ul>

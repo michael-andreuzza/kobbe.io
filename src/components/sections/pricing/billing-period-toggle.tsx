@@ -61,7 +61,7 @@ export function BillingPeriodToggle({
           aria-hidden="true"
           className={cn(
             "absolute top-1/2 size-3.5 -translate-y-1/2 rounded-full transition-transform duration-200 ease-out",
-            isDark ? "bg-surface" : "bg-foreground",
+            isDark ? "bg-surface" : isYearly ? "bg-background" : "bg-foreground",
             isYearly ? "translate-x-3.5" : "translate-x-0",
           )}
         />

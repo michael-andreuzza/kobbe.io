@@ -43,7 +43,7 @@ export function PricingPlansPanel({
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-foreground text-2xl font-medium tracking-tight">
+          <p className="text-foreground text-3xl font-medium tracking-tight">
             <AnimatedNumber
               value={tier.eventsCount}
               format={{ notation: "compact" }}
@@ -58,7 +58,7 @@ export function PricingPlansPanel({
             displayAmount={getTierDisplayAmount(tier, period)}
             yearlyTotalAmount={period === "yearly" ? tier.yearly : undefined}
             className="text-foreground text-sm font-medium"
-            amountClassName="pr-1 text-2xl tracking-tight"
+            amountClassName="pr-1 text-3xl tracking-tight"
           />
           <p className="text-muted-foreground mt-1 text-xs">
             {period === "monthly"
@@ -84,9 +84,8 @@ export function PricingPlansPanel({
           href={signupHref}
           label={trialCtaLabel}
           variant="solid"
-          size="lg"
-          block
           arrow
+          className="px-6"
           data-kobbe-event="Start trial"
           data-kobbe-event-source="pricing"
           data-kobbe-event-plan={`${tier.events} ${period}`}
