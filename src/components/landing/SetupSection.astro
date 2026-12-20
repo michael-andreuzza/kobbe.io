@@ -173,7 +173,7 @@ const total = (group: (typeof groups)[number]) =>
               </div>
               <div class="border-border flex items-baseline justify-between gap-4 border-t pt-4">
                 <Text tag="span" variant="textSM" class="tabular-nums">
-                  {total(group)} {group.unit}
+                  {`${total(group)} ${group.unit}`}
                 </Text>
                 <HugeiconsIcon
                   icon={ArrowUpRight01Icon}
