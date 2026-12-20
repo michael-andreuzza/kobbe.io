@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Pricing from "@/components/landing/Pricing.astro";
 import PricingCards from "@/components/landing/PricingCards.astro";
-import { LandingFaq } from "@/components/landing/landing-faq";
+import Faq from "@/components/landing/Faq.astro";
 import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items";
 ---
 
@@ -14,19 +14,33 @@ import { pricingFaqItems } from "@/components/sections/pricing/pricing-faq-items
   jsonLdBreadcrumbs={[{ name: "Pricing", item: "/pricing" }]}
 >
   <section id="pricing">
-    <RuleSection heading="Pay more only when you are doing well" headingTag="h1">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Every plan has the same features. Move up a plan when your traffic
-        grows, and back down any time it doesn't.
-      </Text>
+    <SectionGrid lead="Pricing," title="every plan has the same features." titleTag="p" class="pt-16 lg:pt-24">
+      <div>
+        <Text tag="h1" variant="displayLG" class="text-balance">
+          Pay more only when you are doing well
+        </Text>
+        <Text tag="p" variant="textBase" class="text-muted-foreground mt-6 max-w-md text-pretty lg:text-balance">
+          Every plan has the same features. Move up a plan when your traffic
+          grows, and back down any time it doesn't.
+        </Text>
+      </div>
       <PricingCards slot="full" />
-      <Pricing slot="full" />
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="Billing questions">
-      <LandingFaq slot="full" items={pricingFaqItems} className="border-border col-span-full border-t" client:visible />
-    </RuleSection>
+    <SectionGrid lead="Every tier," title="monthly and yearly side by side. Each row starts a free trial on it.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        No add-ons, and nothing held back to tempt you upward
+      </Text>
+      <Pricing />
+    </SectionGrid>
   </section>
+
+  <Faq
+    items={pricingFaqItems}
+    lead="Questions,"
+    title="about plans, limits, and billing."
+    heading="Billing questions"
+  />
 </BaseLayout>
