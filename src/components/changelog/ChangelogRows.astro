@@ -1,12 +1,14 @@
 ---
 /**
- * Changelog entries as link rows in the pricing table style: the date, the
- * title, and an arrow to the entry's permalink.
+ * Changelog entries as hairline rows on the 12 column grid, for a
+ * SectionGrid's `full` slot: the date on the left four columns, the title and
+ * an arrow to the entry's permalink on the right eight.
  */
 import type { CollectionEntry } from "astro:content";
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
+import Text from "@/components/foundations/elements/Text.astro";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 interface Props {
@@ -16,30 +18,32 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-<ul class="border-border border-b text-sm" role="list">
+<ul class="border-border border-b lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
   {
     entries.map((entry) => (
-      <li class="border-border border-t">
+      <li class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid">
         <a
           href={`/changelog/${changelogSlug(entry.id)}`}
-          class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 py-3 sm:grid-cols-12"
+          class="group grid gap-x-8 gap-y-1 py-5 lg:col-span-full lg:grid-cols-subgrid lg:items-baseline"
         >
           <time
             datetime={entry.data.date.toISOString().slice(0, 10)}
-            class="text-muted-foreground tabular-nums sm:col-span-3"
+            class="text-muted-foreground text-sm tabular-nums lg:col-span-4"
           >
             {changelogDateFormatter.format(entry.data.date)}
           </time>
-          <span class="text-foreground col-start-1 font-medium text-pretty sm:col-span-8 sm:col-start-auto">
-            {entry.data.title}
+          <span class="flex items-baseline justify-between gap-6 lg:col-span-8">
+            <Text tag="span" variant="textBase" class="text-foreground font-medium text-pretty transition-transform duration-300 group-hover:translate-x-2">
+              {entry.data.title}
+            </Text>
+            <HugeiconsIcon
+              icon={ArrowDownRight01Icon}
+              size={16}
+              strokeWidth={1.8}
+              className="text-muted-foreground group-hover:text-foreground shrink-0 self-center transition-colors"
+              aria-hidden="true"
+            />
           </span>
-          <HugeiconsIcon
-            icon={ArrowDownRight01Icon}
-            size={16}
-            strokeWidth={1.8}
-            className="text-muted-foreground group-hover:text-foreground col-start-2 row-span-2 row-start-1 self-center justify-self-end transition-colors sm:col-span-1 sm:col-start-auto sm:row-span-1 sm:row-start-auto"
-            aria-hidden="true"
-          />
         </a>
       </li>
     ))

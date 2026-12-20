@@ -1,18 +1,19 @@
 ---
 /**
- * Permalink page for a single changelog entry in the rule layout: the entry
- * image, the title, the date above the body, then a short "More entries"
- * list in the same rows as /changelog.
+ * Permalink page for a single changelog entry in the Carriera blog post
+ * layout: the title and description, the entry image, the body on the right
+ * of the grid, then a short "More entries" list in the same rows as
+ * /changelog.
  */
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
-import HeroScreenshot from "@/components/sections/HeroScreenshot.astro";
 import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 export async function getStaticPaths() {
@@ -25,6 +26,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const date = changelogDateFormatter.format(entry.data.date);
 
 const otherEntries = (await getCollection("changelog"))
   .filter((other) => other.id !== entry.id)
@@ -41,31 +43,43 @@ const otherEntries = (await getCollection("changelog"))
   ]}
 >
   <article>
-    <RuleSection
-      heading={entry.data.title}
-      headingTag="h1"
-      class={entry.data.image ? "pt-6 lg:pt-8" : ""}
-    >
-      {
-        entry.data.image && (
-          <HeroScreenshot slot="media" src={entry.data.image} alt={entry.data.imageAlt ?? ""} />
-        )
-      }
-      <Text tag="p" variant="textSM" class="text-muted-foreground">
-        <time datetime={entry.data.date.toISOString()}>{changelogDateFormatter.format(entry.data.date)}</time>
-      </Text>
-      <div class="max-w-3xl">
-        <Wrapper variant="prose">
-          <Content />
+    <SectionGrid lead="Changelog," title={`${date}.`} titleTag="p" class="pt-16 lg:pt-24">
+      <div class="flex flex-col gap-6">
+        <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
+          {entry.data.title}
+        </Text>
+        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+          {entry.data.description}
+        </Text>
+      </div>
+    </SectionGrid>
+
+    {
+      entry.data.image && (
+        <Wrapper variant="grid">
+          <Image
+            src={entry.data.image}
+            alt={entry.data.imageAlt ?? ""}
+            widths={[640, 960, 1280, 1600]}
+            sizes="100vw"
+            loading="eager"
+            class="w-full rounded-xl"
+          />
         </Wrapper>
+      )
+    }
+
+    <SectionGrid lead="Shipped" title={`on ${date}.`}>
+      <div class="prose max-w-2xl">
+        <Content />
       </div>
-      <div slot="full" class="mt-16 text-sm">
-        <div class="flex items-center justify-between gap-4 pb-2.5">
-          <span class="text-muted-foreground">More entries</span>
-          <ArrowLink label="All entries" href="/changelog" />
-        </div>
-        <ChangelogRows entries={otherEntries} />
-      </div>
-    </RuleSection>
+      <ArrowLink slot="actions" label="All entries" href="/changelog" />
+    </SectionGrid>
   </article>
+
+  <section>
+    <SectionGrid lead="More entries," title="newest first." class="pt-0">
+      <ChangelogRows slot="full" entries={otherEntries} />
+    </SectionGrid>
+  </section>
 </BaseLayout>

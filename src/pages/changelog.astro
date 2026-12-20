@@ -1,21 +1,23 @@
 ---
 /**
- * Changelog index in the rule layout: the text-first hero with every entry
- * below it as a link row. Entry bodies live on their /changelog/[slug]
+ * Changelog index in the Carriera blog layout: the intro, the latest entry
+ * featured with its screenshot, then every earlier entry as a link row. Entry bodies live on their /changelog/[slug]
  * permalink pages.
  */
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ChangelogRows from "@/components/changelog/ChangelogRows.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
+import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 
 const title = "Kobbe changelog: what shipped and when";
 const description =
   "Every improvement to Kobbe, newest first. New features, fixes, and performance work as it ships.";
 
-const entries = (await getCollection("changelog")).sort(
+const [latest, ...rest] = (await getCollection("changelog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 ---
@@ -26,15 +28,52 @@ const entries = (await getCollection("changelog")).sort(
   jsonLdBreadcrumbs={[{ name: "Changelog", item: "/changelog" }]}
 >
   <section>
-    <RuleSection
-      heading="What shipped, and when"
-      headingTag="h1"
-    >
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Every improvement to Kobbe, newest first. Features, fixes, and
-        performance work as it ships.
-      </Text>
-      <ChangelogRows slot="full" entries={entries} />
-    </RuleSection>
+    <SectionGrid lead="Changelog," title="every improvement to Kobbe, newest first." titleTag="p" class="pt-16 lg:pt-24">
+      <div class="flex flex-col gap-6">
+        <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
+          What shipped, and when
+        </Text>
+        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+          Features, fixes, and performance work as it ships.
+        </Text>
+      </div>
+      <a
+        slot="full"
+        href={`/changelog/${changelogSlug(latest.id)}`}
+        class="group grid gap-y-8 lg:col-span-full lg:grid-cols-subgrid lg:items-end"
+      >
+        <div class="flex flex-col gap-4 lg:order-first lg:col-span-4">
+          <Text tag="p" variant="textXS" class="text-muted-foreground">
+            {`Latest, ${changelogDateFormatter.format(latest.data.date)}`}
+          </Text>
+          <Text tag="h2" variant="displaySM" class="text-pretty">
+            {latest.data.title}
+          </Text>
+          <Text tag="p" variant="textBase" class="text-muted-foreground text-pretty">
+            {latest.data.description}
+          </Text>
+        </div>
+        {
+          latest.data.image && (
+            <div class="order-first overflow-hidden rounded-xl lg:order-last lg:col-span-8">
+              <Image
+                src={latest.data.image}
+                alt={latest.data.imageAlt ?? ""}
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 1024px) 66vw, 100vw"
+                loading="eager"
+                class="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+              />
+            </div>
+          )
+        }
+      </a>
+    </SectionGrid>
+  </section>
+
+  <section>
+    <SectionGrid lead="Earlier entries," title="newest first, each with its own page.">
+      <ChangelogRows slot="full" entries={rest} />
+    </SectionGrid>
   </section>
 </BaseLayout>
