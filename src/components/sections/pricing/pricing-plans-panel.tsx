@@ -35,13 +35,7 @@ export function PricingPlansPanel({
 
   return (
     <div className={cn("flex min-w-0 flex-1 flex-col", className)}>
-      <BillingPeriodToggle
-        period={period}
-        onPeriodChange={setPeriod}
-        className="shrink-0"
-      />
-
-      <div className="mt-10">
+      <div>
         <PricingPriceDisplay
           period={period}
           displayAmount={getTierDisplayAmount(tier, period)}
@@ -63,11 +57,17 @@ export function PricingPlansPanel({
         </p>
       </div>
 
+      <BillingPeriodToggle
+        period={period}
+        onPeriodChange={setPeriod}
+        className="mt-8 shrink-0"
+      />
+
       <PricingVolumeSlider
         value={tierIndex}
         onChange={setTierIndex}
         valueLabel={tier.events}
-        className="mt-8"
+        className="mt-6"
       />
 
       <div className="mt-auto flex flex-col gap-4 pt-10">
