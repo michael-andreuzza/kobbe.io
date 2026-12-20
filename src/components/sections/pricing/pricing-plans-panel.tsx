@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { playUiSound } from "@/lib/ui-sounds";
+import { BillingPeriodToggle } from "@/components/sections/pricing/billing-period-toggle";
 import {
   AnimatedNumber,
   PricingPriceDisplay,
@@ -16,7 +16,6 @@ import {
   getTierDisplayAmount,
   pricingTiers,
   pricingTrialDays,
-  yearlyBillingSavingsLabel,
   type BillingPeriod,
 } from "@/components/sections/pricing/pricing-tiers";
 
@@ -34,45 +33,13 @@ export function PricingPlansPanel({
   const signupHref = buildSignupHref(appBaseUrl, tier.key, period);
   const trialCtaLabel = `Start free for ${pricingTrialDays} days`;
 
-  const periods: { key: BillingPeriod; label: string }[] = [
-    { key: "monthly", label: "Monthly" },
-    { key: "yearly", label: "Yearly" },
-  ];
-
   return (
     <div className={cn("flex min-w-0 flex-1 flex-col", className)}>
-      <div className="flex flex-wrap items-center gap-3">
-        <div
-          role="radiogroup"
-          aria-label="Billing period"
-          className="bg-background inline-flex rounded-full p-1"
-        >
-          {periods.map((option) => (
-            <button
-              key={option.key}
-              type="button"
-              role="radio"
-              aria-checked={period === option.key}
-              onClick={() => {
-                if (option.key === period) return;
-                playUiSound(option.key === "yearly" ? "toggle-on" : "toggle-off");
-                setPeriod(option.key);
-              }}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-                period === option.key
-                  ? "bg-foreground text-background"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-        <span className="text-muted-foreground text-xs">
-          {yearlyBillingSavingsLabel} on yearly
-        </span>
-      </div>
+      <BillingPeriodToggle
+        period={period}
+        onPeriodChange={setPeriod}
+        className="shrink-0"
+      />
 
       <div className="mt-10">
         <PricingPriceDisplay
@@ -104,10 +71,6 @@ export function PricingPlansPanel({
       />
 
       <div className="mt-auto flex flex-col gap-4 pt-10">
-        <p className="text-muted-foreground text-xs text-balance">
-          No card required. {formatTierTrialPriceNote(tier, period)}.
-          Change plans or cancel anytime.
-        </p>
         <Button
           href={signupHref}
           label={trialCtaLabel}
@@ -118,6 +81,10 @@ export function PricingPlansPanel({
           data-kobbe-event-source="pricing"
           data-kobbe-event-plan={`${tier.events} ${period}`}
         />
+        <p className="text-muted-foreground text-xs text-balance">
+          No card required. {formatTierTrialPriceNote(tier, period)}.
+          Change plans or cancel anytime.
+        </p>
       </div>
     </div>
   );
