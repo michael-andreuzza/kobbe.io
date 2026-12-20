@@ -11,6 +11,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/features/error-tracking.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
@@ -57,6 +58,8 @@ const recorded = [
 >
   <FeatureHero
     name="Error tracking"
+    image={painting}
+    alt="A figure in a Renaissance painting dives in sneakers to catch a vase falling off a balustrade, while the other points to where it fell"
     title="The bug nobody reported"
     description="Most people who hit a broken checkout never write in. Kobbe records the JavaScript errors on your site and shows them on the Performance page, beside your Web Vitals."
   >

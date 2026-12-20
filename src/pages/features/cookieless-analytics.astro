@@ -13,6 +13,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/features/cookieless-analytics.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Faq from "@/components/landing/Faq.astro";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
@@ -84,6 +85,8 @@ const faq = [
 >
   <FeatureHero
     name="Cookieless analytics"
+    image={painting}
+    alt="Two figures in a Renaissance painting stroll a garden path in sneakers, one politely turning down a cherub's tray of cookies"
     title="Know your traffic without knowing your visitors"
     description="Kobbe counts visits, sources, and conversions without cookies, browser storage, or fingerprinting. You learn what works, and nobody gets followed around."
   >

@@ -13,6 +13,7 @@ import LogoStackRow from "@/components/sections/LogoStackRow.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/features/ai-agents.jpg";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
@@ -91,6 +92,8 @@ const steps = [
 >
   <FeatureHero
     name="AI agents"
+    image={painting}
+    alt="Two figures in a Renaissance painting sit with a small bronze automaton that points at a map on a stone table, in sneakers"
     title="Ask your analytics like you would ask a colleague"
     description="Most questions about your traffic are too small to open a dashboard for. Ask Kobbe in plain English with your own OpenAI or Anthropic key, or connect the agent you already use and let it set up goals and funnels too."
   >
