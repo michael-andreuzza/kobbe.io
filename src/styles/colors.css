@@ -16,7 +16,7 @@
   /* Fills */
   --color-background: var(--color-night);
   --color-surface: var(--color-background);
-  --color-card: oklch(0.24 0.005 260);
+  --color-card: oklch(0.215 0.005 260);
   --color-muted-surface: oklch(0.24 0.005 260);
   --color-dark-surface: oklch(0.27 0.005 260);
   --color-border: oklch(0.3 0.005 260);
