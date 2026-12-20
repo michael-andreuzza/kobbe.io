@@ -1,12 +1,13 @@
 ---
 /**
  * Feature page for realtime visitors on the 12 column grid: the hero with the
- * coded realtime page below it, three line illustrations for when realtime
+ * coded realtime page on the hero photo, three line illustrations for when realtime
  * earns its place, and what the page shows. Every claim maps to
  * /docs/realtime-visitors.
  */
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import FeatureHero from "@/components/features/FeatureHero.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
@@ -71,22 +72,14 @@ const signals = [
     { name: "Realtime visitors", item: "/features/realtime" },
   ]}
 >
-  <section>
-    <RuleSection
-      heading="Who is on your site, right now"
-      headingTag="h1"
-      class="pt-6 lg:pt-8"
-    >
-      <RealtimeWidget slot="media" />
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Realtime shows the people on your site in the last few minutes: the
-        pages they are reading, the events they trigger, and where they came
-        from. Same privacy as the rest of Kobbe, so no names, profiles, or IP
-        addresses.
-      </Text>
-      <ArrowLink label="Read the docs" href="/docs/realtime-visitors" class="self-start" />
-    </RuleSection>
-  </section>
+  <FeatureHero
+    name="Realtime visitors"
+    title="Who is on your site, right now"
+    description="Realtime shows the people on your site in the last few minutes: the pages they are reading, the events they trigger, and where they came from. Same privacy as the rest of Kobbe, so no names, profiles, or IP addresses."
+  >
+    <ArrowLink slot="actions" label="Read the docs" href="/docs/realtime-visitors" />
+    <RealtimeWidget />
+  </FeatureHero>
 
   <section>
     <RuleSection heading="For the moments you can't wait for a report">
