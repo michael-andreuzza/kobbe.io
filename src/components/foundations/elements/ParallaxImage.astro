@@ -1,0 +1,66 @@
+---
+// A full width photo that moves at a third of the scroll speed inside its
+// frame. The photo is a third taller than the frame, so it never shows an
+// edge. Holds still with reduced motion. Slotted content sits on top of the
+// photo and sets the frame's height; pass padding instead of an aspect ratio.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  loading?: "eager" | "lazy";
+  priority?: boolean;
+  class?: string;
+}
+const {
+  src,
+  alt,
+  loading = "lazy",
+  priority = false,
+  class: className = "aspect-4/3 sm:aspect-video lg:aspect-21/9",
+} = Astro.props;
+const hasContent = Astro.slots.has("default");
+---
+
+<div class:list={["relative overflow-hidden", className]} data-parallax>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[640, 960, 1280, 1920]}
+    sizes="100vw"
+    loading={loading}
+    fetchpriority={priority ? "high" : undefined}
+    class="absolute inset-x-0 -top-1/6 h-4/3 w-full object-cover will-change-transform"
+    data-parallax-image
+  />
+  {hasContent && <div class="relative"><slot /></div>}
+</div>
+
+<script>
+  // Frames are looked up on every frame: the ClientRouter swaps the page.
+  let ticking = false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const update = () => {
+    ticking = false;
+    if (reduced.matches) return;
+    document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((frame) => {
+      const image = frame.querySelector<HTMLElement>("[data-parallax-image]");
+      const { top, height } = frame.getBoundingClientRect();
+      if (!image || top > window.innerHeight || top + height < 0) return;
+      const progress = (window.innerHeight - top) / (window.innerHeight + height);
+      const offset = (Math.min(Math.max(progress, 0), 1) - 0.5) * height * 0.3;
+      image.style.transform = `translate3d(0, ${offset}px, 0)`;
+    });
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  document.addEventListener("astro:page-load", update);
+  update();
+</script>

@@ -1,66 +1,97 @@
 ---
+import { getCollection } from "astro:content";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
 import OverviewWidget from "@/components/widgets/OverviewWidget.astro";
 import { Button } from "@/components/ui/button";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
 import LexingtonLogo from "@/images/customers/lexington.svg";
 import MarketerLogo from "@/images/customers/marketer.svg";
+import heroImage from "@/images/home/hero.jpg";
+import { changelogDateFormatter, changelogSlug } from "@/lib/changelog";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
+
+const [latest] = (await getCollection("changelog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
 ---
 
-<section class="flex flex-col gap-12 pt-6 lg:pt-8">
-  <Wrapper variant="grid" class="gap-y-8">
-    <Text
-      tag="h1"
-      variant="displayMD"
-      class="max-w-2xl leading-tight font-medium tracking-tight text-balance"
-    >
-      Your traffic measured.<br /> Your visitors anonymous.
-    </Text>
-    <div class="-mt-4 grid gap-10 lg:grid-cols-2">
-      <div class="flex flex-col gap-8">
-        <Text
-          tag="p"
-          variant="textBase"
-          class="text-muted-foreground max-w-md leading-relaxed text-pretty"
-        >
-          Web analytics that ties revenue to the pages and sources behind it.
-          No cookies, no banner, no bots.
-        </Text>
-        <div class="flex flex-wrap gap-2 lg:hidden">
-          <Button
-            label="Start free for 30 days"
-            href={APP_SIGNUP_URL}
-            arrow
-            data-kobbe-event="Start trial"
-            data-kobbe-event-source="hero"
-          />
-          <Button
-            label="Live demo"
-            href={`${APP_DEMO_URL}?range=30d`}
-            variant="muted"
-            arrow="up-right"
-            external
-            data-kobbe-event="Live demo"
-            data-kobbe-event-source="hero"
-          />
-        </div>
-        <div
-          class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3"
-        >
-          <span class="text-sm font-medium">Used by</span>
-          <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
-          <LexingtonLogo
-            class="h-3.5 w-auto translate-y-0.5"
-            role="img"
-            aria-label="Lexington Themes"
-          />
-        </div>
+<section>
+  <Wrapper variant="grid" class="gap-y-12 pt-16 lg:pt-24">
+    <div class="order-2 lg:order-1 lg:col-span-4">
+      <div class="text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-2">
+        <span class="text-foreground text-sm font-medium">Used by</span>
+        <MarketerLogo class="h-4 w-auto" role="img" aria-label="Marketer" />
+        <LexingtonLogo class="h-3.5 w-auto translate-y-0.5" role="img" aria-label="Lexington Themes" />
       </div>
     </div>
+    <div class="order-1 lg:order-2 lg:col-span-8">
+      <Text tag="h1" variant="displayLG" class="text-balance">
+        Your traffic measured. Your visitors anonymous.
+      </Text>
+      <Text tag="p" variant="textBase" class="text-muted-foreground mt-6 max-w-md text-pretty lg:text-balance">
+        Web analytics that ties revenue to the pages and sources behind it.
+        No cookies, no banner, no bots.
+      </Text>
+      <div class="mt-10 flex flex-wrap gap-2">
+        <Button
+          label={`Start free for ${pricingTrialDays} days`}
+          href={APP_SIGNUP_URL}
+          arrow
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="hero"
+        />
+        <Button
+          label="Live demo"
+          href={`${APP_DEMO_URL}?range=30d`}
+          variant="muted"
+          arrow="up-right"
+          external
+          data-kobbe-event="Live demo"
+          data-kobbe-event-source="hero"
+        />
+      </div>
+    </div>
+    {
+      latest && (
+        <a
+          href={`/changelog/${changelogSlug(latest.id)}`}
+          class="group order-3 col-span-full mt-4 grid grid-cols-2 items-baseline gap-x-8 gap-y-1 py-4 text-sm lg:mt-12 lg:grid-cols-subgrid"
+        >
+          <span class="font-medium lg:col-span-4">New in Kobbe</span>
+          <span class="justify-self-end lg:hidden">
+            <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <span class="text-muted-foreground col-span-2 lg:col-span-4">{latest.data.title}</span>
+          <span class="text-muted-foreground col-span-2 flex items-baseline justify-between gap-4 lg:col-span-4">
+            <span class="tabular-nums">{changelogDateFormatter.format(latest.data.date)}</span>
+            <HugeiconsIcon
+              icon={ArrowUpRight01Icon}
+              size={16}
+              strokeWidth={1.8}
+              className="text-foreground hidden self-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none lg:block"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
+      )
+    }
   </Wrapper>
-
-  <Wrapper variant="grid">
-    <OverviewWidget />
-  </Wrapper>
+  <ParallaxImage
+    src={heroImage}
+    alt="A woman reading her site's numbers on a laptop in a bright studio"
+    loading="eager"
+    priority
+    class="py-10 sm:py-16 lg:py-24"
+  >
+    <Wrapper variant="grid">
+      <div class="lg:col-span-10 lg:col-start-2">
+        <OverviewWidget />
+      </div>
+    </Wrapper>
+  </ParallaxImage>
 </section>
