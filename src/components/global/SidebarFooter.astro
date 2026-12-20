@@ -3,7 +3,8 @@
  * Site footer on the 12 column grid: the logo on the first four columns and
  * the link columns on the right eight, then the copyright row on the same
  * split. The trial button only shows below lg, where the nav hides its own.
- * Closes on the hero painting with the wordmark across its full width.
+ * Closes on a painting with the wordmark across its full width, cut out of
+ * the painting as frosted glass like the hero widgets.
  */
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import LogoQuad from "@/components/assets/LogoQuad.astro";
@@ -113,16 +114,24 @@ const columns: { title: string; links: FooterLink[] }[] = [
 
   <ParallaxImage src={painting} alt="" class="py-6 sm:py-10">
     <Wrapper variant="grid">
-      <svg viewBox="0 -12 1000 232" class="text-background w-full overflow-visible" role="img" aria-label="Kobbe">
-        <text
-          x="0"
-          y="200"
-          textLength="1000"
-          lengthAdjust="spacing"
-          font-size="275"
-          font-weight="700"
-          letter-spacing="-8"
-          fill="currentColor">KOBBE</text>
+      <div
+        class="bg-background/55 aspect-[1000/232] w-full backdrop-blur-xl [clip-path:url(#footer-wordmark)]"
+        role="img"
+        aria-label="Kobbe"
+      >
+      </div>
+      <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <clipPath id="footer-wordmark" clipPathUnits="objectBoundingBox">
+          <text
+            transform="scale(0.001 0.0043103)"
+            x="0"
+            y="212"
+            textLength="1000"
+            lengthAdjust="spacing"
+            font-size="275"
+            font-weight="700"
+            letter-spacing="-8">KOBBE</text>
+        </clipPath>
       </svg>
     </Wrapper>
   </ParallaxImage>
