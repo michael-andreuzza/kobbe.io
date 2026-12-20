@@ -1,0 +1,33 @@
+---
+// Section layout on the 12 column grid: a short sentence on the left 4
+// columns, styled like the hero line, and the content on the right 8.
+// `lead` is the dark start of that sentence, `title` the muted rest.
+// Slots: the default slot fills the right, `actions` closes it,
+// `full` spans all 12 columns for rows that use the grid themselves.
+// Every section gets py-24 by default.
+import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
+interface Props {
+  lead: string;
+  title: string;
+  // "p" when the page's h1 sits on the right
+  titleTag?: "h2" | "p";
+  class?: string;
+}
+const { lead, title, titleTag = "h2", class: className = "" } = Astro.props;
+---
+
+<Wrapper variant="grid" class={`gap-y-12 py-24 ${className}`.trim()}>
+  <Text tag={titleTag} variant="textSM" class="text-muted-foreground max-w-56 lg:col-span-4 lg:mt-2">
+    <span class="text-foreground font-medium">{lead}</span>{" "}{title}
+  </Text>
+  <div class="flex flex-col gap-12 lg:col-span-8">
+    <slot />
+    {Astro.slots.has("actions") && (
+      <div class="flex flex-wrap items-center gap-6">
+        <slot name="actions" />
+      </div>
+    )}
+  </div>
+  <slot name="full" />
+</Wrapper>
