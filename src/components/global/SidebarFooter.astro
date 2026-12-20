@@ -3,9 +3,12 @@
  * Site footer on the 12 column grid: the logo on the first four columns and
  * the link columns on the right eight, then the copyright row on the same
  * split. The trial button only shows below lg, where the nav hides its own.
+ * Closes on the hero painting with the wordmark across its full width.
  */
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import LogoQuad from "@/components/assets/LogoQuad.astro";
+import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
+import painting from "@/images/home/painting.jpg";
 import { Button } from "@/components/ui/button";
 import { APP_DEMO_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
@@ -107,5 +110,21 @@ const columns: { title: string; links: FooterLink[] }[] = [
     <span class="lg:col-span-4">© 2026 Kobbe. All rights reserved.</span>
     <span class="lg:col-span-8">Made in Åland Islands, Finland. EU</span>
   </Wrapper>
+
+  <ParallaxImage src={painting} alt="" class="pt-40 sm:pt-64 lg:pt-96">
+    <Wrapper variant="grid" class="pb-6 sm:pb-10">
+      <svg viewBox="0 0 1000 214" class="text-foreground w-full" role="img" aria-label="Kobbe">
+        <text
+          x="0"
+          y="200"
+          textLength="1000"
+          lengthAdjust="spacing"
+          font-size="275"
+          font-weight="700"
+          letter-spacing="-8"
+          fill="currentColor">KOBBE</text>
+      </svg>
+    </Wrapper>
+  </ParallaxImage>
 </footer>
 
