@@ -1,0 +1,40 @@
+---
+/**
+ * Questions as native expandable hairline rows, Carriera style: the question
+ * and a plus that turns into a cross, the answer below when open.
+ */
+import { Add01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import Text from "@/components/foundations/elements/Text.astro";
+
+interface Props {
+  items: ReadonlyArray<{ question: string; answer: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<div class="border-border border-t">
+  {
+    items.map((item) => (
+      <details class="group border-border border-b">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5">
+          <Text tag="span" variant="textBase" class="font-medium">
+            {item.question}
+          </Text>
+          <HugeiconsIcon
+            icon={Add01Icon}
+            size={16}
+            strokeWidth={1.8}
+            className="text-muted-foreground shrink-0 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </summary>
+        <Text tag="p" variant="textBase" class="text-muted-foreground max-w-xl pb-6 text-pretty">
+          {item.answer}
+        </Text>
+      </details>
+    ))
+  }
+</div>

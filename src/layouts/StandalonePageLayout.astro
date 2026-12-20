@@ -1,38 +1,30 @@
 ---
 /**
- * Legal and support pages in the rule layout, like a changelog entry: the
- * h1 and the description, the prose with the docs table of contents beside
- * it, then the sibling pages as link rows.
+ * Legal and support pages in the Carriera legal layout: the section sentence
+ * on the left, the h1, description, and a pill for each page in the section
+ * on the right, then the page's h2s as an "On this page" list on the left
+ * four columns beside the prose on the right eight, and a contact line.
  */
-import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import type { MarkdownHeading } from "astro";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
-import ToCScript from "@/components/foundations/scripts/ToCScript.astro";
+import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
 
 interface Props {
   section: string;
-  navLabel: string;
+  summary: string;
   title: string;
   description: string;
   path: string;
-  othersTitle: string;
-  othersSummary: string;
-  others: { href: string; title: string }[];
+  pages: { href: string; label: string }[];
+  headings: MarkdownHeading[];
 }
 
-const {
-  title,
-  description,
-  path,
-  othersTitle,
-  othersSummary,
-  others,
-} = Astro.props;
+const { section, summary, title, description, path, pages, headings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 <BaseLayout
@@ -40,46 +32,82 @@ const {
   description={description}
   jsonLdBreadcrumbs={[{ name: title, item: path }]}
 >
-  <article>
-    <RuleSection
-      heading={title}
-      headingTag="h1"
-    >
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        {description}
-      </Text>
-      <div slot="full" class="flex justify-between gap-16">
-        <div class="max-w-3xl min-w-0 flex-1">
-          <Wrapper variant="prose" id="markdown-content">
-            <slot />
-          </Wrapper>
-        </div>
-        <TableOfContents class="pt-1" />
+  <section>
+    <SectionGrid lead={`${section},`} title={summary} titleTag="p" class="pt-16 lg:pt-24">
+      <div class="flex flex-col gap-6">
+        <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
+          {title}
+        </Text>
+        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+          {description}
+        </Text>
       </div>
-      <nav slot="full" aria-label={othersTitle} class="mt-16 text-sm">
-        <p class="text-muted-foreground pb-2.5">
-          <span class="text-foreground">{othersTitle},</span> {othersSummary}
-        </p>
-        <ul class="border-border border-b" role="list">
-          {
-            others.map((other) => (
-              <li class="border-border border-t">
-                <a href={other.href} class="group flex items-center justify-between gap-4 py-3">
-                  <span class="text-foreground font-medium">{other.title}</span>
-                  <HugeiconsIcon
-                    icon={ArrowDownRight01Icon}
-                    size={16}
-                    strokeWidth={1.8}
-                    className="text-muted-foreground group-hover:text-foreground shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+      <nav aria-label={section} class="flex flex-wrap gap-2">
+        {
+          pages.map((page) => (
+            <a
+              href={page.href}
+              aria-current={page.href === path ? "page" : undefined}
+              class:list={[
+                "rounded-lg px-4 py-2 text-sm transition-colors",
+                page.href === path
+                  ? "bg-dark-background text-surface"
+                  : "bg-muted-surface text-muted-foreground hover:bg-dark-surface hover:text-foreground",
+              ]}
+            >
+              {page.label}
+            </a>
+          ))
+        }
       </nav>
-    </RuleSection>
-  </article>
-  <ToCScript />
+    </SectionGrid>
+  </section>
+
+  <section>
+    <Wrapper variant="grid" class="gap-y-12 pb-24">
+      {
+        sections.length > 0 && (
+          <aside class="lg:col-span-4">
+            <nav
+              aria-label="On this page"
+              class="flex flex-col gap-3 lg:sticky lg:top-22 lg:transition-all lg:duration-300 lg:in-data-nav-hidden:top-8"
+            >
+              <Text tag="p" variant="textXS" class="text-muted-foreground">
+                On this page
+              </Text>
+              <ol class="flex flex-col gap-2" role="list">
+                {
+                  sections.map((heading) => (
+                    <li>
+                      <a
+                        href={`#${heading.slug}`}
+                        class="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </nav>
+          </aside>
+        )
+      }
+      <div class="flex min-w-0 flex-col gap-12 lg:col-span-8 lg:col-start-5">
+        <div class="prose prose-headings:scroll-mt-24 max-w-2xl" id="markdown-content">
+          <slot />
+        </div>
+        {
+          path !== "/support/contact" && (
+            <div class="border-border flex flex-wrap items-center gap-6 border-t pt-8">
+              <Text tag="p" variant="textSM" class="text-muted-foreground">
+                Something unclear? Ask, and you will hear back from a person.
+              </Text>
+              <ArrowLink label="Contact us" href="/support/contact" />
+            </div>
+          )
+        }
+      </div>
+    </Wrapper>
+  </section>
 </BaseLayout>
