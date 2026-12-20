@@ -4,6 +4,7 @@
  * on the left, the h1, description, and a pill for each page in the section
  * on the right, then the page's h2s as an "On this page" list on the left
  * four columns beside the prose on the right eight, and a contact line.
+ * The `before` slot sits between the two, for a page tool like the DPA form.
  */
 import type { MarkdownHeading } from "astro";
 
@@ -62,6 +63,8 @@ const sections = headings.filter((heading) => heading.depth === 2);
       </nav>
     </SectionGrid>
   </section>
+
+  <slot name="before" />
 
   <section>
     <Wrapper variant="grid" class="gap-y-12 pb-24">

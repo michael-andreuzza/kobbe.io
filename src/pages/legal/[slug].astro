@@ -32,15 +32,13 @@ const pages = (await getCollection("legal"))
   pages={pages}
   headings={headings}
 >
+  {isDpa && <DpaControls slot="before" effectiveDateDefault={effectiveDateDefault} />}
   {
     isDpa ? (
-      <>
-        <DpaControls effectiveDateDefault={effectiveDateDefault} />
-        <div id="dpa-printable">
-          <DpaSummary effectiveDateDefault={effectiveDateDefault} />
-          <Content />
-        </div>
-      </>
+      <div id="dpa-printable">
+        <DpaSummary effectiveDateDefault={effectiveDateDefault} />
+        <Content />
+      </div>
     ) : (
       <Content />
     )

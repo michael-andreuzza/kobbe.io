@@ -1,4 +1,6 @@
 ---
+import Text from "@/components/foundations/elements/Text.astro";
+import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
@@ -10,57 +12,87 @@ interface Props {
 }
 
 const { effectiveDateDefault } = Astro.props;
+
+const steps = [
+  { title: "Your company", text: "Who the DPA is with, as it appears on your PDF." },
+  { title: "Who signs", text: "The person accepting the DPA for your company." },
+  {
+    title: "Download",
+    text: "Optional, for records or procurement. Using app.kobbe.io already accepts this DPA as posted below.",
+  },
+];
 ---
 
-<section id="dpa-controls" class="not-prose no-print border-border mt-8 flex flex-col gap-8 border-y py-8">
-  <p class="text-muted-foreground text-sm leading-relaxed">
-    Part of our <a
-      href="/legal/terms"
-      class="text-foreground decoration-foreground/30 hover:decoration-foreground underline underline-offset-2"
-      >Terms</a
-    >. Using the hosted service at <a
-      href="https://app.kobbe.io"
-      class="text-foreground decoration-foreground/30 hover:decoration-foreground underline underline-offset-2"
-      >app.kobbe.io</a
-    > accepts this DPA as posted here. Optionally add your details and use <strong
-      class="text-foreground font-medium">Download PDF</strong
-    > → Save as PDF for records only.
-  </p>
-
-  <div class="grid gap-6 sm:grid-cols-2">
-    <div class="flex flex-col gap-2 sm:col-span-2">
-      <Label htmlFor="dpa-in-company">Customer legal name</Label>
-      <Input id="dpa-in-company" type="text" autoComplete="organization" placeholder="Example Corp Oy" />
+<section id="dpa-controls" class="no-print">
+  <Wrapper variant="grid" class="pb-24">
+    <div class="lg:col-span-full lg:grid lg:grid-cols-subgrid">
+      {
+        steps.map((step, index) => (
+          <div
+            role="group"
+            aria-labelledby={`dpa-step-${index + 1}`}
+            class:list={[
+              "border-border grid gap-y-6 border-t py-12 lg:col-span-full lg:grid-cols-subgrid",
+              index === steps.length - 1 && "border-b",
+            ]}
+          >
+            <div class="lg:col-span-4">
+              <Text tag="span" variant="textXS" class="text-muted-foreground block tabular-nums">
+                Step {index + 1} of {steps.length}
+              </Text>
+              <Text tag="span" id={`dpa-step-${index + 1}`} variant="textSM" class="text-foreground block font-medium">
+                {step.title}
+              </Text>
+              <Text tag="span" variant="textSM" class="text-muted-foreground mt-1 block max-w-56">
+                {step.text}
+              </Text>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2 lg:col-span-8">
+              {index === 0 && (
+                <>
+                  <div class="flex flex-col gap-2 sm:col-span-2">
+                    <Label htmlFor="dpa-in-company">Customer legal name</Label>
+                    <Input id="dpa-in-company" type="text" autoComplete="organization" placeholder="Example Corp Oy" />
+                  </div>
+                  <div class="flex flex-col gap-2 sm:col-span-2">
+                    <Label htmlFor="dpa-in-country">Country / region</Label>
+                    <Input id="dpa-in-country" type="text" autoComplete="country-name" placeholder="Finland" />
+                  </div>
+                  <div class="flex flex-col gap-2 sm:col-span-2">
+                    <Label htmlFor="dpa-in-address">Address</Label>
+                    <Textarea id="dpa-in-address" rows={2} autoComplete="street-address" placeholder="Street, city, postal code" />
+                  </div>
+                </>
+              )}
+              {index === 1 && (
+                <>
+                  <div class="flex flex-col gap-2">
+                    <Label htmlFor="dpa-in-name">Signatory name</Label>
+                    <Input id="dpa-in-name" type="text" autoComplete="name" placeholder="Jane Doe" />
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <Label htmlFor="dpa-in-title">Signatory title</Label>
+                    <Input id="dpa-in-title" type="text" autoComplete="organization-title" placeholder="Founder" />
+                  </div>
+                </>
+              )}
+              {index === 2 && (
+                <>
+                  <div class="flex flex-col gap-2">
+                    <span class="text-foreground flex text-sm leading-none font-medium select-none">Effective date</span>
+                    <DatePicker client:load id="dpa-in-date" defaultValue={effectiveDateDefault} />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <Button type="button" id="dpa-print-btn" label="Download PDF" variant="solid" size="sm" className="px-6" />
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        ))
+      }
     </div>
-    <div class="flex flex-col gap-2">
-      <Label htmlFor="dpa-in-name">Signatory name</Label>
-      <Input id="dpa-in-name" type="text" autoComplete="name" placeholder="Jane Doe" />
-    </div>
-    <div class="flex flex-col gap-2">
-      <Label htmlFor="dpa-in-title">Signatory title</Label>
-      <Input id="dpa-in-title" type="text" autoComplete="organization-title" placeholder="Founder" />
-    </div>
-    <div class="flex flex-col gap-2 sm:col-span-2">
-      <Label htmlFor="dpa-in-country">Country / region</Label>
-      <Input id="dpa-in-country" type="text" autoComplete="country-name" placeholder="Finland" />
-    </div>
-    <div class="flex flex-col gap-2 sm:col-span-2">
-      <Label htmlFor="dpa-in-address">Address</Label>
-      <Textarea id="dpa-in-address" rows={2} autoComplete="street-address" placeholder="Street, city, postal code" />
-    </div>
-    <div class="flex flex-col gap-2">
-      <span class="text-foreground flex text-sm leading-none font-medium select-none">Effective date</span>
-      <DatePicker client:load id="dpa-in-date" defaultValue={effectiveDateDefault} />
-    </div>
-  </div>
-
-  <div class="border-border flex flex-col gap-6 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-muted-foreground max-w-sm text-sm">
-      PDF is optional (for records or procurement). Involve your counsel for
-      enterprise reviews if needed.
-    </p>
-    <Button type="button" id="dpa-print-btn" label="Download PDF" variant="solid" size="sm" className="px-6" />
-  </div>
+  </Wrapper>
 </section>
 
 <style is:global>
