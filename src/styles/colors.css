@@ -37,7 +37,7 @@
   /* Ultramarine of the sash and laces in the hero paintings */
   --color-ultramarine: #13328c;
   /* Same hue lifted to read on the dark surfaces */
-  --color-ultramarine-bright: oklch(0.64 0.16 264.8);
+  --color-ultramarine-bright: oklch(0.55 0.2 264.5);
   /* Widgets, matching the app's dark mode */
   --color-chart-traffic: var(--color-ultramarine-bright);
   --color-chart-live: oklch(0.6 0.065 164.584);
