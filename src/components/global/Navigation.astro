@@ -3,8 +3,7 @@
  * Global navigation on the shared 12 column grid: the logo takes the first
  * four columns, then Product and Integrations open full width panels (a lead
  * line with a link, then link columns), plain links, and Sign in with the
- * Start free button on the right. Hides on the way down, comes back on the
- * way up. Mobile: the same menus as disclosure rows below the bar, with the
+ * Start free button on the right. Stays pinned to the top. Mobile: the same menus as disclosure rows below the bar, with the
  * docs groups first on docs pages.
  */
 import {
@@ -122,7 +121,7 @@ const isLinkActive = (href: string) => path === href || path.startsWith(`${href}
 ---
 
 <header
-  class="bg-background sticky top-0 z-40 transition-transform duration-300 ease-out in-data-nav-hidden:-translate-y-full motion-reduce:transition-none"
+  class="bg-background sticky top-0 z-40"
   data-nav
 >
   <Wrapper variant="grid">
@@ -404,27 +403,11 @@ const isLinkActive = (href: string) => path === href || path.startsWith(`${href}
 </header>
 
 <script>
-  // Hides on the way down, comes back on the way up or near the top. The
-  // scroll listener lives on window, so it is bound once.
-  let last = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    () => {
-      const y = window.scrollY;
-      const open = document.querySelector('[data-nav] [aria-expanded="true"]');
-      if (Math.abs(y - last) < 8) return;
-      document.documentElement.toggleAttribute("data-nav-hidden", !open && y > last && y > 120);
-      last = y;
-    },
-    { passive: true },
-  );
-
   // Re-bind on every swap; the ClientRouter replaces the document.
   function bindNav() {
     const nav = document.querySelector<HTMLElement>("[data-nav]");
     if (!nav || nav.dataset.bound) return;
     nav.dataset.bound = "true";
-    document.documentElement.removeAttribute("data-nav-hidden");
 
     const toggles = [...nav.querySelectorAll<HTMLButtonElement>("[data-mega-toggle]")];
     const panels = [...nav.querySelectorAll<HTMLElement>("[data-mega]")];
