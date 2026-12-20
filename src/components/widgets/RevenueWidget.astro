@@ -2,7 +2,8 @@
 /**
  * The dashboard revenue page without its sidebar, for the revenue
  * attribution hero: the breadcrumb and range, the revenue KPIs, revenue by
- * product, and the dimmed attribution coverage card fading out at the foot.
+ * product, and the attribution coverage card running into the fade at the
+ * foot.
  */
 import {
   ArrowDown01Icon,
@@ -29,9 +30,12 @@ const kpis = [
 ];
 
 const products = [
-  { name: "Kobbe 1M events/mo", type: "Subscription", orders: "2,355", revenue: "$93,632.44", share: "34.2%", attributed: "99.9%" },
-  { name: "Kobbe 20k events/mo", type: "Subscription", orders: "2,314", revenue: "$90,945.67", share: "33.2%", attributed: "99.9%" },
-  { name: "Lifetime", type: "One-time", orders: "2,324", revenue: "$89,554.23", share: "32.7%", attributed: "99.9%" },
+  { name: "Kobbe 1M events/mo", type: "Subscription", orders: "1,642", revenue: "$68,412.80", share: "25%", attributed: "99.9%" },
+  { name: "Kobbe 20k events/mo", type: "Subscription", orders: "1,588", revenue: "$52,061.40", share: "19%", attributed: "99.9%" },
+  { name: "Kobbe 100k events/mo", type: "Subscription", orders: "1,203", revenue: "$47,830.15", share: "17.4%", attributed: "99.9%" },
+  { name: "Lifetime", type: "One-time", orders: "1,417", revenue: "$46,092.73", share: "16.8%", attributed: "99.8%" },
+  { name: "Kobbe 5M events/mo", type: "Subscription", orders: "311", revenue: "$41,280.52", share: "15.1%", attributed: "100%" },
+  { name: "Kobbe 500k events/mo", type: "Subscription", orders: "832", revenue: "$18,454.74", share: "6.7%", attributed: "99.9%" },
 ];
 
 const coverage = [
@@ -72,8 +76,8 @@ const coverage = [
     </span>
   </div>
 
-  <div class="relative flex-1 overflow-hidden">
-    <div class="flex flex-col gap-2 p-3 mask-b-from-70%">
+  <div class="relative min-h-0 flex-1 overflow-hidden mask-b-from-75%">
+    <div class="flex h-full flex-col gap-2 p-3">
       <ul class="grid grid-cols-2 gap-y-4 px-2 pt-3 pb-4 sm:grid-cols-3 lg:grid-cols-6" role="list">
         {
           kpis.map((kpi, i) => (
@@ -131,7 +135,7 @@ const coverage = [
         </div>
       </section>
 
-      <section class="bg-card border-border hidden flex-col rounded-lg border sm:flex">
+      <section class="bg-card border-border hidden flex-1 flex-col rounded-lg border sm:flex">
         <div class="border-border flex items-center justify-between border-b px-4 py-3">
           <span class="text-foreground text-sm font-medium">Attribution coverage</span>
           <HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} className="text-muted-foreground" aria-hidden="true" />
