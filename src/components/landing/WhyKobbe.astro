@@ -1,11 +1,10 @@
 ---
 /**
- * Why use Kobbe: the heading, a short intro, then the reasons in a full width
- * grid, each a hairline, a title, and a short description.
+ * Why Kobbe: the statement, then the reasons as hairline rows on the grid,
+ * the title on the left four columns and the description on the right eight.
  */
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import TextGrid from "@/components/sections/TextGrid.astro";
 
 const reasons = [
   {
@@ -42,13 +41,24 @@ const reasons = [
 ---
 
 <section id="why">
-  <SectionGrid
-    lead="Why use Kobbe?"
-    title="Most analytics count bots, ask your visitors for consent, and slow your pages down."
-  >
+  <SectionGrid lead="Why Kobbe," title="and what it skips that most analytics don't.">
     <Text tag="p" variant="displayMD" class="text-pretty lg:text-balance">
-      Kobbe does none of that.
+      Most analytics count bots, ask your visitors for consent, and slow your
+      pages down. Kobbe does none of that.
     </Text>
-    <TextGrid slot="full" items={reasons} />
+    <ul slot="full" class="border-border border-t lg:col-span-full lg:grid lg:grid-cols-subgrid" role="list">
+      {
+        reasons.map((reason) => (
+          <li class="border-border grid gap-x-8 gap-y-1 border-b py-5 lg:col-span-full lg:grid-cols-subgrid">
+            <Text tag="h3" variant="textBase" class="text-foreground font-medium lg:col-span-4">
+              {reason.title}
+            </Text>
+            <Text tag="p" variant="textSM" class="text-muted-foreground max-w-xl text-pretty lg:col-span-8">
+              {reason.description}
+            </Text>
+          </li>
+        ))
+      }
+    </ul>
   </SectionGrid>
 </section>
