@@ -4,6 +4,7 @@
  * left four columns, the h1, intro and any links on the right eight, then
  * the hero photo with the feature's widget on top across the wrapper.
  * Slots: the default slot is the widget, `actions` sits under the intro.
+ * Without a widget the photo shows on its own.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { name, title, description } = Astro.props;
+const alt = "A woman reading her site's numbers on a laptop in a bright studio";
 ---
 
 <section>
@@ -38,15 +40,15 @@ const { name, title, description } = Astro.props;
       )}
     </div>
   </Wrapper>
-  <ParallaxImage
-    src={heroImage}
-    alt="A woman reading her site's numbers on a laptop in a bright studio"
-    loading="eager"
-    priority
-    class="py-10 sm:py-16 lg:py-24"
-  >
-    <Wrapper variant="grid">
-      <slot />
-    </Wrapper>
-  </ParallaxImage>
+  {
+    Astro.slots.has("default") ? (
+      <ParallaxImage src={heroImage} alt={alt} loading="eager" priority class="py-10 sm:py-16 lg:py-24">
+        <Wrapper variant="grid">
+          <slot />
+        </Wrapper>
+      </ParallaxImage>
+    ) : (
+      <ParallaxImage src={heroImage} alt={alt} loading="eager" priority />
+    )
+  }
 </section>
