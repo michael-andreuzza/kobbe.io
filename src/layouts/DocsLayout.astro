@@ -12,6 +12,9 @@ import { getCollection } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import DocsHeader from "@/components/docs/DocsHeader.astro";
+import { Button } from "@/components/ui/button";
+import { pricingTrialDays } from "@/components/sections/pricing/pricing-tiers";
+import { APP_DEMO_URL, APP_SIGNIN_URL, APP_SIGNUP_URL } from "@/lib/site-mega-menu";
 import DocsNav from "@/components/docs/DocsNav.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TableOfContents from "@/components/foundations/navigation/TableOfContents.astro";
@@ -87,6 +90,13 @@ groupedNavLinks.sort((a, b) => {
   const br = bi === -1 ? NAV_GROUP_ORDER.length : bi;
   return ar - br || a.category.localeCompare(b.category);
 });
+const siteLinks = [
+  { label: "Home", href: "/" },
+  { label: "All features", href: "/features" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Live demo", href: `${APP_DEMO_URL}?range=30d`, external: true },
+  { label: "Sign in", href: APP_SIGNIN_URL },
+];
 const allDocs = await getCollection("docs");
 const siteSearchItems = buildSiteSearchItems(allDocs);
 const isIndex = currentPath === "/docs";
@@ -109,15 +119,40 @@ const currentGroup = groupedNavLinks.find((group) =>
     data-sidebar
   >
     <nav
-      class="h-full overflow-y-auto overscroll-contain px-6 py-8 sm:px-8"
+      class="h-full overflow-y-auto overscroll-contain px-8 py-8"
       aria-label="Docs"
       data-lenis-prevent
     >
       <DocsNav groups={groupedNavLinks} quickLinks={false} />
+      <div class="border-border mt-8 flex flex-col gap-6 border-t pt-6 lg:hidden">
+        <ul class="flex flex-col gap-3 text-sm" role="list">
+          {
+            siteLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-muted-foreground hover:text-foreground transition-colors"
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <Button
+          label={`Start free for ${pricingTrialDays} days`}
+          href={APP_SIGNUP_URL}
+          arrow
+          className="w-fit"
+          data-kobbe-event="Start trial"
+          data-kobbe-event-source="docs"
+        />
+      </div>
     </nav>
   </aside>
   <div class="lg:pl-64">
-    <div class="mx-auto flex max-w-6xl justify-center gap-16 px-6 py-12 sm:px-8 lg:py-16">
+    <div class="mx-auto flex max-w-6xl justify-center gap-16 px-8 py-12 lg:py-16">
       <article class="flex max-w-3xl min-w-0 flex-1 flex-col">
         <header class="border-border flex flex-col gap-4 border-b pb-8">
           <Text tag="p" variant="textSM" class="text-muted-foreground">

@@ -4,6 +4,9 @@
  * search field in the middle, then site links and the trial button. Below
  * lg, a search icon and a menu button that opens the docs sidebar.
  */
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
 import LogoQuad from "@/components/assets/LogoQuad.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import { Button } from "@/components/ui/button";
@@ -19,7 +22,7 @@ const links = [
 ---
 
 <header class="border-border bg-background sticky top-0 z-40 border-b">
-  <div class="flex h-14 items-center gap-6 px-6 sm:px-8">
+  <div class="flex h-14 items-center gap-6 px-8">
     <div class="flex items-center gap-3 lg:w-56 lg:shrink-0">
       <a
         href="/"
@@ -82,9 +85,13 @@ const links = [
           stroke-linecap="round"
           aria-hidden="true"
           class="size-6"
+          data-docs-menu-open
         >
           <path d="M4 8h16"></path><path d="M4 16h16"></path>
         </svg>
+        <span class="hidden" data-docs-menu-close>
+          <HugeiconsIcon icon={Cancel01Icon} size={24} strokeWidth={1.5} aria-hidden="true" />
+        </span>
       </button>
     </div>
   </div>
@@ -102,6 +109,8 @@ const links = [
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close docs menu" : "Open docs menu");
       sidebar.toggleAttribute("data-open", open);
+      toggle.querySelector("[data-docs-menu-open]")?.classList.toggle("hidden", open);
+      toggle.querySelector("[data-docs-menu-close]")?.classList.toggle("hidden", !open);
       document.documentElement.classList.toggle("overflow-hidden", open);
     });
   }
