@@ -102,12 +102,12 @@ export function OpenSourceApplyForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-4 sm:grid-cols-2"
+      className="grid gap-6 sm:grid-cols-2"
     >
       {fields.map((field) => (
         <div
           key={field.name}
-          className={field.wide ? "space-y-2 sm:col-span-2" : "space-y-2"}
+          className={field.wide ? "flex flex-col gap-2 sm:col-span-2" : "flex flex-col gap-2"}
         >
           <Label htmlFor={`oss-${field.name}`}>{field.label}</Label>
           <Input
@@ -126,7 +126,7 @@ export function OpenSourceApplyForm() {
           )}
         </div>
       ))}
-      <div className="space-y-2 sm:col-span-2">
+      <div className="flex flex-col gap-2 sm:col-span-2">
         <Label htmlFor="oss-description">What it does</Label>
         <Textarea
           id="oss-description"
@@ -147,11 +147,13 @@ export function OpenSourceApplyForm() {
           autoComplete="off"
         />
       </div>
-      <div className="space-y-2 sm:col-span-2">
+      <div className="flex flex-col items-start gap-2 sm:col-span-2">
         <Button
           type="submit"
           label={status.kind === "sending" ? "Sending…" : "Apply"}
-          block
+          variant="solid"
+          size="sm"
+          className="px-6"
           arrow
           disabled={status.kind === "sending"}
         />

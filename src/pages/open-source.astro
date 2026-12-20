@@ -1,13 +1,14 @@
 ---
 /**
- * Free plan for open source projects: the heading and intro, then what you
- * get, who qualifies, and how it works on the left and the application form
- * on the right. The app emails each application to Kobbe for a manual review.
+ * Free plan for open source projects on the 12 column grid: the intro, who
+ * can apply and what they get, how it works, the application form, then the
+ * program FAQ. The app emails each application to Kobbe for a manual review.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
+import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
+import TextGrid from "@/components/sections/TextGrid.astro";
+import Faq from "@/components/landing/Faq.astro";
 import Text from "@/components/foundations/elements/Text.astro";
-import { LandingFaq } from "@/components/landing/landing-faq";
 import { OpenSourceApplyForm } from "@/components/sections/open-source-apply-form";
 
 const groups = [
@@ -103,54 +104,57 @@ const faq = [
   jsonLdBreadcrumbs={[{ name: "Open source", item: "/open-source" }]}
 >
   <section>
-    <RuleSection heading="Free analytics for open source" headingTag="h1">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Building something open source? Kobbe hosts your analytics for free, in exchange for a link back.
-      </Text>
-      <div slot="full" class="grid gap-10 lg:grid-cols-2">
-        <div class="space-y-8">
-          {
-            groups.map((group) => (
-              <div>
-                <Text tag="h2" variant="textSM" class="text-foreground font-medium">
-                  {group.title}
-                </Text>
-                <ul class="mt-3 space-y-2" role="list">
-                  {group.items.map((item) => (
-                    <li class="text-muted-foreground before:bg-muted-foreground flex items-center gap-2 text-sm before:size-1 before:shrink-0 before:rounded-full before:content-['']">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-          <div>
-            <Text tag="h2" variant="textSM" class="text-foreground font-medium">
-              How it works
-            </Text>
-            <ol class="mt-3 space-y-2" role="list">
-              {
-                steps.map((step, index) => (
-                  <li class="text-muted-foreground flex gap-2 text-sm text-pretty">
-                    <span class="tabular-nums">{index + 1}.</span>
-                    <span>
-                      <span class="text-foreground">{step.title}</span>: {step.description}
-                    </span>
-                  </li>
-                ))
-              }
-            </ol>
-          </div>
-        </div>
-        <OpenSourceApplyForm client:visible />
+    <SectionGrid lead="Open source," title="free for projects that qualify, in exchange for a link back." titleTag="p" class="pt-16 lg:pt-24">
+      <div class="flex flex-col gap-6">
+        <Text tag="h1" variant="displayLG" class="text-pretty lg:text-balance">
+          Free analytics for open source
+        </Text>
+        <Text tag="p" variant="textLG" class="text-muted-foreground max-w-xl text-pretty">
+          Building something open source? Kobbe hosts your analytics for free, in exchange for a link back.
+        </Text>
       </div>
-    </RuleSection>
+    </SectionGrid>
   </section>
 
   <section>
-    <RuleSection heading="Program questions">
-      <LandingFaq slot="full" items={faq} className="border-border col-span-full border-t" client:visible />
-    </RuleSection>
+    <SectionGrid lead="Who can apply," title="and what the project gets." class="pt-0">
+      <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+        {
+          groups.map((group) => (
+            <div class="border-border border-t pt-4">
+              <Text tag="h2" variant="textBase" class="text-foreground font-medium">
+                {group.title}
+              </Text>
+              <ul class="mt-3 flex flex-col gap-2" role="list">
+                {group.items.map((item) => (
+                  <li class="text-muted-foreground before:bg-muted-foreground flex items-baseline gap-2 text-sm text-pretty before:size-1 before:shrink-0 before:translate-y-[-0.2em] before:rounded-full before:content-['']">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </SectionGrid>
   </section>
+
+  <section>
+    <SectionGrid lead="How it works," title="four steps, reviewed by hand." class="pt-0">
+      <TextGrid items={steps} ordered columns={2} />
+    </SectionGrid>
+  </section>
+
+  <section>
+    <SectionGrid lead="Apply," title="once you have signed up and the link is live." class="pt-0">
+      <OpenSourceApplyForm client:visible />
+    </SectionGrid>
+  </section>
+
+  <Faq
+    items={faq}
+    lead="Questions,"
+    title="about the open source plan."
+    heading="Program questions"
+  />
 </BaseLayout>
