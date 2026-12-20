@@ -10,7 +10,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
-import RuleSection from "@/components/foundations/containers/RuleSection.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import PingLines from "@/components/illustrations/PingLines.astro";
@@ -95,11 +94,11 @@ const signals = [
   </section>
 
   <section>
-    <RuleSection heading="Everything happening on one page">
-      <Text tag="p" variant="textBase" class="text-muted-foreground max-w-md leading-relaxed text-pretty">
-        Realtime is included on every plan, like everything else.
+    <SectionGrid lead="Realtime is included on every plan," title="like everything else.">
+      <Text tag="h2" variant="displayMD" class="text-pretty lg:text-balance">
+        Everything happening on one page
       </Text>
-      <TextGrid slot="full" items={signals} />
-    </RuleSection>
+      <TextGrid items={signals} columns={2} />
+    </SectionGrid>
   </section>
 </BaseLayout>
