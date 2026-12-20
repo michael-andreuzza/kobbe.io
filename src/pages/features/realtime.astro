@@ -8,6 +8,7 @@
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import FeatureHero from "@/components/features/FeatureHero.astro";
+import painting from "@/images/features/realtime.jpg";
 import IllustrationCards from "@/components/sections/IllustrationCards.astro";
 import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
@@ -74,6 +75,8 @@ const signals = [
 >
   <FeatureHero
     name="Realtime visitors"
+    image={painting}
+    alt="Two figures in a Renaissance painting stand on a cliff in sneakers, pointing at sailing boats arriving in the bay"
     title="Who is on your site, right now"
     description="Realtime shows the people on your site in the last few minutes: the pages they are reading, the events they trigger, and where they came from. Same privacy as the rest of Kobbe, so no names, profiles, or IP addresses."
   >

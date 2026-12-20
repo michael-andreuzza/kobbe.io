@@ -4,21 +4,30 @@
  * left four columns, the h1, intro and any links on the right eight, then
  * the hero photo with the feature's widget on top across the wrapper.
  * Slots: the default slot is the widget, `actions` sits under the intro.
- * Without a widget the photo shows on its own.
+ * Without a widget the photo shows on its own. `image` and `alt` swap in the
+ * feature's own painting; the landing painting is the fallback.
  */
 import Text from "@/components/foundations/elements/Text.astro";
 import Wrapper from "@/components/foundations/containers/Wrapper.astro";
 import ParallaxImage from "@/components/foundations/elements/ParallaxImage.astro";
-import heroImage from "@/images/home/painting.jpg";
+import type { ImageMetadata } from "astro";
+import painting from "@/images/home/painting.jpg";
 
 interface Props {
   name: string;
   title: string;
   description: string;
+  image?: ImageMetadata;
+  alt?: string;
 }
 
-const { name, title, description } = Astro.props;
-const alt = "Two figures in a Renaissance painting leap through a garden in sneakers, one holding a cookie, the other a coin";
+const {
+  name,
+  title,
+  description,
+  image: heroImage = painting,
+  alt = "Two figures in a Renaissance painting leap through a garden in sneakers, one holding a cookie, the other a coin",
+} = Astro.props;
 ---
 
 <section>
