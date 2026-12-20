@@ -1,38 +1,41 @@
 /*
- * Kobbe marketing palette: black, white, and greys. Only brand logos keep
- * their colours.
+ * Kobbe marketing palette, from the Carriera theme: paper ink on a night
+ * ground and a lighter charcoal for cards and panels. Every neutral shares
+ * the cool tone of night. Brand logos keep their own colours.
  *
- * Light fills: background → muted-surface → border
- * Dark fills: dark-background (= foreground)
- * Light text: foreground / muted-foreground
- * On dark panels: text-surface, text-surface/90, border-surface/20
+ * Fills: background → muted-surface → dark-surface → border
+ * Inverted fills: dark-background (= foreground)
+ * Text: foreground / muted-foreground
+ * On inverted panels: text-surface, text-surface/90, border-surface/20
  *
- * Light-only site. Code blocks read the palette from code.css.
+ * Dark-only site. Code blocks read the palette from code.css.
  */
 @theme {
-  /* Light fills */
-  --color-background: oklch(1 0 0);
+  --color-paper: oklch(0.99 0.002 260);
+  --color-night: oklch(0.19 0.005 260);
+  /* Fills */
+  --color-background: var(--color-night);
   --color-surface: var(--color-background);
-  --color-card: oklch(1 0 0);
-  --color-muted-surface: oklch(0.97 0 0);
-  --color-dark-surface: oklch(0.94 0 0);
-  --color-border: oklch(0.92 0 0);
+  --color-card: oklch(0.24 0.005 260);
+  --color-muted-surface: oklch(0.24 0.005 260);
+  --color-dark-surface: oklch(0.27 0.005 260);
+  --color-border: oklch(0.3 0.005 260);
   /* Text */
-  --color-foreground: oklch(0 0 0);
-  --color-muted-foreground: oklch(0.55 0 0);
-  /* Dark fills */
+  --color-foreground: var(--color-paper);
+  --color-muted-foreground: oklch(0.7 0.006 260);
+  /* Inverted fills */
   --color-dark-background: var(--color-foreground);
-  /* Status — docs notification cards */
-  --color-destructive: oklch(0.3 0 0);
-  --color-caution: oklch(0.45 0 0);
-  --color-warning: oklch(0.5 0 0);
-  --color-info: oklch(0.4 0 0);
-  --color-success: oklch(0.35 0 0);
+  /* Status, from Carriera's role colours */
+  --color-destructive: oklch(0.7 0.13 42);
+  --color-caution: oklch(0.7 0.13 42);
+  --color-warning: oklch(0.7 0.13 42);
+  --color-info: oklch(0.62 0.12 272);
+  --color-success: oklch(0.68 0.08 190);
   /* Brand */
-  --color-brand: oklch(0 0 0);
-  /* Charts, matching the app */
-  --color-chart-revenue: oklch(0.6 0 0);
-  --color-chart-performance: oklch(0.55 0 0);
-  --color-chart-performance-strong: oklch(0.3 0 0);
-  --color-chart-performance-soft: oklch(0.8 0 0);
+  --color-brand: var(--color-paper);
+  /* Charts */
+  --color-chart-revenue: oklch(0.66 0.11 322);
+  --color-chart-performance: oklch(0.62 0.12 272);
+  --color-chart-performance-strong: oklch(0.75 0.1 272);
+  --color-chart-performance-soft: oklch(0.4 0.06 272);
 }

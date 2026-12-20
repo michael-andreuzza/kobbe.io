@@ -82,7 +82,9 @@
   --theme-shadow-command: var(--shadow-elevation-xl);
   /* Shadow ink matches the app: deep warm gray on the neutral hue so drops
      read as darker canvas, not a cool overlay. */
-  --shadow-ink: oklch(0.35 0 0);
+  --shadow-ink: oklch(0 0 0);
+  /* A white highlight ring glows on the night ground; use the border tone. */
+  --ring-highlight: var(--color-border);
   --theme-shadow-panel: 0px 0px 0px 1px var(--ring-highlight, #fff),
     0px 0px 0px 2px color-mix(in oklab, var(--shadow-ink) 8%, transparent),
     0px 2px 1px 0px color-mix(in oklab, var(--shadow-ink) 2%, transparent),

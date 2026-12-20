@@ -49,7 +49,7 @@ const variants: Record<ButtonVariant, string> = {
   /* White fill: the CTA on dark panels (footer, offer banner). */
   "solid-light": "bg-background text-foreground hover:bg-background/85",
   /* Brand-blue fill: the loudest CTA; white ink on both light and dark. */
-  brand: "bg-brand text-white hover:bg-brand/90",
+  brand: "bg-brand text-background hover:bg-brand/90",
   /* Warm-gray fill on the canvas: secondary actions beside a solid CTA. */
   muted: "bg-muted-surface text-foreground hover:bg-border/60",
   outline:

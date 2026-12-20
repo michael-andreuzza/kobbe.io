@@ -6,13 +6,13 @@
  */
 :root {
   --astro-code-background: var(--color-muted-surface);
-  --astro-code-foreground: oklch(0.576 0 0);
-  --astro-code-color-text: oklch(0.576 0 0);
-  --astro-code-token-comment: oklch(0.751 0 0);
-  --astro-code-token-keyword: oklch(0.3 0 0);
-  --astro-code-token-punctuation: oklch(0.6 0 0);
-  --astro-code-token-link: oklch(0.4 0 0);
-  --astro-code-token-string-expression: oklch(0.25 0 0);
+  --astro-code-foreground: var(--color-muted-foreground);
+  --astro-code-color-text: var(--color-muted-foreground);
+  --astro-code-token-comment: oklch(0.5 0.005 260);
+  --astro-code-token-keyword: var(--color-info);
+  --astro-code-token-punctuation: oklch(0.6 0.005 260);
+  --astro-code-token-link: var(--color-success);
+  --astro-code-token-string-expression: var(--color-chart-revenue);
   --astro-code-token-string: var(--color-caution);
   --astro-code-token-function: var(--color-brand);
   --astro-code-token-constant: var(--color-warning);
