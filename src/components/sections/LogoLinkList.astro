@@ -1,7 +1,8 @@
 ---
 /**
  * A full list of brands as link rows in the all features page style: a small
- * logo, the name, and an arrow to its guide, three across on desktop.
+ * logo, the name, and an arrow to its guide, three across on desktop, or
+ * `columns` 2 for the right side of a SectionGrid.
  */
 import { ArrowDownRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -10,15 +11,17 @@ import BrandLogo from "@/components/foundations/BrandLogo.astro";
 
 interface Props {
   items: { label: string; src: string; href: string }[];
+  columns?: 2 | 3;
   class?: string;
 }
 
-const { items, class: className = "" } = Astro.props;
+const { items, columns = 3, class: className = "" } = Astro.props;
 ---
 
 <ul
   class:list={[
-    "grid gap-x-8 text-sm sm:grid-cols-2 lg:grid-cols-3",
+    "grid gap-x-8 text-sm sm:grid-cols-2",
+    columns === 3 && "lg:grid-cols-3",
     className,
   ]}
   role="list"
