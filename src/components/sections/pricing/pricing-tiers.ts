@@ -28,7 +28,7 @@ export const pricingTiers = [
     events: "100K",
     eventsCount: 100_000,
     monthly: 9,
-    yearlyMonthly: 8,
+    yearlyMonthly: 7.5,
     yearly: 90,
   },
   {
@@ -44,7 +44,7 @@ export const pricingTiers = [
     events: "500K",
     eventsCount: 500_000,
     monthly: 19,
-    yearlyMonthly: 16,
+    yearlyMonthly: 15.83,
     yearly: 190,
   },
   {
@@ -52,7 +52,7 @@ export const pricingTiers = [
     events: "1M",
     eventsCount: 1_000_000,
     monthly: 29,
-    yearlyMonthly: 24,
+    yearlyMonthly: 24.17,
     yearly: 290,
   },
   {
@@ -60,7 +60,7 @@ export const pricingTiers = [
     events: "3M",
     eventsCount: 3_000_000,
     monthly: 59,
-    yearlyMonthly: 49,
+    yearlyMonthly: 49.17,
     yearly: 590,
   },
   {
@@ -68,7 +68,7 @@ export const pricingTiers = [
     events: "5M",
     eventsCount: 5_000_000,
     monthly: 89,
-    yearlyMonthly: 74,
+    yearlyMonthly: 74.17,
     yearly: 890,
   },
   {
@@ -76,7 +76,7 @@ export const pricingTiers = [
     events: "10M",
     eventsCount: 10_000_000,
     monthly: 169,
-    yearlyMonthly: 141,
+    yearlyMonthly: 140.83,
     yearly: 1690,
   },
 ] as const satisfies ReadonlyArray<PricingTier>;
