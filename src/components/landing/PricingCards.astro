@@ -1,7 +1,7 @@
 ---
 /**
- * Pricing as two plan cards side by side in the section's right column, in
- * the Carriera plan style: both use PlanCard and the same price component,
+ * Pricing as two equal plan cards across the full section grid (SectionGrid's
+ * `full` slot), in the Carriera plan style: both use PlanCard and the same price component,
  * so the prices, details and buttons line up. Paid plans on the left with the billing toggle and
  * events slider, the open source plan on the right.
  */
@@ -51,15 +51,15 @@ const openSourceItems = [
         {openSourceItems.map((item) => <li>{item}</li>)}
       </ul>
     </div>
-    <div class="mt-auto flex flex-col gap-4 pt-10">
+    <div class="mt-auto flex flex-col gap-4 pt-10 xl:flex-row xl:items-center xl:gap-6">
       <Button
         label="Apply for the open source plan"
         href="/open-source"
         variant="solid-light"
         arrow
-        className="w-fit px-6"
+        className="w-fit shrink-0 px-6"
       />
-      <p class="text-muted-foreground min-h-8 text-xs text-pretty">
+      <p class="text-muted-foreground min-h-8 text-xs text-pretty xl:max-w-80 xl:text-balance">
         Reviewed by hand within a few days. You need an account first.
       </p>
     </div>

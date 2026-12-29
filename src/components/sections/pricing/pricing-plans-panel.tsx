@@ -71,18 +71,18 @@ export function PricingPlansPanel({
         className="mt-6"
       />
 
-      <div className="mt-auto flex flex-col gap-4 pt-10">
+      <div className="mt-auto flex flex-col gap-4 pt-10 xl:flex-row xl:items-center xl:gap-6">
         <Button
           href={signupHref}
           label={trialCtaLabel}
           variant="solid"
           arrow
-          className="w-fit px-6"
+          className="w-fit shrink-0 px-6"
           data-kobbe-event="Start trial"
           data-kobbe-event-source="pricing"
           data-kobbe-event-plan={`${tier.events} ${period}`}
         />
-        <p className="text-muted-foreground min-h-8 text-xs text-pretty">
+        <p className="text-muted-foreground min-h-8 text-xs text-pretty xl:max-w-80 xl:text-balance">
           No card required. {formatTierTrialPriceNote(tier, period)}.
           Change plans or cancel anytime.
         </p>
