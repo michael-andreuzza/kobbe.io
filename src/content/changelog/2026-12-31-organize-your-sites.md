@@ -2,6 +2,8 @@
 title: Organize your sites your way
 date: 2026-12-31
 description: Reorder, collapse, and rename your categories, and see the same groups in the site switcher.
+image: ../../images/changelog/arrange-sites.webp
+imageAlt: Your sites in arrange mode, with site cards grouped under two categories.
 ---
 
 Categories on Your sites are now easier to shape around how you work.
