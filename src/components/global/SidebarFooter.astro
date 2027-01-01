@@ -108,7 +108,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   </Wrapper>
 
   <Wrapper variant="grid" class="text-foreground gap-y-1 pt-12 pb-6 text-xs font-medium">
-    <span class="lg:col-span-4">© 2026 Kobbe. All rights reserved.</span>
+    <span class="lg:col-span-4">© <span data-footer-year>{new Date().getFullYear()}</span> Kobbe. All rights reserved.</span>
     <span class="lg:col-span-8">Made in Åland Islands, Finland. EU</span>
   </Wrapper>
 
@@ -136,4 +136,14 @@ const columns: { title: string; links: FooterLink[] }[] = [
     </Wrapper>
   </ParallaxImage>
 </footer>
+
+<script>
+  // Pages are built ahead of time, so the year is refreshed in the browser
+  // and stays right in January without a new deploy.
+  const updateYear = () => {
+    const year = document.querySelector("[data-footer-year]");
+    if (year) year.textContent = String(new Date().getFullYear());
+  };
+  document.addEventListener("astro:page-load", updateYear);
+</script>
 
