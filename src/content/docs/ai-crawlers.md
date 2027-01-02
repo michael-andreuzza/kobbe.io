@@ -13,9 +13,20 @@ The **AI crawlers** page in your dashboard then shows:
 - **Crawler visits**: every visit from a known AI tool.
 - **User requests**: visits made because someone asked an AI about your page right now, like ChatGPT or Claude opening a link to answer a question. These are the closest thing to a recommendation.
 - **AI tools**: which crawlers visit you, who runs them, and why: model training, AI search, or a user request.
-- **Pages**: which pages AI tools read the most.
+- **Pages**: which pages AI tools read the most, and which ones they read [without sending you visitors](#pages-ai-reads-without-sending-visitors).
 
 AI crawler visits don't count toward your monthly usage.
+
+## Pages AI reads without sending visitors
+
+In the **Pages** card, open the **Read, no visitors** tab. It lists pages that AI tools opened in the selected period, but where no visitor from an AI app landed.
+
+- **User requests**: how often an AI opened the page because someone asked about it. Pages with the most of these come first: the AI used your page to answer, and nobody clicked through.
+- **Crawler visits**: every AI visit to the page, including model training and AI search.
+
+These pages are a good place to add something an AI answer can't replace, like a tool, a template, or a clear next step.
+
+The tab shows the top 10 pages and leaves out files such as `robots.txt` and stylesheets. Some AI apps don't say where a visitor came from, so a page listed here may still have had a few.
 
 ## How it works
 

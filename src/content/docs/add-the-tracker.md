@@ -34,6 +34,16 @@ The Install section gives you a Minimal snippet (token only) or an Explicit snip
 
 The script automatically records a pageview when the page loads.
 
+### Install with AI
+
+If you build with Cursor, Claude Code, Lovable, or another AI tool, let it add the script for you:
+
+1. In Kobbe, click **Copy prompt** under **Install with AI**. It is on the setup screen of a new site, and in **Site settings → Installation → Scripts**.
+2. Paste the prompt into your AI tool, with your project open.
+3. Check the files it changed, publish, and open your site once.
+
+The prompt already has your script and site token in it. It asks the AI to put the script where every page loads it, replace an older Kobbe script if there is one, and leave everything else alone. The token is public, so it is safe to share with the AI and keep in your code.
+
 Use the same snippet on each subdomain you want in this site (for example `www`, `app`, or `blog`). See [Track across subdomains](/docs/track-subdomains).
 
 The default `tracker.js` is enough for pageviews and custom events. For optional features, use [Tracking options](/docs/tracking-options) in the dashboard or `data-*` attributes from [Script options](/docs/script-options). Switch to `tracker.full.js` when you need [scroll tracking](/docs/scroll-tracking), [cross-domain tracking](/docs/cross-domain-tracking), or [Web Vitals](/docs/performance-web-vitals).

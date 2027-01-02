@@ -11,6 +11,8 @@ brandLogo:
 
 Export or open your project’s **`index.html`** (or root layout) and inject the tracker in `<head>`. Token: [Add the tracker](/docs/add-the-tracker).
 
+The quickest way is to let Lovable do it: copy the prompt from Kobbe and paste it in the chat. See [Install with AI](/docs/add-the-tracker#install-with-ai).
+
 ## Tracker snippet
 
 ```html
