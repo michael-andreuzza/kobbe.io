@@ -45,6 +45,12 @@ export const featureGroups: FeatureGroup[] = [
         href: "/docs/dashboard-overview",
       },
       {
+        title: "Busiest times",
+        description:
+          "A heatmap of your week shows which days and hours people visit, so you know when to publish or send a newsletter.",
+        href: "/docs/dashboard-overview#busiest-times",
+      },
+      {
         title: "Saved views",
         description:
           "Save the filters you use most, like Google visitors on mobile, and get back to them in one click.",
@@ -194,7 +200,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         title: "AI crawler visits",
         description:
-          "See how often ChatGPT, Claude, and Perplexity read your pages, why they visit, and which pages they read most.",
+          "See how often ChatGPT, Claude, and Perplexity read your pages, which pages they read most, and which ones they read without sending you visitors.",
         href: "/features/ai-crawlers",
       },
       {
@@ -229,6 +235,12 @@ export const featureGroups: FeatureGroup[] = [
         description:
           "Query your analytics from the terminal, or plug Kobbe into Claude, Cursor, and other agents over MCP.",
         href: "/docs/cli",
+      },
+      {
+        title: "Install with AI",
+        description:
+          "Copy a ready-made prompt, and Cursor, Claude Code, Lovable, or another AI tool adds the script to your site for you.",
+        href: "/docs/add-the-tracker#install-with-ai",
       },
       {
         title: "Raycast extension",

@@ -14,7 +14,7 @@ import SectionGrid from "@/components/foundations/containers/SectionGrid.astro";
 import Text from "@/components/foundations/elements/Text.astro";
 import TextGrid from "@/components/sections/TextGrid.astro";
 import AskLines from "@/components/illustrations/AskLines.astro";
-import AutomationLines from "@/components/illustrations/AutomationLines.astro";
+import ClicksLines from "@/components/illustrations/ClicksLines.astro";
 import SplitLines from "@/components/illustrations/SplitLines.astro";
 import AiCrawlersWidget from "@/components/widgets/AiCrawlersWidget.astro";
 import ArrowLink from "@/components/foundations/elements/ArrowLink.astro";
@@ -31,9 +31,9 @@ const features = [
     illustration: AskLines,
   },
   {
-    lead: "Only crawlers are sent",
-    body: "The snippet checks each request on your server and reports AI crawlers only, in the background. Your pages never wait.",
-    illustration: AutomationLines,
+    lead: "Read, but no visitors",
+    body: "See which pages AI tools open without anyone clicking through, so you know where to add something an answer can't replace.",
+    illustration: ClicksLines,
   },
 ];
 
@@ -59,15 +59,15 @@ const supported = [
     description: "Amazonbot, DuckAssistBot, Bytespider, CCBot, Cohere, You.com, and others.",
   },
   {
-    title: "Free of quota",
-    description: "Crawler visits never count toward your monthly events.",
+    title: "Only crawlers, free of quota",
+    description: "Regular visitors are never sent, your pages never wait, and crawler visits don't count toward your events.",
   },
 ];
 ---
 
 <BaseLayout
   title="AI crawler analytics: see how ChatGPT, Claude, and Perplexity read your site"
-  description="See how often ChatGPT, Claude, Perplexity, and other AI tools read your pages, why they visit, and which pages they read most. Crawler visits don't count toward your usage."
+  description="See how often ChatGPT, Claude, Perplexity, and other AI tools read your pages, which pages they read most, and which ones they read without sending you visitors."
   jsonLdBreadcrumbs={[
     { name: "Features", item: "/features" },
     { name: "AI crawlers", item: "/features/ai-crawlers" },
