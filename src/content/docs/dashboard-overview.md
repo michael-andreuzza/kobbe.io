@@ -50,6 +50,23 @@ The headline metrics (visitors, visits, views, bounce rate, and session time) ar
 
 The main chart shows the selected KPI over time. Hover a point to inspect that bucket. Click a point to pin it while you move around the chart, then click the same point again to unpin.
 
+## Conversion peak
+
+Open the **Conversion peak** tab above the main chart to see which hours of the day your custom events happen most. Pick a weekday to look at that day only, or **All** for the whole week. Hover the curve for the exact count.
+
+It uses custom events only, so it stays empty until you send some.
+
+## Busiest times
+
+Open the **Busiest times** tab to see when people visit your site. It is a heatmap with weekdays down the side and hours across the top: the stronger the blue, the more visitors you usually get in that hour. Hover a square for the average. Your busiest and quietest hours are written below the grid.
+
+Use it to choose when to publish, send a newsletter, or do maintenance.
+
+- **Averages**: each square is the average for that hour across the selected range. A single unusual spike does not decide your busiest hour.
+- **Time zone**: hours follow your workspace time zone.
+- **Short ranges**: for ranges under a week, Kobbe shows the last 4 weeks instead. New sites need about a week of visits first.
+- **Filters**: busiest times always covers all visitors, so filters do not change it.
+
 ## Chart notes
 
 Pin a day on the traffic chart to keep its tooltip open while you move around the chart. From the pinned tooltip you can add labeled notes for that day, such as a product launch, pricing change, or campaign start.
@@ -74,12 +91,6 @@ Each card has a dedicated reference page under **Dashboard stats** in the sideba
 | **Events**         | [Events on the dashboard](/docs/dashboard-stats-events)                 |
 
 Cards show a small preview. Use the expand control when available to open the full list.
-
-## Conversion peak
-
-The **Conversion peak** heatmap at the bottom of the dashboard shows when custom events happen most often by day of week and hour of day. Darker cells mean more events in that bucket. Hover a cell for the exact count.
-
-The heatmap uses custom events only. If you have not sent custom events in the range, the card stays empty.
 
 ## Page drill-down
 
